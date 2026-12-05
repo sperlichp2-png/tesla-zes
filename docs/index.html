@@ -2196,5 +2196,152 @@ setTimeout(render,600);
 </script>
 <!--/PROF2-->
 
+<!--NAV3-->
+<style>
+#postupv{display:none}
+body.v3-postup #postupv{display:block}
+body.v3-postup #sch,body.v3-postup #fot,body.v3-postup #mer,body.v3-postup #wikv,body.v3-postup #navv{display:none!important}
+body:not(.v3-deska) aside{display:none!important}
+body:not(.v3-deska) main{grid-template-columns:minmax(0,1fr)!important}
+body:not(.v3-deska) header.top>p,body:not(.v3-deska) .ctrl{display:none!important}
+body:not(.v3-deska):not(.v3-postup) .prog{display:none!important}
+#vSch,#vFot,#vMer,#vWiki,#vNav{display:none!important}
+.mNav:not(.nav3){display:none!important}
+body.om:not(.v3-postup) #modelv{display:none!important}
+body.om.v3-postup #modelv{display:block!important}
+body.om #postupv{display:none!important}
+body.om .nav3 [data-v=deska],body.om .nav3 [data-v=postupy]{display:none}
+body:not(.v3-deska) #deskaSw{display:none}
+.nav3{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.nav3 button{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 16px Barlow,system-ui,sans-serif;min-height:42px;padding:0 16px;border-radius:21px;cursor:pointer}
+.nav3 button i{font-style:normal;margin-right:6px}
+.nav3 button[aria-pressed=true]{background:#eaf7f8;color:var(--band);border-color:#eaf7f8}
+@media(max-width:700px){
+ .nav3{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin:0;background:var(--band);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+ .nav3 button{border:0;font:600 12px Barlow,system-ui,sans-serif;min-height:54px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;color:#cfe9ec}
+ .nav3 button i{font-size:21px;margin:0;line-height:1}
+}
+#deskaSw{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+#deskaSw button{min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--tr);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+#deskaSw button[aria-pressed=true]{background:var(--tr);color:#fff}
+.ps{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px;margin:12px 0}
+.ps.ok{border-color:var(--ok)}
+.ps .pt{display:flex;gap:10px;align-items:flex-start}
+.ps .pn{flex:none;width:34px;height:34px;border-radius:17px;background:var(--tr);color:#fff;display:grid;place-items:center;font:700 17px Barlow,sans-serif}
+.ps.ok .pn{background:var(--ok)}
+.ps h3{margin:2px 0 4px;font-size:20px}
+.ps p{margin:4px 0}
+.ps .pl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.ps .pl button{min-height:38px;padding:0 14px;border-radius:19px;border:1.5px solid var(--tr);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer;text-align:left}
+.ps label.pk{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600;font-size:15px}
+.ps label.pk input{width:22px;height:22px}
+.grpH{font-size:22px;margin:26px 0 4px;padding-top:8px;border-top:2px solid var(--tr)}
+.grpH+p.note{margin-top:0}
+.p3card{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:4px 12px 12px;margin:12px 0}
+</style>
+<div id="postupv"></div>
+<script>
+(function(){
+var mob=matchMedia('(max-width:700px)').matches;
+var orig=window.view;if(typeof orig!=='function')return;
+var sec=document.querySelector('main>section'),pv=document.getElementById('postupv');sec.insertBefore(pv,sec.firstChild);
+function $(i){return document.getElementById(i)}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+function openTo(e){while(e){if(e.classList&&e.classList.contains('mAcc'))e.classList.add('open');if(e.tagName==='DETAILS')e.open=true;e=e.parentElement}}
+function mkAcc(box,h){if(!mob)return;box.classList.add('mAcc');h.classList.add('mHead');h.addEventListener('click',function(){box.classList.toggle('open')})}
+
+// ---------- 1) Přístroje: návod, ovládání, první nastavení, školení (bez kopie) ----------
+var nv=$('navv'),osc=$('osc');
+if(nv&&osc){
+ var cl=$('o2c53v');if(cl)cl.remove();
+ var kids=[].slice.call(osc.children);
+ function idxH(t){for(var i=0;i<kids.length;i++)if(kids[i].tagName==='H3'&&kids[i].textContent.indexOf(t)===0)return i;return -1}
+ var iA=idxH('A.'),iC=idxH('C.'),iE=idxH('E.');
+ nv.insertBefore(el('h2',{style:'font-size:28px;margin:0 0 4px'},'🧰 Přístroje'),nv.firstChild);
+ nv.insertBefore(el('p',{'class':'note'},'Jak ovládat měřicí přístroje. Samotná měření zesilovače jsou v záložce 🔧 Postupy.'),nv.children[1]);
+ var stEl=nv.querySelector('style');
+ function card(title,nodes){var b=el('div',{'class':'oc p3card'});var h=el('h3',null,title);b.appendChild(h);nodes.forEach(function(n){b.appendChild(n)});mkAcc(b,h);nv.insertBefore(b,stEl);return b}
+ var intro=[];for(var i=2;i<iA&&i<kids.length;i++)intro.push(kids[i]);
+ var ab=[];for(i=iA;i<iC;i++){if(kids[i].id!=='o2c53')ab.push(kids[i])}
+ var cd=[];for(i=iC;i<iE;i++){if(kids[i].id!=='oskol')cd.push(kids[i])}
+ card('📟 Osciloskop FNIRSI 2C53P – co potřebuješ a ovládání',intro.concat(ab));
+ var o2=$('o2c53');if(o2){o2.classList.add('p3card');nv.insertBefore(o2,stEl)}
+ card('🔧 První nastavení, slovníček a kompenzace sondy',cd);
+ var sk=$('oskol');if(sk){sk.classList.add('p3card');nv.insertBefore(sk,stEl)}
+ card('🔢 Multimetr',[el('p',null,'Základy měření multimetrem (napětí, odpor, diody, proud a nejčastější chyby) jsou ve Wiki. Multimetr 2C53P – obrazovka a zapojení kabelů je v návodu výše (kapitoly 4.6–4.8).'),el('div',{'class':'pl3'},'<button class="btn" style="width:auto" data-zak="20">📖 Multimetr – základní měření</button> <button class="btn" style="width:auto" data-go="tdiag">🔧 Měření tranzistorů multimetrem</button>')]);
+ var hh=osc.querySelector(':scope>h2');if(hh&&hh.firstChild)hh.firstChild.textContent='Měření osciloskopem – zapojení, 6 měření, atlas průběhů';
+}
+
+// ---------- 2) Postupy: seřadit do skupin ----------
+var mer=$('mer');
+if(mer){
+ var tail=mer.querySelector(':scope>p.note:last-child');
+ var G=[['🔌 Před prvním zapnutím','Než zesilovač po výměně kondenzátorů zapneš.',['pol','poj']],
+  ['⚡ První oživení','Zapnutí přes žárovku, ofset na výstupu, klidový proud a zvlnění zdroje.',['kpo','ofset','zvl']],
+  ['🔬 Tranzistory','Test multimetrem, koncové tranzistory na chladiči a kde jsou ostatní.',['tdiag','to3','trz']],
+  ['📈 Měření osciloskopem','Zapojení, šest měření a atlas průběhů. Ovládání osciloskopu je v záložce 🧰 Přístroje.',['osc']],
+  ['🩺 Hledání závady','Když něco nehraje.',['diagL']]];
+ G.forEach(function(g){mer.insertBefore(el('h3',{'class':'grpH'},g[0]),tail);mer.insertBefore(el('p',{'class':'note'},g[1]),tail);g[2].forEach(function(id){var e=$(id);if(e)mer.insertBefore(e,tail)})});
+ var mj=mer.querySelector('[data-jump]');if(mj){var bar=mj.parentElement;[].slice.call(bar.querySelectorAll('[data-jump="o2c53"],[data-jump="oskol"]')).forEach(function(b){b.remove()})}
+}
+
+// ---------- 3) Postup – hlavní stránka ----------
+var STEPS=[
+ ['Bezpečnost a příprava','Co v zesilovači může kousnout, jak číst schéma a hodnoty součástek a jak správně pájet.',[['⚠ Bezpečnost','zak:22'],['📐 Jak číst schéma','zak:18'],['4k7 Hodnoty na součástkách','zak:19'],['🔥 Pájení','zak:21']]],
+ ['Výměna kondenzátorů','Vyměň kondenzátory podle seznamu. Odškrtávej je ve schématu nebo na fotce desky, ukazatel se počítá sám.',[['🗺 Schéma','v:schema'],['📷 Fotka desky','v:fotka'],['🛒 Co dokoupit','shop'],['⚠ Na co si dát pozor','pozor']],'caps'],
+ ['Kontrola před zapnutím','Ověř polaritu vyměněných kondenzátorů a správné pojistky.',[['Kontrola polarity','pol'],['Pojistky','poj']]],
+ ['První oživení','Zapnutí přes žárovku, ofset na výstupu, klidový proud, zvlnění zdroje.',[['Průvodce prvním oživením','kpo'],['Měření ofsetu','ofset'],['Zvlnění C53/C54','zvl']]],
+ ['Měření osciloskopem','Nejdřív se nauč ovládat osciloskop, pak proveď šest měření.',[['🧰 Školení osciloskopu','oskol'],['Kompenzace sondy','v:pristroje'],['📈 Šest měření','osc']]],
+ ['Hledání závad','Když průběh nevypadá dobře nebo něco nehraje.',[['Atlas průběhů','atlas'],['Diagnostika L kanálu','diagL'],['Test tranzistorů','tdiag'],['Koncové tranzistory','to3']]]];
+function SKEY(){var p=window.azsGetProf?azsGetProf():null;return'azs223-steps:'+(p?p.id:'main')}
+function gs(){try{return JSON.parse(localStorage.getItem(SKEY())||'{}')}catch(e){return{}}}
+function capsCount(){var t=($('num')||{}).textContent||'';var m=t.match(/(\d+)\s*\/\s*(\d+)/);return m?[+m[1],+m[2]]:null}
+function renderP(){var st=gs(),c=capsCount();
+ var h='<h2 style="font-size:28px;margin:0 0 4px">🏠 Postup opravy</h2><p class="note" style="margin:0 0 8px">Jdi krok po kroku. Každé tlačítko tě přenese přímo na příslušný návod. Hotový krok si odškrtni.</p>';
+ STEPS.forEach(function(s,i){var ok=!!st[i],extra='';
+  if(s[3]==='caps'&&c){extra='<p><b>Vyměněno '+c[0]+' / '+c[1]+'</b></p>';if(c[0]>=c[1]&&c[1]>0)ok=true}
+  h+='<div class="ps'+(ok?' ok':'')+'"><div class="pt"><div class="pn">'+(ok?'✓':(i+1))+'</div><div style="flex:1"><h3>'+s[0]+'</h3><p>'+s[1]+'</p>'+extra+'<div class="pl">'+s[2].map(function(l){return'<button type="button" data-go="'+l[1]+'">'+l[0]+' →</button>'}).join('')+'</div>'+
+  (s[3]==='caps'?'':'<label class="pk"><input type="checkbox" data-st="'+i+'"'+(st[i]?' checked':'')+'> Krok je hotový</label>')+'</div></div></div>'});
+ pv.innerHTML=h}
+pv.addEventListener('change',function(e){var i=e.target.dataset.st;if(i==null)return;var st=gs();st[i]=e.target.checked;try{localStorage.setItem(SKEY(),JSON.stringify(st))}catch(x){}renderP()});
+
+// ---------- 4) Navigace ----------
+var V=[['postup','🏠','Postup'],['deska','🗺️','Deska'],['postupy','🔧','Postupy'],['wiki','📖','Wiki'],['pristroje','🧰','Přístroje']];
+var nav=el('nav',{'class':'nav3'+(mob?' mNav':''),'aria-label':'Hlavní menu'});
+V.forEach(function(v){var b=el('button',{type:'button','data-v':v[0]},'<i>'+v[1]+'</i>'+v[2]);b.onclick=function(){location.hash=v[0]==='deska'?(cur3sub||'schema'):v[0]};nav.appendChild(b)});
+if(mob)document.body.appendChild(nav);else{var hd=document.querySelector('header.top'),pr=hd.querySelector('.prof');hd.insertBefore(nav,pr?pr.nextSibling:null)}
+var sw=el('div',{id:'deskaSw'},'<button type="button" data-s="schema">🗺 Schéma a výkresy</button><button type="button" data-s="fotka">📷 Fotka desky</button><button type="button" data-go="shop">🛒 Co dokoupit</button>');
+sec.insertBefore(sw,pv.nextSibling);
+sw.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)location.hash=b.dataset.s});
+var MAP={'':'postup',postup:'postup',schema:'deska',deska:'deska',fotka:'deska',mereni:'postupy',postupy:'postupy',wiki:'wiki',navod:'pristroje',pristroje:'pristroje'};
+var ORIG={postup:'schema',deska:'schema',postupy:'mereni',wiki:'wiki',pristroje:'navod'};
+var cur3sub='schema',cur3='';
+window.view=function(k){k=k||'';var v=MAP[k];if(!v){v='postup'}
+ var o=v==='deska'?(k==='fotka'?'fotka':'schema'):ORIG[v];if(v==='deska')cur3sub=o;
+ var chg=v!==cur3;cur3=v;orig(o);
+ V.forEach(function(x){document.body.classList.toggle('v3-'+x[0],x[0]===v)});
+ [].forEach.call(nav.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
+ [].forEach.call(sw.querySelectorAll('[data-s]'),function(b){b.setAttribute('aria-pressed',b.dataset.s===o)});
+ if(v==='postup'){renderP();if(chg)scrollTo(0,0)}
+};
+function go(t){
+ if(t.indexOf('v:')===0){location.hash=t.slice(2);setTimeout(function(){scrollTo(0,0)},50);return}
+ if(t.indexOf('zak:')===0){if(window.azsZak)azsZak(+t.slice(4));return}
+ var e=t==='pozor'?[].filter.call(document.querySelectorAll('aside .panel'),function(p){return/Na co si dát pozor/.test(p.textContent)})[0]:$(t);if(!e)return;
+ var w=e.closest('#navv')?'pristroje':e.closest('#mer')?'postupy':e.closest('#wikv')?'wiki':e.closest('#fot')?'fotka':'schema';
+ location.hash=w;openTo(e);setTimeout(function(){openTo(e);e.scrollIntoView({block:'start'})},150)}
+window.azsGo=go;
+window.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-jump]');if(!b)return;var t=b.dataset.go||b.dataset.jump;var tg=$(t);
+ if(b.dataset.jump&&tg&&tg.closest('#mer')&&cur3==='postupy')return; // původní skok v rámci Postupů
+ e.preventDefault();e.stopImmediatePropagation();go(t)},true);
+var _r=window.render;
+setInterval(function(){if(cur3==='postup'&&!document.body.classList.contains('om')){var c=capsCount(),k=c?c.join('/'):'';if(k!==renderP._k){renderP._k=k;renderP()}}},1500);
+if(window.azsOnProf){var _op=window.azsOnProf;window.azsOnProf=function(){_op();if(cur3==='postup')renderP()}}
+addEventListener('hashchange',function(){window.view(location.hash.slice(1))});
+window.view(location.hash.slice(1));
+})();
+</script>
+<!--/NAV3-->
+
 </body>
 </html>
