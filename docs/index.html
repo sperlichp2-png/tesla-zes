@@ -241,6 +241,7 @@ window.azsWiki=function(k){if(location.hash!=='#wiki')location.hash='wiki';if(ty
 #zaklady .zsvg{width:100%;max-width:420px;height:auto;color:var(--ink)}
 .zc{border:1.5px solid var(--tr);border-radius:12px;padding:10px 12px;margin:12px 0;background:var(--card)}
 .zc .zct{font:700 15px Barlow,sans-serif;margin:0 0 6px}
+.zc .zhlp{font-size:14px;margin:0 0 8px;color:var(--ink);background:var(--havebg);border-radius:8px;padding:6px 10px}
 .zc label{display:block;font-size:14px;margin:6px 0 2px}
 .zc input[type=range]{width:100%;accent-color:var(--tr)}
 .zc .zv{font-weight:700}
@@ -337,13 +338,26 @@ riaa:{t:'📈 RIAA přehrávací křivka',i:[],p:[],
 pot:{t:'📈 Lineární a logaritmický průběh',i:[['P','Natočení knoflíku','%',0,100,50,0]],p:[],
  r:function(v){var t=rng(0,100,100),lg=function(x){return x<=0?0:100*(Math.pow(10,2*x/100)-1)/99};
  return{o:'Na '+nf(v.P)+' % natočení: lineární <b>'+nf(v.P)+' %</b> signálu, logaritmický (přibližný průběh) <b>'+nf(lg(v.P))+' %</b>.',g:plot({x:[0,100],y:[0,100],h:220,s:[{p:t.map(function(x){return[x,x]}),c:'#1497aa'},{p:t.map(function(x){return[x,lg(x)]}),c:'#d7261e'}],v:[{x:v.P,c:'var(--mute)'}],xf:function(x){return nf(x)+'%'},yf:function(x){return nf(x)+'%'},xl:'natočení',leg:[['lineární (N)','#1497aa'],['logaritmický (Y) – ilustrace','#d7261e']]})}}},
-code:{t:'🧮 Převod kódu 104 na hodnotu',i:[['A','1. a 2. číslice','',10,99,10,0],['B','3. číslice (počet nul)','',0,6,4,0]],p:[['101',{A:10,B:1}],['103',{A:10,B:3}],['104',{A:10,B:4}],['474',{A:47,B:4}]],
- r:function(v){var a=Math.round(v.A),b=Math.round(v.B),pf=a*Math.pow(10,b);return'Kód <b>'+a+b+'</b> = '+a+' + '+b+' nul = '+pf.toLocaleString('cs-CZ')+' pF = <b>'+si(pf*1e-12,'F')+'</b>'}},
+code:{t:'🧮 Co znamená nápis na součástce?',custom:function(box){
+ box.innerHTML='<p class="zhlp">Napiš, co je vytištěno na kondenzátoru nebo rezistoru – třeba <b>104</b>, <b>473</b>, <b>4n7</b>, <b>4k7</b>, <b>M1</b> nebo <b>2R2</b>.</p><div class="zinp"><input type="text" inputmode="text" autocomplete="off" maxlength="6" value="104" aria-label="Nápis na součástce" style="width:140px;font-size:22px;text-transform:none"></div><div class="zp" style="margin-top:8px">'+['104','473','222','4n7','4k7','M1','2R2'].map(function(x){return'<button type="button" data-c="'+x+'">'+x+'</button>'}).join('')+'</div><div class="zo"></div>';
+ var inp=box.querySelector('input'),out=box.querySelector('.zo');
+ function dig(d,col){return'<span style="display:inline-block;min-width:30px;padding:4px 8px;margin:2px;border-radius:6px;background:'+col+';color:#fff;font-weight:700;text-align:center">'+d+'</span>'}
+ function show(){var v=inp.value.trim().replace(',','.'),m;
+  if(/^\d{3}$/.test(v)){var a=v.slice(0,2),z=+v[2],pf=(+a)*Math.pow(10,z);
+   out.innerHTML='<b>Tříčíselný kód kondenzátoru</b> (výsledek je v pikofaradech, pF):<br>'+dig(v[0],'#1497aa')+dig(v[1],'#1497aa')+dig(v[2],'#d7261e')+
+   '<ol style="margin:8px 0 0;padding-left:20px"><li>První dvě číslice <b>'+a+'</b> jsou číslo.</li><li>Třetí číslice <b style="color:#d7261e">'+z+'</b> říká, kolik nul připsat: <b>'+a+'</b><b style="color:#d7261e">'+'0'.repeat(z)+'</b> pF.</li><li>To je <b>'+pf.toLocaleString('cs-CZ')+' pF = '+si(pf*1e-12,'F')+'</b>'+(pf>=1e5&&pf<1e6?' = '+nf(pf/1e6).replace(/^0,/,'0,')+' µF':'')+'.</li></ol><p style="margin:6px 0 0">Ve schématu nebo v obchodě ho tedy hledej jako <b>'+si(pf*1e-12,'F')+'</b>.</p>';return}
+  if((m=v.match(/^(\d*)([pnuµmRrKkM])(\d*)$/))&&(m[1]||m[3])){var L=m[2],U={p:[1e-12,'F','pikofarad'],n:[1e-9,'F','nanofarad'],u:[1e-6,'F','mikrofarad'],'µ':[1e-6,'F','mikrofarad'],m:[1e-3,'F','milifarad'],R:[1,'Ω','ohm'],r:[1,'Ω','ohm'],K:[1e3,'Ω','kiloohm'],k:[1e3,'Ω','kiloohm'],M:[1e6,'Ω','megaohm']}[L];
+   var num=parseFloat((m[1]||'0')+'.'+(m[3]||'0'));
+   out.innerHTML='<b>Písmeno místo desetinné čárky</b> (norma IEC 60062):<br>'+(m[1]?dig(m[1],'#1497aa'):dig('0','#8fa3aa'))+dig(L,'#d7261e')+(m[3]?dig(m[3],'#1497aa'):'')+
+   '<ol style="margin:8px 0 0;padding-left:20px"><li>Písmeno <b style="color:#d7261e">'+L+'</b> stojí na místě čárky a znamená <b>'+U[2]+'</b>.</li><li>Čte se tedy <b>'+(m[1]||'0')+','+(m[3]||'0')+' '+U[2]+'</b>.</li><li>Hodnota: <b>'+si(num*U[0],U[1])+'</b>.</li></ol>';return}
+  out.innerHTML=v?'Tenhle nápis neznám. Zkus tři číslice (např. 104) nebo číslo s písmenem (např. 4k7, 4n7, M1, 2R2). Elektrolyty mají hodnotu napsanou přímo, např. 220 µF 35 V.':''}
+ inp.addEventListener('input',show);box.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){inp.value=b.dataset.c;show()}});show()}},
 db:{t:'🧮 Převod poměru na decibely',i:[['K','Poměr (druhá / první)','×',0.01,100,2,1]],p:[['2×',{K:2}],['10×',{K:10}],['½',{K:0.5}]],
  r:function(v){return'Jako poměr <b>výkonů</b>: '+nf(10*Math.log10(v.K))+' dB · jako poměr <b>napětí</b>: '+nf(20*Math.log10(v.K))+' dB'}}
 };
+var HLP={"ohm": "Zadáš napětí a odpor, ukáže proud. Příklad: na odporu R97 (1 kΩ) naměříš 1 V – kolik jím teče proudu?", "pwr": "Z čísla, které ukáže osciloskop (Vpp), spočítá výkon do zátěže.", "acdc": "Jen pro představu: modrá čára je klidové napětí, červená je hudba, která na něm „sedí“. Posuň a uvidíš.", "xc": "Ukáže, jak moc kondenzátor brání průchodu signálu na různých kmitočtech. Čím menší číslo, tím snáz signál projde.", "rc": "Ukáže, jak rychle se kondenzátor nabije nebo vybije přes odpor. Klepni na příklad z AZS 223.", "filt": "Ukáže, které kmitočty filtr propustí a které utlumí. Klepni na příklad z AZS 223 a podívej se na křivku.", "div": "Ze dvou odporů spočítá, kolik napětí zůstane uprostřed.", "led": "Spočítá, jaký odpor dát před LED, aby neshořela.", "ripple": "Ukáže, jak moc „kolísá“ napájení za usměrňovačem – to je brum. Porovnej dobrý a vyschlý kondenzátor.", "fb": "Ukáže, kolikrát zesilovač zesílí podle dvou odporů ve zpětné vazbě.", "cross": "Přepni třídu B a AB a uvidíš, proč jsou v koncovém stupni diody D6–D8.", "riaa": "Křivka, podle které gramo předzesilovač zesiluje basy víc a výšky míň. Nic se tu nenastavuje, jen se dívej.", "pot": "Posuň knoflík a porovnej, jak se mění hlasitost u lineárního a logaritmického potenciometru.", "db": "Převede „kolikrát víc“ na decibely."};
 function build(el){var c=CALC[el.dataset.calc];if(!c)return;var v={};
- var h='<div class="zct">'+c.t+'</div>';
+ var h='<div class="zct">'+c.t+'</div>'+(HLP[el.dataset.calc]?'<p class="zhlp">'+HLP[el.dataset.calc]+'</p>':'');if(c.custom){el.innerHTML=h+'<div class="zcb"></div>';c.custom(el.querySelector('.zcb'));return}
  if(c.p&&c.p.length)h+='<div class="zp">'+c.p.map(function(p,i){return'<button type="button" data-p="'+i+'">'+p[0]+'</button>'}).join('')+'</div>';
  (c.tg||[]).forEach(function(g){v[g[0]]=0;h+='<div class="zp">'+g.slice(1).map(function(l,i){return'<button type="button" data-tg="'+g[0]+'" data-v="'+i+'"'+(i?'':' class="on"')+'>'+l+'</button>'}).join('')+'</div>'});
  c.i.forEach(function(q){v[q[0]]=q[5];h+='<label>'+q[1]+': <span class="zv" data-o="'+q[0]+'"></span></label><input type="range" min="0" max="1000" data-k="'+q[0]+'" aria-label="'+q[1]+'">'});
