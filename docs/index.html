@@ -2296,8 +2296,20 @@ var STEPS=[
 function SKEY(){var p=window.azsGetProf?azsGetProf():null;return'azs223-steps:'+(p?p.id:'main')}
 function gs(){try{return JSON.parse(localStorage.getItem(SKEY())||'{}')}catch(e){return{}}}
 function capsCount(){var t=($('num')||{}).textContent||'';var m=t.match(/(\d+)\s*\/\s*(\d+)/);return m?[+m[1],+m[2]]:null}
+var SEED="{\"C101\": true, \"C15\": true, \"C16\": true, \"C19\": true, \"C20\": true, \"C3\": true, \"C31\": true, \"C32\": true, \"C33\": true, \"C34\": true, \"C39\": true, \"C4\": true, \"C40\": true, \"C41\": true, \"C42\": true, \"C43\": true, \"C44\": true, \"C49\": true, \"C5\": true, \"C50\": true, \"C6\": true, \"CX1\": true, \"CX2\": true, \"Ci1\": true, \"Ci22\": true, \"Ci47\": true}";
+function cntOf(id){try{var o=JSON.parse(localStorage.getItem(id==='main'?'azs223-done':'azs223-done:'+id)||'{}');return Object.keys(o).filter(function(k){return o[k]}).length}catch(e){return 0}}
+function rescue(){var p=window.azsGetProf?azsGetProf():null,ps=window.azsGetProfs?azsGetProfs():[];if(!p||(p.m&&p.m!=='azs223'))return'';
+ if(cntOf(p.id)>0)return'';var h='';
+ ps.forEach(function(q){if(q.id!==p.id&&(!q.m||q.m==='azs223')){var n=cntOf(q.id);if(n>0)h+='<button type="button" data-sw="'+q.id+'">Přepnout na „'+q.n.replace(/</g,'')+'“ ('+n+' hotových) →</button>'}});
+ var dis=localStorage.getItem('azs223-seed-off');
+ if(!h&&dis)return'';
+ return'<div class="ps" style="border-color:#e8a400;background:var(--havebg)"><h3>⚠ U tohoto přístroje není nic odškrtnuté</h3><p>Aktivní je <b>'+String(p.n).replace(/</g,'')+'</b>.'+(h?' Tvůj postup je uložený u jiného přístroje:':'')+'</p><div class="pl">'+h+(dis?'':'<button type="button" data-seed="1">↩ Načíst můj postup z 5. 12. (26 vyměněných kondenzátorů)</button><button type="button" data-seed="0">Ne, začínám od nuly</button>')+'</div></div>'}
+pv.addEventListener('click',function(e){var b=e.target.closest('[data-sw],[data-seed]');if(!b)return;
+ if(b.dataset.sw){var s=document.getElementById('profSel');s.value=b.dataset.sw;s.dispatchEvent(new Event('change'));setTimeout(renderP,300);return}
+ if(b.dataset.seed==='1'){var p=azsGetProf(),k=p.id==='main'?'azs223-done':'azs223-done:'+p.id;try{localStorage.setItem(k,SEED);localStorage.setItem('azs223-seed-off','1')}catch(x){}location.reload()}
+ else{try{localStorage.setItem('azs223-seed-off','1')}catch(x){}renderP()}});
 function renderP(){var st=gs(),c=capsCount();
- var h='<h2 style="font-size:28px;margin:0 0 4px">🏠 Postup opravy</h2><p class="note" style="margin:0 0 8px">Jdi krok po kroku. Každé tlačítko tě přenese přímo na příslušný návod. Hotový krok si odškrtni.</p>';
+ var pp=window.azsGetProf?azsGetProf():null;var h='<h2 style="font-size:28px;margin:0 0 4px">🏠 Postup opravy</h2><p class="note" style="margin:0 0 8px">Přístroj: <b>'+(pp?String(pp.n).replace(/</g,''):'')+'</b> · Jdi krok po kroku. Každé tlačítko tě přenese přímo na příslušný návod. Hotový krok si odškrtni.</p>'+rescue();
  STEPS.forEach(function(s,i){var ok=!!st[i],extra='';
   if(s[3]==='caps'&&c){extra='<p><b>Vyměněno '+c[0]+' / '+c[1]+'</b></p>';if(c[0]>=c[1]&&c[1]>0)ok=true}
   h+='<div class="ps'+(ok?' ok':'')+'"><div class="pt"><div class="pn">'+(ok?'✓':(i+1))+'</div><div style="flex:1"><h3>'+s[0]+'</h3><p>'+s[1]+'</p>'+extra+'<div class="pl">'+s[2].map(function(l){return'<button type="button" data-go="'+l[1]+'">'+l[0]+' →</button>'}).join('')+'</div>'+
