@@ -1,0 +1,14 @@
+{
+  "name": "AZS 223 – renovace",
+  "short_name": "AZS 223",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f3b42",
+  "theme_color": "#0f3b42",
+  "lang": "cs",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
