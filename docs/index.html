@@ -140,7 +140,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px;background:var(--car
 <header class="top">
   <h1>Tesla AZS 223 – kondenzátory, tranzistory, potenciometry</h1>
   <p>Klepni na součástku pro detail, zaškrtnutím ji označíš jako vyměněnou. Stejné odškrtnutí platí ve schématu i na fotce.</p>
-  <div class="prof"><label for="profSel">Zesilovač</label><select id="profSel"></select><button id="profNew">+ Nový</button><button id="profRen">Přejmenovat</button><button id="profDel">Smazat</button><button id="bakExp" title="Uloží odškrtnutí a profily do souboru">⬇ Záloha</button><button id="bakImp" title="Načte zálohu ze souboru">⬆ Obnovit</button><input type="file" id="bakFile" accept=".json,application/json" hidden></div>
+  <div class="prof"><label for="profSel">Přístroj</label><select id="profSel"></select><button id="profNew">＋ Založit nový přístroj</button><button id="profRen">✎ Upravit</button><button id="profDel">Smazat</button><button id="bakExp" title="Uloží odškrtnutí a profily do souboru">⬇ Záloha</button><button id="bakImp" title="Načte zálohu ze souboru">⬆ Obnovit</button><input type="file" id="bakFile" accept=".json,application/json" hidden></div>
   <div class="prog"><div class="bar"><i id="barI"></i></div><span class="num" id="num">0 / 0 hotovo</span></div>
   <div class="ctrl" role="toolbar">
     <button id="vSch" aria-pressed="true">Schéma</button>
@@ -1531,12 +1531,15 @@ document.getElementById("vWiki").onclick=()=>{location.hash="wiki";view("wiki")}
 addEventListener("hashchange",()=>view(location.hash.slice(1)));
 let DB=null,UNSUB=null,PREF=null,profSynced=false;
 const esc=s=>String(s).replace(/[<&"]/g,c=>({"<":"&lt;","&":"&amp;",'"':"&quot;"}[c]));
-function profUI(){const s=document.getElementById("profSel");if(!s)return;s.innerHTML=PROFS.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}</option>`).join("");s.value=PROF;const d=document.getElementById("profDel");if(d)d.disabled=PROFS.length<2}
+function profUI(){const s=document.getElementById("profSel");if(!s)return;s.innerHTML=PROFS.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}${window.azsModelLabel?esc(azsModelLabel(p.m)):""}</option>`).join("");s.value=PROF;const d=document.getElementById("profDel");if(d)d.disabled=PROFS.length<2}
 function saveProfs(){try{localStorage.setItem("azs223-profs",JSON.stringify(PROFS))}catch(e){}if(PREF&&profSynced){try{Promise.resolve(PREF.set({list:PROFS,at:new Date().toISOString()})).catch(()=>{})}catch(e){}}}
-function switchProf(id){PROF=id;try{localStorage.setItem("azs223-prof",id)}catch(e){}done=loadLocal();sel=null;profUI();render();attach()}
+function switchProf(id){PROF=id;try{localStorage.setItem("azs223-prof",id)}catch(e){}done=loadLocal();sel=null;profUI();render();attach();if(window.azsOnProf)azsOnProf()}
+window.azsAddProf=(n,m,x)=>{const id="p"+Date.now().toString(36);PROFS.push(Object.assign({id,n,m:m||"azs223"},x||{}));saveProfs();switchProf(id);return id};
+window.azsGetProfs=()=>PROFS;window.azsGetProf=()=>PROFS.find(q=>q.id===PROF);
+window.azsUpdProf=o=>{const q=PROFS.find(x=>x.id===PROF);if(q){Object.assign(q,o);saveProfs();profUI()}};
 document.getElementById("profSel").onchange=e=>switchProf(e.target.value);
-document.getElementById("profNew").onclick=()=>{const n=prompt("Název zesilovače (např. výrobní číslo nebo majitel):","Zesilovač "+(PROFS.length+1));if(!n||!n.trim())return;const id="p"+Date.now().toString(36);PROFS.push({id,n:n.trim()});saveProfs();switchProf(id)};
-document.getElementById("profRen").onclick=()=>{const p=PROFS.find(q=>q.id===PROF);const n=prompt("Nový název zesilovače:",p.n);if(!n||!n.trim())return;p.n=n.trim();saveProfs();profUI()};
+document.getElementById("profNew").onclick=()=>{if(window.azsNewProf)azsNewProf()};
+document.getElementById("profRen").onclick=()=>{if(window.azsEditProf)azsEditProf()};
 document.getElementById("profDel").onclick=()=>{if(PROFS.length<2)return;const p=PROFS.find(q=>q.id===PROF);if(!confirm(`Smazat profil „${p.n}“ i s jeho odškrtnutím?`))return;if(REF&&synced){try{Promise.resolve(REF.set({done:{},at:new Date().toISOString()})).catch(()=>{})}catch(e){}}try{localStorage.removeItem(LK())}catch(e){}PROFS=PROFS.filter(q=>q.id!==PROF);saveProfs();switchProf(PROFS[0].id)};
 function attach(){
  if(UNSUB){try{UNSUB()}catch(e){}UNSUB=null}
@@ -1857,5 +1860,218 @@ function openZone(zn){
  t.onclick=function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};document.body.appendChild(t);
  function u(){t.classList.toggle('on',scrollY>600)}addEventListener('scroll',u,{passive:true});u();})();
 </script>
+<!--PROF2-->
+<style>
+.pm-bg{position:fixed;inset:0;z-index:150;background:rgba(5,15,18,.65);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.pm{background:var(--card);color:var(--ink);border-radius:16px;max-width:620px;width:100%;padding:18px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.pm h2{margin:0 0 4px;font-size:24px}
+.pm label{display:block;font-weight:700;margin:14px 0 4px}
+.pm input,.pm select,.pm textarea{width:100%;box-sizing:border-box;font:500 16px Barlow,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.pm .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.pm .row button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--tr);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+.pm .row button.pri{background:var(--tr);color:#fff}
+.pm .hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+.pm .minfo{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px;background:var(--bg);font-size:14px}
+.pm .err{color:var(--red);font-weight:600;font-size:14px;margin-top:6px}
+.badge{display:inline-block;font:700 12px Barlow,sans-serif;padding:2px 8px;border-radius:10px;vertical-align:middle}
+.badge.ok{background:var(--ok);color:#fff}.badge.part{background:#e8a400;color:#000}.badge.no{background:var(--line);color:var(--ink)}
+#modelv{display:none}
+body.om #modelv.on{display:block}
+body.om #sch,body.om #fot,body.om #mer,body.om .prog,body.om aside,body.om #vFot,body.om #vMer,body.om .ctrl [data-f]{display:none!important}
+.mv-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mv-card{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px;margin:12px 0}
+.mv-card h3{margin:0 0 8px;font-size:20px}
+.mv-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.mv-kv b{white-space:nowrap}
+.it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.it.have{border-color:var(--ok)}
+.it .t{display:flex;gap:8px;align-items:flex-start}
+.it .t input{width:22px;height:22px;margin-top:2px;flex:none}
+.it .t .n{font-weight:700}
+.it .t .req{font:700 11px Barlow,sans-serif;color:var(--red);margin-left:6px}
+.it .d{font-size:14px;color:var(--mute);margin:2px 0 6px 30px}
+.it .ph{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 30px}
+.it .ph figure{margin:0;position:relative}
+.it .ph img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.it .ph button.x{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.it .acts{display:flex;gap:8px;margin:8px 0 0 30px;flex-wrap:wrap}
+.it .acts button,.mv-btn{min-height:38px;padding:0 14px;border-radius:19px;border:1.5px solid var(--tr);background:var(--card);color:var(--ink);font:700 14px Barlow,sans-serif;cursor:pointer}
+.it textarea{margin:8px 0 0 30px;width:calc(100% - 30px);box-sizing:border-box;min-height:38px;font:500 14px Barlow,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.mv-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}
+.mv-bar i{display:block;height:100%;background:var(--ok)}
+</style>
+<div id="pmRoot"></div>
+<script>
+(function(){
+// ---------- Katalog modelů (údaje z radiomuseum.org; „?“ = nejistý rok podle zdroje) ----------
+var RM='https://www.radiomuseum.org/r/';
+var M=[
+ {g:'Zesilovače Tesla',l:[
+  {id:'azs223',n:'Tesla AZS 223',t:'zes',r:'1990 ?',p:'50 W',full:1},
+  {id:'azs222',n:'Tesla AZS 222',t:'zes',r:'1987'},
+  {id:'azs220',n:'Tesla AZS 220',t:'zes',r:'1985'},
+  {id:'azs217',n:'Tesla AZS 217',t:'zes',r:'1980–1982',p:'30 W'},
+  {id:'azs215',n:'Tesla AZS 215',t:'zes',r:'1975/76'},
+  {id:'azs179',n:'Tesla AZS 179',t:'zes',r:'1974/75'},
+  {id:'azs200',n:'Tesla AZS 200',t:'zes',r:'1973/74'},
+  {id:'azs175',n:'Tesla AZS 175',t:'zes',r:'1969–1971'},
+  {id:'azs171',n:'Tesla AZS 171/A',t:'zes'},
+  {id:'azs301',n:'Tesla AZS 301',t:'zes',r:'1970'},
+  {id:'azs100l',n:'Tesla AZS 100L',t:'zes'},
+  {id:'azs022',n:'Tesla AZS 022',t:'zes'},
+  {id:'azs021',n:'Tesla AZS 021',t:'zes'}]},
+ {g:'Jiné české zesilovače',l:[
+  {id:'tw140',n:'Transiwatt Studio TW 140',t:'zes',r:'1976 ?',vyr:'Elektronika Praha, Lhotka nad Modřany (není výrobek Tesly – stavebnice)',
+   p:'2× 50 W sinus do 4 Ω, hudební výkon 2× 70 W',part:1,
+   info:[['Výrobce','Elektronika Praha, Lhotka nad Modřany – stavebnice (součástky + návod)'],['Rok','1976 ? (nejisté)'],['Výkon','2× 50 W sinus do 4 Ω, hudební 2× 70 W'],['Polovodiče','20 tranzistorů'],['Vstupy','magnetodynamická přenoska, magnetofon, tuner'],['Rozměry / hmotnost','429 × 88 × 290 mm, 6,2 kg'],['Napájení','220 V střídavých']],
+   src:[['radiomuseum.org – údaje (schéma na vyžádání)',RM+'elektra_transiwatt_studio_tw_140t.html'],['elektrotanya.com – „TRANSIWATT STUDIO TW140 SCH“ (schéma ke stažení, stránka s reklamami)','https://elektrotanya.com/transiwatt_studio_tw140_sch.pdf/download.html']]}]},
+ {g:'Gramofony Tesla',l:[
+  {id:'nc500',n:'Tesla NC 500',t:'gramo',p:'jen 33 ot./min, řemínek, přenoska VM 2103'},
+  {id:'nc470',n:'Tesla NC 470',t:'gramo',p:'řemínek, přenoska VM 2102, Tesla Litovel (export jako NAD 5120)'},
+  {id:'nc450',n:'Tesla NC 450',t:'gramo',r:'1975–1978',p:'poloautomat, řemínek'},
+  {id:'nc430',n:'Tesla NC 430',t:'gramo',p:'přenoska VM 1202'},
+  {id:'nc420',n:'Tesla NC 420',t:'gramo',p:'33/45, přenoska VM 2101'},
+  {id:'nc410',n:'Tesla NC 410',t:'gramo',r:'1968–1974',p:'3 rychlosti'},
+  {id:'nc120',n:'Tesla NC 120',t:'gramo',p:'šasi HC 12'},
+  {id:'nc070',n:'Tesla NC 070',t:'gramo'},
+  {id:'nc710',n:'Tesla NC 710 / NZC 710',t:'gramo',p:'šasi HC 71'},
+  {id:'nzc431',n:'Tesla NZC 431',t:'gramo'},
+  {id:'nzc420',n:'Tesla NZC 420',t:'gramo'},
+  {id:'nzc300',n:'Tesla NZC 300',t:'gramo'}]},
+ {g:'Jiný přístroj',l:[{id:'vlastni',n:'Jiný přístroj (napíšu sám)',t:'zes'}]}
+];
+var BY={};M.forEach(function(g){g.l.forEach(function(x){BY[x.id]=x})});
+window.azsModelLabel=function(m){if(!m||m==='azs223')return'';var x=BY[m];return' – '+(x?x.n.replace('Tesla ',''):m)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+// ---------- Podklady, které potřebuji pro celou stránku ----------
+var REQ={
+ zes:[
+  ['sch','Schéma zapojení','Celé a čitelné – sken nebo ostrá fotka každé části. Pokud má schéma tabulku napětí, musí být vidět.',1],
+  ['dpsS','Výkres desky – strana součástek','Ze servisního návodu (pokud existuje).',0],
+  ['dpsP','Výkres desky – strana spojů','Ze servisního návodu (pokud existuje).',0],
+  ['foto','Fotka celé desky shora','Kolmo, ostře, za denního světla, celá deska v záběru.',1],
+  ['det','Detailní fotky desky po částech','Tak, aby šly přečíst potisky (čísla R, C, T) i hodnoty na kondenzátorech.',1],
+  ['konc','Koncové tranzistory a chladič','Shora i zespodu (nožičky).',1],
+  ['zdroj','Zdroj','Trafo, pojistky, usměrňovač, velké filtrační kondenzátory.',1],
+  ['stit','Štítek / výrobní číslo','Zadní panel nebo štítek na šasi.',0],
+  ['navod','Servisní / uživatelský návod','PDF nebo fotky stránek, pokud máš.',0],
+  ['doma','Co už máš doma (díly)','Fotka nebo seznam kondenzátorů a dílů, které máš.',0]],
+ gramo:[
+  ['sch','Schéma (motor, vypínače, předzesilovač pokud je)','Ze servisního návodu nebo sken.',1],
+  ['celek','Fotka gramofonu celkově','Shora, s talířem i bez talíře.',1],
+  ['spod','Spodní strana šasi','Po sejmutí dna – motor, kabeláž, mechanika.',1],
+  ['motor','Motor a pohon','Motor, řemínek / převody, kladka.',1],
+  ['rameno','Rameno a přenoska','Typ přenosky (VM…), stav hrotu, kabely.',1],
+  ['stit','Štítek / výrobní číslo','',0],
+  ['navod','Servisní / uživatelský návod','PDF nebo fotky stránek.',0],
+  ['doma','Co už máš doma (díly)','Řemínek, přenoska, hrot…',0]]};
+
+// ---------- IndexedDB pro fotky (jen v tomto zařízení) ----------
+var DBN='azs-podklady',dbp=null;
+function idb(){if(dbp)return dbp;dbp=new Promise(function(res,rej){var q=indexedDB.open(DBN,1);q.onupgradeneeded=function(){q.result.createObjectStore('f',{keyPath:'k'})};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}});return dbp}
+function tx(mode){return idb().then(function(d){return d.transaction('f',mode).objectStore('f')})}
+function putF(o){return tx('readwrite').then(function(s){return new Promise(function(r,j){var q=s.put(o);q.onsuccess=function(){r()};q.onerror=function(){j(q.error)}})})}
+function delF(k){return tx('readwrite').then(function(s){return new Promise(function(r){var q=s.delete(k);q.onsuccess=function(){r()};q.onerror=function(){r()}})})}
+function listF(pref){return tx('readonly').then(function(s){return new Promise(function(r){var out=[];var q=s.openCursor();q.onsuccess=function(){var c=q.result;if(!c){r(out);return}if(String(c.key).indexOf(pref)===0)out.push(c.value);c.continue()};q.onerror=function(){r(out)}})})}
+
+// ---------- stav položek ----------
+function SK(id){return'azs223-intake:'+id}
+function getS(id){try{return JSON.parse(localStorage.getItem(SK(id))||'{}')}catch(e){return{}}}
+function setS(id,o){try{localStorage.setItem(SK(id),JSON.stringify(o))}catch(e){}}
+
+// ---------- modální okno: založit / upravit ----------
+var root=document.getElementById('pmRoot');
+function opts(sel){return M.map(function(g){return'<optgroup label="'+esc(g.g)+'">'+g.l.map(function(x){return'<option value="'+x.id+'"'+(x.id===sel?' selected':'')+'>'+esc(x.n)+(x.r?' ('+esc(x.r)+')':'')+(x.full?' ✓ hotová stránka':x.part?' – částečně':'')+'</option>'}).join('')+'</optgroup>'}).join('')}
+function minfo(id){var x=BY[id];if(!x)return'';var st=x.full?'<span class="badge ok">✓ kompletní stránka</span>':x.part?'<span class="badge part">částečná stránka – doplníme podklady</span>':'<span class="badge no">stránka vznikne po dodání podkladů</span>';
+ return'<div class="minfo"><b>'+esc(x.n)+'</b> '+st+'<br>'+(x.vyr?esc(x.vyr)+'<br>':'')+(x.r?'Rok: '+esc(x.r)+'<br>':'')+(x.p?esc(x.p):'')+'</div>'}
+function modal(edit){
+ var p=edit&&window.azsGetProf?azsGetProf():null,m=p?(p.m||'azs223'):'azs223';
+ root.innerHTML='<div class="pm-bg" role="dialog" aria-modal="true" aria-labelledby="pmT"><div class="pm"><h2 id="pmT">'+(edit?'Upravit přístroj':'Založit nový přístroj')+'</h2>'+
+ '<p class="hint">Každý přístroj má vlastní odškrtávání, podklady a poznámky. Ukládá se jen v tomto zařízení – zálohu uděláš tlačítkem ⬇ Záloha.</p>'+
+ '<label for="pmM">Typ přístroje</label><select id="pmM">'+opts(m)+'</select><div id="pmInfo">'+minfo(m)+'</div>'+
+ '<div id="pmVl" hidden><label for="pmVn">Název přístroje</label><input id="pmVn" placeholder="např. Tesla AZS 229" value="'+esc(p&&p.vn||'')+'"></div>'+
+ '<label for="pmN">Pojmenování tohoto kusu</label><input id="pmN" placeholder="např. Můj AZS 223, výr. č. 8865" value="'+esc(p?p.n:'')+'">'+
+ '<p class="hint">Hodí se, když máš víc kusů stejného typu – třeba výrobní číslo nebo majitel.</p>'+
+ '<label for="pmP">Poznámka (nepovinné)</label><textarea id="pmP" rows="2" placeholder="stav, odkud je, co nehraje…">'+esc(p&&p.pz||'')+'</textarea>'+
+ '<div class="err" id="pmE" role="alert"></div>'+
+ '<div class="row"><button type="button" id="pmC">Zrušit</button><button type="button" class="pri" id="pmOk">'+(edit?'Uložit':'Založit')+'</button></div></div></div>';
+ var sel=document.getElementById('pmM'),nm=document.getElementById('pmN'),vl=document.getElementById('pmVl');
+ function upd(){document.getElementById('pmInfo').innerHTML=minfo(sel.value);vl.hidden=sel.value!=='vlastni';document.getElementById('pmE').textContent=''}
+ sel.onchange=upd;upd();
+ if(edit&&p&&(p.m||'azs223')==='azs223'&&PROFSONE()){}
+ document.getElementById('pmC').onclick=close;
+ root.querySelector('.pm-bg').addEventListener('click',function(e){if(e.target===this)close()});
+ document.getElementById('pmOk').onclick=function(){
+  var mm=sel.value,n=nm.value.trim(),vn=(document.getElementById('pmVn').value||'').trim(),err=document.getElementById('pmE');
+  if(mm==='vlastni'&&!vn){err.textContent='Napiš název přístroje.';document.getElementById('pmVn').focus();return}
+  if(!n)n=(mm==='vlastni'?vn:BY[mm].n);
+  var x={pz:document.getElementById('pmP').value.trim()};if(mm==='vlastni')x.vn=vn;
+  if(edit){x.n=n;x.m=mm;azsUpdProf(x);window.azsOnProf&&azsOnProf()}else azsAddProf(n,mm,x);
+  close()};
+ setTimeout(function(){nm.focus()},50);
+ document.addEventListener('keydown',esck);
+}
+function esck(e){if(e.key==='Escape')close()}
+function close(){root.innerHTML='';document.removeEventListener('keydown',esck)}
+window.azsNewProf=function(){modal(false)};
+window.azsEditProf=function(){modal(true)};
+
+// ---------- stránka přístroje, který ještě nemá kompletní data ----------
+var mv=document.createElement('div');mv.id='modelv';
+var sec=document.querySelector('main>section');if(sec)sec.insertBefore(mv,sec.firstChild);
+var h1=document.querySelector('header.top h1'),h1o=h1?h1.textContent:'';
+var vS=document.getElementById('vSch'),vSo=null;
+function setTab(om){if(!vS)return;if(vSo===null)vSo=vS.innerHTML;var mob=!!vS.closest('.mNav');vS.innerHTML=om?(mob?'<i>📋</i>Podklady':'📋 Podklady'):vSo}
+function vis(){var om=document.body.classList.contains('om'),h=location.hash.slice(1);mv.classList.toggle('on',om&&h!=='wiki'&&h!=='navod')}
+addEventListener('hashchange',vis);
+function render(){
+ var p=window.azsGetProf?azsGetProf():null,m=p?(p.m||'azs223'):'azs223',om=m!=='azs223';
+ document.body.classList.toggle('om',om);setTab(om);
+ if(h1)h1.textContent=om?((m==='vlastni'?(p.vn||'Vlastní přístroj'):BY[m]?BY[m].n:m)+' – '+(p.n||'')):h1o;
+ vis();if(!om){mv.innerHTML='';return}
+ var x=BY[m]||{n:p.vn||m,t:'zes'},req=REQ[x.t]||REQ.zes,st=getS(p.id),nReq=req.filter(function(r){return r[3]}).length,
+  okReq=req.filter(function(r){return r[3]&&st[r[0]]&&st[r[0]].h}).length,okAll=req.filter(function(r){return st[r[0]]&&st[r[0]].h}).length;
+ var h='<h2 style="font-size:26px;margin:0 0 4px">'+esc(m==='vlastni'?p.vn:x.n)+'</h2><div class="mv-h">'+(x.part?'<span class="badge part">částečná stránka</span>':'<span class="badge no">stránka zatím není</span>')+(p.pz?'<span style="color:var(--mute)">'+esc(p.pz)+'</span>':'')+'</div>';
+ if(x.info||x.src||x.r||x.p){h+='<div class="mv-card"><h3>Co o něm víme</h3>';
+  if(x.info)h+='<div class="mv-kv">'+x.info.map(function(i){return'<b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span>'}).join('')+'</div>';
+  else if(x.r||x.p)h+='<div class="mv-kv">'+(x.r?'<b>Rok</b><span>'+esc(x.r)+'</span>':'')+(x.p?'<b>Údaje</b><span>'+esc(x.p)+'</span>':'')+'</div>';
+  if(x.src)h+='<p style="margin:10px 0 0"><b>Zdroje a dokumentace:</b></p><ul style="margin:4px 0 0;padding-left:20px">'+x.src.map(function(s){return'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join('')+'</ul>';
+  h+='<p class="hint" style="margin:8px 0 0">Údaje jsou z uvedených zdrojů. Nic z toho jsem neměřil na tvém kusu.</p></div>'}
+ h+='<div class="mv-card"><h3>Podklady pro celou stránku</h3><p style="margin:0 0 4px">Povinné: <b>'+okReq+' / '+nReq+'</b> · celkem '+okAll+' / '+req.length+'</p><div class="mv-bar"><i style="width:'+(nReq?okReq/nReq*100:0)+'%"></i></div>'+
+  '<p class="hint">Ke každé položce přidej fotky (zůstávají v tomto zařízení) a zaškrtni ji. Až budou všechny povinné, stáhni balíček podkladů a pošli ho Claudovi v projektu „Oprava AZS223“ – vytvoří stejnou stránku jako pro AZS 223: schéma, fotku desky se značkami, seznam kondenzátorů s náhradami, Wiki, měření a mapy chyb.</p>'+
+  '<div class="mv-h" style="margin:8px 0"><button class="mv-btn" id="mvZip">⬇ Stáhnout balíček podkladů (ZIP)</button></div><div id="mvZipE" class="hint" role="status"></div>'+
+  req.map(function(r){var s=st[r[0]]||{};return'<div class="it'+(s.h?' have':'')+'" data-k="'+r[0]+'"><div class="t"><input type="checkbox" id="it_'+r[0]+'"'+(s.h?' checked':'')+'><label for="it_'+r[0]+'" class="n">'+esc(r[1])+(r[3]?'<span class="req">POVINNÉ</span>':'')+'</label></div>'+(r[2]?'<div class="d">'+esc(r[2])+'</div>':'')+
+   '<div class="ph" id="ph_'+r[0]+'"></div><div class="acts"><button type="button" data-add="'+r[0]+'">📷 Přidat fotku / soubor</button></div><input type="file" accept="image/*,application/pdf" multiple hidden data-file="'+r[0]+'"><textarea data-note="'+r[0]+'" placeholder="poznámka (nepovinné)">'+esc(s.n||'')+'</textarea></div>'}).join('')+'</div>';
+ h+='<div class="mv-card"><h3>Co můžeš používat už teď</h3><ul style="margin:0;padding-left:20px"><li><a href="#wiki" onclick="azsWiki&&setTimeout(function(){var z=document.getElementById(\'zaklady\');z&&z.scrollIntoView()},300)">📖 Wiki – základy součástek</a> (obecné, platí pro každý přístroj)</li><li><a href="#navod">📘 Návod k osciloskopu</a></li><li>Odškrtávání součástek, fotka desky se značkami a měření vzniknou s kompletní stránkou.</li></ul></div>';
+ mv.innerHTML=h;
+ req.forEach(function(r){showPh(p.id,r[0])});
+}
+function showPh(pid,k){listF(pid+'|'+k+'|').then(function(a){var el=document.getElementById('ph_'+k);if(!el)return;el.innerHTML='';a.forEach(function(f){var fig=document.createElement('figure');var u=URL.createObjectURL(f.b);
+  fig.innerHTML=(f.t&&f.t.indexOf('image')===0?'<img alt="'+esc(f.nm)+'">':'<div style="width:84px;height:84px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:12px;text-align:center;padding:4px;box-sizing:border-box">📄 '+esc(f.nm.slice(0,20))+'</div>')+'<button class="x" aria-label="Odebrat">×</button>';
+  var im=fig.querySelector('img');if(im){im.src=u;im.onclick=function(){if(window.azsLB)azsLB(u)}}
+  fig.querySelector('.x').onclick=function(){if(confirm('Odebrat „'+f.nm+'“?'))delF(f.k).then(function(){showPh(pid,k)})};el.appendChild(fig)})})}
+mv.addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(b){var i=mv.querySelector('[data-file="'+b.dataset.add+'"]');i.value='';i.click()}
+ if(e.target.id==='mvZip')zip()});
+mv.addEventListener('change',function(e){var p=azsGetProf(),st=getS(p.id),t=e.target;
+ if(t.type==='checkbox'&&t.id.indexOf('it_')===0){var k=t.id.slice(3);st[k]=st[k]||{};st[k].h=t.checked;setS(p.id,st);render()}
+ if(t.dataset.file){var k2=t.dataset.file;Promise.all([].map.call(t.files,function(f){return putF({k:p.id+'|'+k2+'|'+Date.now()+Math.random().toString(36).slice(2,6),b:f,nm:f.name,t:f.type})})).then(function(){st[k2]=st[k2]||{};if(!st[k2].h){st[k2].h=true;setS(p.id,st);render()}else showPh(p.id,k2)}).catch(function(){alert('Soubor se nepodařilo uložit (málo místa v zařízení?).')})}});
+mv.addEventListener('input',function(e){var t=e.target;if(t.dataset.note===undefined)return;var p=azsGetProf(),st=getS(p.id);st[t.dataset.note]=st[t.dataset.note]||{};st[t.dataset.note].n=t.value;setS(p.id,st)});
+function zip(){var p=azsGetProf(),m=p.m,x=BY[m]||{t:'zes',n:p.vn},req=REQ[x.t]||REQ.zes,st=getS(p.id),out=document.getElementById('mvZipE');out.textContent='Připravuji balíček…';
+ function go(){var Z=new JSZip();listF(p.id+'|').then(function(a){var info={pristroj:m==='vlastni'?p.vn:x.n,model:m,kus:p.n,poznamka:p.pz||'',vytvoreno:new Date().toISOString(),polozky:req.map(function(r){return{id:r[0],nazev:r[1],povinne:!!r[3],mam:!!(st[r[0]]&&st[r[0]].h),poznamka:(st[r[0]]&&st[r[0]].n)||''}})};
+  Z.file('podklady.json',JSON.stringify(info,null,1));a.forEach(function(f){var k=f.k.split('|')[1];Z.file(k+'/'+f.nm,f.b)});
+  return Z.generateAsync({type:'blob'})}).then(function(b){var l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='podklady-'+(m==='vlastni'?'vlastni':m)+'-'+new Date().toISOString().slice(0,10)+'.zip';document.body.appendChild(l);l.click();setTimeout(function(){l.remove()},500);out.textContent='Hotovo – balíček je ve Stažených souborech.'}).catch(function(){out.textContent='Balíček se nepodařilo vytvořit.'})}
+ if(window.JSZip)go();else{var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=go;sc.onerror=function(){out.textContent='Bez internetu nejde balíček vytvořit.'};document.head.appendChild(sc)}}
+window.azsOnProf=render;
+// ---------- jednorázový import přes odkaz #import=… ----------
+(function(){var h=location.hash;if(h.indexOf('#import=')!==0)return;try{var j=JSON.parse(decodeURIComponent(escape(atob(h.slice(8).replace(/-/g,'+').replace(/_/g,'/')))));
+ if(j&&j.app==='azs223'&&j.ls&&confirm('Načíst tvůj postup z verze v Claude ('+(j.at||'').slice(0,10)+')? Současné odškrtnutí v tomto zařízení se přepíše.')){for(var k in j.ls)if(k.indexOf('azs223')===0)localStorage.setItem(k,j.ls[k]);history.replaceState(null,'',location.pathname);location.reload();return}}catch(e){alert('Odkaz pro načtení postupu je poškozený.')}
+ history.replaceState(null,'',location.pathname)})();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(render,0)});else setTimeout(render,0);
+setTimeout(render,600);
+})();
+</script>
+<!--/PROF2-->
+
 </body>
 </html>
