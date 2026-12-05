@@ -1999,7 +1999,6 @@ function modal(edit){
  var sel=document.getElementById('pmM'),nm=document.getElementById('pmN'),vl=document.getElementById('pmVl');
  function upd(){document.getElementById('pmInfo').innerHTML=minfo(sel.value);vl.hidden=sel.value!=='vlastni';document.getElementById('pmE').textContent=''}
  sel.onchange=upd;upd();
- if(edit&&p&&(p.m||'azs223')==='azs223'&&PROFSONE()){}
  document.getElementById('pmC').onclick=close;
  root.querySelector('.pm-bg').addEventListener('click',function(e){if(e.target===this)close()});
  document.getElementById('pmOk').onclick=function(){
@@ -2007,8 +2006,7 @@ function modal(edit){
   if(mm==='vlastni'&&!vn){err.textContent='Napiš název přístroje.';document.getElementById('pmVn').focus();return}
   if(!n)n=(mm==='vlastni'?vn:BY[mm].n);
   var x={pz:document.getElementById('pmP').value.trim()};if(mm==='vlastni')x.vn=vn;
-  if(edit){x.n=n;x.m=mm;azsUpdProf(x);window.azsOnProf&&azsOnProf()}else azsAddProf(n,mm,x);
-  close()};
+  try{if(edit){x.n=n;x.m=mm;azsUpdProf(x);window.azsOnProf&&azsOnProf()}else azsAddProf(n,mm,x)}finally{close()}};
  setTimeout(function(){nm.focus()},50);
  document.addEventListener('keydown',esck);
 }
