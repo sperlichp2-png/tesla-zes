@@ -2187,8 +2187,10 @@ function render(){
   '<p class="hint" style="margin:0 0 6px">Zapiš si, co budeš měnit (označení ze schématu, hodnota). Odškrtávej jako u AZS 223. Synchronizuje se mezi mobilem a PC.</p>'+
   pl.map(function(q,i){return'<div class="it'+(q.d?' have':'')+'" style="padding:8px"><div style="display:grid;grid-template-columns:28px 1fr 1fr 34px;gap:6px;align-items:center"><input type="checkbox" data-pd="'+i+'"'+(q.d?' checked':'')+' aria-label="hotovo" style="width:22px;height:22px"><input data-pn="'+i+'" value="'+esc(q.n||'')+'" placeholder="např. C12" style="font:600 15px Barlow,sans-serif;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0"><input data-pv="'+i+'" value="'+esc(q.v||'')+'" placeholder="např. 100µF 35V" style="font:500 15px Barlow,sans-serif;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0"><button type="button" data-px="'+i+'" aria-label="smazat" style="border:0;background:none;font-size:18px;cursor:pointer;color:var(--red)">✕</button></div></div>'}).join('')+
   '<div class="mv-h" style="margin:8px 0 0"><button class="mv-btn" data-padd="1">＋ Přidat součástku</button></div></div>';
- h+='<div class="mv-card"><h3>📤 Jak mi podklady poslat</h3><ol style="margin:0;padding-left:20px"><li>Klepni na <b>Stáhnout balíček</b> – všechny fotky a dokumenty se uloží do jednoho souboru ZIP.</li><li>Otevři chat s Claudem v projektu „Oprava AZS223“ a soubor ZIP přilož přes 📎 (nebo přilož fotky přímo).</li><li>Napiš „Tady jsou podklady k '+esc(mn)+'“. Posoudím, jestli stačí na kompletní stránku, a řeknu, co případně chybí.</li></ol>'+
-  '<div class="mv-h" style="margin:10px 0"><button class="mv-btn" id="mvZip">⬇ Stáhnout balíček podkladů (ZIP)</button></div><div id="mvZipE" class="hint" role="status"></div></div>';
+ h+='<div class="mv-card" style="border-color:var(--tr)"><h3>📤 Odeslat podklady Claudovi</h3><p style="margin:0 0 8px">Nahraje všechny fotky, dokumenty, poznámky a seznam součástek tohoto přístroje do tvého <b>soukromého</b> repozitáře na GitHubu. Pak Claudovi stačí napsat „podklady k '+esc(mn)+' jsou nahrané“.</p>'+
+  '<div class="mv-h"><button class="mv-btn" id="ghSend" style="min-height:48px;font-size:16px;background:var(--tr);color:#fff">☁ Odeslat Claudovi</button><button class="mv-btn" id="ghSet">⚙ Nastavení</button></div><div id="ghSt" class="hint" role="status" style="margin-top:6px"></div>'+
+  '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Jiná možnost: ZIP do chatu</summary><ol style="margin:6px 0 0;padding-left:20px"><li>Klepni na <b>Stáhnout balíček</b> – všechny fotky a dokumenty se uloží do jednoho souboru ZIP.</li><li>Otevři chat s Claudem v projektu „Oprava AZS223“ a soubor ZIP přilož přes 📎 (nebo přilož fotky přímo).</li><li>Napiš „Tady jsou podklady k '+esc(mn)+'“. Posoudím, jestli stačí na kompletní stránku, a řeknu, co případně chybí.</li></ol>'+
+  '<div class="mv-h" style="margin:10px 0"><button class="mv-btn" id="mvZip">⬇ Stáhnout balíček podkladů (ZIP)</button></div><div id="mvZipE" class="hint" role="status"></div></details></div>';
  h+='<div class="mv-card"><h3>✅ Seznam podkladů</h3><p class="hint" style="margin:0 0 6px">Položka se zaškrtne sama, jakmile k ní něco nahraješ. U každé můžeš přidat další soubory nebo poznámku.</p>'+
   req.map(function(r){var s=st[r[0]]||{};return'<div class="it'+(s.h?' have':'')+'" data-k="'+r[0]+'"><div class="t"><input type="checkbox" id="it_'+r[0]+'"'+(s.h?' checked':'')+'><label for="it_'+r[0]+'" class="n">'+esc(r[1])+(r[3]?'<span class="req">POVINNÉ</span>':'')+' <span class="hint" id="cnt_'+r[0]+'"></span></label></div>'+(r[2]?'<div class="d">'+esc(r[2])+'</div>':'')+
    '<div class="ph" id="ph_'+r[0]+'"></div><div class="acts"><button type="button" data-add="'+r[0]+'">📷 Fotka</button><button type="button" data-adddoc="'+r[0]+'">📄 Dokument</button></div><input type="file" accept="image/*" multiple hidden data-file="'+r[0]+'"><input type="file" multiple hidden data-file="'+r[0]+'" data-doc="1"><textarea data-note="'+r[0]+'" placeholder="poznámka (nepovinné) – třeba odkaz na schéma">'+esc(s.n||'')+'</textarea></div>'}).join('')+'</div>';
@@ -2214,7 +2216,7 @@ function showPh(pid,k){listF(pid+'|'+k+'|').then(function(a){var el=document.get
 mv.addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(b){var i=mv.querySelector('[data-file="'+b.dataset.add+'"]:not([data-doc])');i.value='';i.click()}
  var bd=e.target.closest('[data-adddoc]');if(bd){var i2=mv.querySelector('[data-file="'+bd.dataset.adddoc+'"][data-doc]');i2.value='';i2.click()}
  var q=e.target.closest('[data-qa]');if(q){var qi=document.getElementById(q.dataset.qa==='cam'?'mvQCam':'mvQDoc');qi.value='';qi.click()}
- if(e.target.id==='mvZip')zip()});
+ if(e.target.id==='mvZip')zip();if(e.target.id==='ghSend')ghSend();if(e.target.id==='ghSet')ghSet()});
 mv.addEventListener('change',function(e){var p=azsGetProf(),st=getS(p.id),t=e.target;
  if(t.type==='checkbox'&&t.id.indexOf('it_')===0){var k=t.id.slice(3);st[k]=st[k]||{};st[k].h=t.checked;setS(p.id,st);render()}
  if(t.dataset.file){var k2=t.dataset.file;Promise.all([].map.call(t.files,function(f){return putF({k:p.id+'|'+k2+'|'+Date.now()+Math.random().toString(36).slice(2,6),b:f,nm:f.name,t:f.type})})).then(function(){st[k2]=st[k2]||{};if(!st[k2].h){st[k2].h=true;setS(p.id,st);render()}else showPh(p.id,k2)}).catch(function(){alert('Soubor se nepodařilo uložit (málo místa v zařízení?).')})}});
@@ -2231,6 +2233,47 @@ function zip(){var p=azsGetProf(),m=p.m,x=BY[m]||{t:'zes',n:p.vn},req=REQ[x.t]||
   Z.file('podklady.json',JSON.stringify(info,null,1));a.forEach(function(f){var k=f.k.split('|')[1];Z.file(k+'/'+f.nm,f.b)});
   return Z.generateAsync({type:'blob'})}).then(function(b){var l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='podklady-'+(m==='vlastni'?'vlastni':m)+'-'+new Date().toISOString().slice(0,10)+'.zip';document.body.appendChild(l);l.click();setTimeout(function(){l.remove()},500);out.textContent='Hotovo – balíček je ve Stažených souborech.'}).catch(function(){out.textContent='Balíček se nepodařilo vytvořit.'})}
  if(window.JSZip)go();else{var sc=document.createElement('script');sc.src='jszip.min.js';sc.onload=go;sc.onerror=function(){out.textContent='Knihovnu pro ZIP se nepodařilo načíst.'};document.head.appendChild(sc)}}
+
+// ---------- Odeslání podkladů do soukromého repozitáře na GitHubu ----------
+var GK={tok:'zespod-token',repo:'zespod-repo'};
+function ghH(){return{'Authorization':'Bearer '+localStorage.getItem(GK.tok),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}
+function ghApi(path,o){o=o||{};o.headers=Object.assign(ghH(),o.headers||{});o.cache='no-store';return fetch('https://api.github.com'+path,o).then(function(r){if(r.status===404&&o.allow404)return null;if(!r.ok)return r.text().then(function(t){throw new Error(r.status===401?'Klíč neplatí (401).':r.status===403?'Klíč nemá oprávnění zapisovat do repozitáře (403).':r.status===404?'Repozitář nenalezen (404) – existuje a má klíč k němu přístup?':r.status===409||r.status===422?'Soubor se nepodařilo zapsat ('+r.status+').':'GitHub chyba '+r.status+'.')});return r.json()})}
+function slug(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'soubor'}
+function b64(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(',')[1]||'')};fr.onerror=function(){rej(fr.error)};fr.readAsDataURL(blob)})}
+function b64t(t){return btoa(unescape(encodeURIComponent(t)))}
+function ghSet(){var root=document.getElementById('pmRoot');var on=!!localStorage.getItem(GK.tok);
+ root.innerHTML='<div class="pm-bg" role="dialog" aria-modal="true"><div class="pm sy"><h2>⚙ Odesílání podkladů Claudovi</h2>'+
+ '<p>Podklady se nahrají do tvého <b>soukromého</b> repozitáře <b>tesla-zes-podklady</b>. Jednorázové nastavení:</p><ol style="padding-left:22px"><li>Na GitHubu vytvoř repozitář <b>tesla-zes-podklady</b> a zvol <b>Private</b> (soukromý). Stačí prázdný.</li>'+
+ '<li>Otevři <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">vytvoření klíče (Fine-grained token)</a>. Název třeba „AZS podklady“, platnost podle sebe.</li>'+
+ '<li>V části <b>Repository access</b> zvol <b>Only select repositories</b> a vyber <b>tesla-zes-podklady</b>.</li><li>V <b>Permissions → Repository permissions</b> nastav <b>Contents</b> na <b>Read and write</b>. Nic dalšího neměň.</li><li>Dole <b>Generate token</b>, klíč (začíná <code>github_pat_</code>) zkopíruj a vlož sem.</li></ol>'+
+ '<label for="ghTok">Klíč</label><input id="ghTok" type="password" autocomplete="off" placeholder="'+(on?'uložený – pro změnu vlož nový':'github_pat_…')+'">'+
+ '<label for="ghRepo">Repozitář</label><input id="ghRepo" value="'+esc(localStorage.getItem(GK.repo)||'sperlichp2-png/tesla-zes-podklady')+'">'+
+ '<p class="hint">Klíč se uloží jen v tomto zařízení a smí zapisovat jen do tohoto jednoho repozitáře. Na druhém zařízení ho vlož znovu, pokud odtud budeš chtít odesílat.</p><div class="err" id="ghE"></div>'+
+ '<div class="row">'+(on?'<button type="button" id="ghOff">Odebrat klíč</button>':'')+'<button type="button" id="ghC">Zavřít</button><button type="button" class="pri" id="ghOk">Uložit a ověřit</button></div></div></div>';
+ function cl(){root.innerHTML=''}
+ root.querySelector('#ghC').onclick=cl;root.querySelector('.pm-bg').addEventListener('click',function(e){if(e.target===this)cl()});
+ var off=root.querySelector('#ghOff');if(off)off.onclick=function(){localStorage.removeItem(GK.tok);cl()};
+ root.querySelector('#ghOk').onclick=function(){var t=root.querySelector('#ghTok').value.trim(),rp=root.querySelector('#ghRepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),E=root.querySelector('#ghE');
+  if(t){if(!/^(github_pat_|ghp_)\w+/.test(t)){E.textContent='Klíč má začínat github_pat_ (nebo ghp_).';return}localStorage.setItem(GK.tok,t)}
+  if(!localStorage.getItem(GK.tok)){E.textContent='Vlož klíč.';return}
+  if(!/^[\w.-]+\/[\w.-]+$/.test(rp)){E.textContent='Repozitář zadej jako jméno/repozitář.';return}
+  localStorage.setItem(GK.repo,rp);E.textContent='Ověřuji…';
+  ghApi('/repos/'+rp).then(function(j){if(!j.private){E.textContent='⚠ Repozitář je VEŘEJNÝ – fotky by viděl každý. Přepni ho na GitHubu na Private (Settings → Danger Zone → Change visibility).';return}
+   if(j.permissions&&!j.permissions.push){E.textContent='Klíč nemá právo zapisovat (Contents: Read and write).';return}
+   E.style.color='var(--ok)';E.textContent='✓ Vše v pořádku, můžeš odesílat.';setTimeout(cl,1200)}).catch(function(e){E.textContent=e.message})}}
+function ghSend(){var st0=document.getElementById('ghSt');if(!localStorage.getItem(GK.tok)||!localStorage.getItem(GK.repo)){ghSet();return}
+ var p=azsGetProf(),m=p.m,x=BY[m]||{t:'zes',n:p.vn},req=REQ[x.t]||REQ.zes,st=getS(p.id),rp=localStorage.getItem(GK.repo);
+ var base=slug(m==='vlastni'?p.vn:m)+'/'+slug(p.n||p.id);var SK2='zespod-sent:'+p.id,sent={};try{sent=JSON.parse(localStorage.getItem(SK2)||'{}')}catch(e){}
+ var btn=document.getElementById('ghSend');btn.disabled=true;st0.style.color='';st0.textContent='Kontroluji repozitář…';
+ function put(path,content,msg){return ghApi('/repos/'+rp+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'GET',allow404:true}).then(function(ex){var body={message:msg,content:content};if(ex&&ex.sha)body.sha=ex.sha;return ghApi('/repos/'+rp+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})}
+ ghApi('/repos/'+rp).then(function(j){if(!j.private)throw new Error('Repozitář je veřejný – odeslání zastaveno. Přepni ho na Private.');return listF(p.id+'|')}).then(function(a){
+  var todo=a.filter(function(f){return!sent[f.k]}),n=0;
+  var info={pristroj:m==='vlastni'?p.vn:x.n,model:m,kus:p.n,poznamka:p.pz||'',odeslano:new Date().toISOString(),soucastky:st._parts||[],polozky:req.map(function(r){return{id:r[0],nazev:r[1],povinne:!!r[3],mam:!!(st[r[0]]&&st[r[0]].h),poznamka:(st[r[0]]&&st[r[0]].n)||'',soubory:a.filter(function(f){return f.k.split('|')[1]===r[0]}).map(function(f){return f.nm})}})};
+  var chain=Promise.resolve();
+  todo.forEach(function(f){chain=chain.then(function(){n++;st0.textContent='Nahrávám '+n+' / '+todo.length+': '+f.nm+'…';var k=f.k.split('|');return b64(f.b).then(function(c){return put(base+'/'+k[1]+'/'+k[2].slice(-6)+'-'+slug(f.nm),c,'Podklady '+info.pristroj+': '+f.nm)}).then(function(){sent[f.k]=1;localStorage.setItem(SK2,JSON.stringify(sent))})})});
+  return chain.then(function(){st0.textContent='Ukládám přehled…';return put(base+'/podklady.json',b64t(JSON.stringify(info,null,1)),'Podklady '+info.pristroj+': přehled')}).then(function(){
+   st0.style.color='var(--ok)';st0.innerHTML='✓ Odesláno ('+todo.length+' nových souborů, celkem '+a.length+'). Teď napiš Claudovi: <b>„podklady k '+esc(info.pristroj)+' jsou nahrané“</b>.'})})
+ .catch(function(e){st0.style.color='var(--red)';st0.textContent='Odeslání selhalo: '+(e&&e.message||e)+' Už odeslané soubory zůstanou, příště se pošle jen zbytek.'}).then(function(){btn.disabled=false})}
 window.azsOnProf=render;
 // ---------- jednorázový import přes odkaz #import=… ----------
 (function(){var h=location.hash;if(h.indexOf('#import=')!==0)return;try{var j=JSON.parse(decodeURIComponent(escape(atob(h.slice(8).replace(/-/g,'+').replace(/_/g,'/')))));
