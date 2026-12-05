@@ -2355,5 +2355,78 @@ window.view(location.hash.slice(1));
 </script>
 <!--/NAV3-->
 
+<!--SYNC-->
+<style>
+#syncBtn.on{background:#2e8b57;border-color:#2e8b57;color:#fff}
+#syncBtn.err{background:#d7261e;border-color:#d7261e;color:#fff}
+.sy ol{padding-left:22px;margin:6px 0}.sy ol li{margin:6px 0}
+.sy .st{background:var(--trs);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:14px}
+.sy a{color:var(--tr);font-weight:700}
+</style>
+<script>
+(function(){
+var K={tok:'zessync-token',gist:'zessync-gist',at:'zessync-at',last:'zessync-last',ok:'zessync-okat'};
+var FILE='azs223-sync.json',API='https://api.github.com';
+var LS=window.localStorage,PS=Storage.prototype.setItem,PR=Storage.prototype.removeItem;
+function _set(k,v){PS.call(LS,k,v)}function _rem(k){PR.call(LS,k)}
+function synced(k){return k.indexOf('azs223')===0&&k!=='azs223-prof'&&k!=='azs223-pf'}
+function snap(){var o={};for(var i=0;i<LS.length;i++){var k=LS.key(i);if(synced(k))o[k]=LS.getItem(k)}return o}
+var applying=false,timer=null,busy=false;
+function dirty(){if(applying)return;_set(K.at,String(Date.now()));if(LS.getItem(K.tok)){clearTimeout(timer);timer=setTimeout(push,2500)}}
+Storage.prototype.setItem=function(k,v){if(this!==LS)return PS.call(this,k,v);var old=LS.getItem(k);PS.call(LS,k,v);if(synced(k)&&old!==String(v))dirty()};
+Storage.prototype.removeItem=function(k){if(this!==LS)return PR.call(this,k);var had=LS.getItem(k)!==null;PR.call(LS,k);if(synced(k)&&had)dirty()};
+function hdr(){return{'Authorization':'Bearer '+LS.getItem(K.tok),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign(hdr(),opt.headers||{});opt.cache='no-store';return fetch(API+path,opt).then(function(r){if(!r.ok)throw new Error(r.status===401?'Klíč neplatí nebo vypršel (401).':r.status===404?'Gist nenalezen (404) – klíč možná nemá oprávnění „gist“.':'GitHub odpověděl chybou '+r.status+'.');return r.status===204?null:r.json()})}
+function findGist(){var id=LS.getItem(K.gist);if(id)return Promise.resolve(id);
+ return api('/gists?per_page=100').then(function(a){var g=(a||[]).filter(function(x){return x.files&&x.files[FILE]})[0];if(g){_set(K.gist,g.id);return g.id}
+  return api('/gists',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description:'Tesla AZS 223 – synchronizace aplikace (neupravovat ručně)',public:false,files:(function(){var f={};f[FILE]={content:JSON.stringify({app:'azs223',at:0,ls:{}})};return f})()})}).then(function(g){_set(K.gist,g.id);return g.id})})}
+function readRemote(id){return api('/gists/'+id).then(function(g){var f=g.files[FILE];if(!f)return{at:0,ls:{}};if(f.truncated&&f.raw_url)return fetch(f.raw_url,{cache:'no-store'}).then(function(r){return r.json()});try{return JSON.parse(f.content)}catch(e){return{at:0,ls:{}}}})}
+function writeRemote(id,data){var f={};f[FILE]={content:JSON.stringify(data)};return api('/gists/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:f})})}
+function status(t,cls){var b=document.getElementById('syncBtn');if(b){b.classList.remove('on','err');if(cls)b.classList.add(cls);b.title=t}var s=document.getElementById('syncSt');if(s)s.textContent=t}
+function hm(ms){var d=new Date(+ms);return d.toLocaleDateString('cs-CZ')+' '+d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}
+function apply(r){applying=true;try{var cur=snap();for(var k in cur)if(!(k in r.ls))_rem(k);for(var k2 in r.ls)_set(k2,r.ls[k2]);_set(K.at,String(r.at));_set(K.last,String(r.at))}finally{applying=false}}
+function sync(reason){if(!LS.getItem(K.tok)||busy)return Promise.resolve();busy=true;status('Synchronizuji…');
+ var la=+(LS.getItem(K.at)||0),last=+(LS.getItem(K.last)||0);
+ return findGist().then(function(id){return readRemote(id).then(function(r){var ra=+(r.at||0);
+  if(ra>last&&ra>=la){var before=JSON.stringify(snap());apply(r);_set(K.ok,String(Date.now()));status('Synchronizováno '+hm(Date.now()),'on');if(JSON.stringify(snap())!==before){sessionStorage.setItem('zessync-reload','1');location.reload()}return}
+  if(la>last||ra<la){var d={app:'azs223',at:la||Date.now(),ls:snap()};return writeRemote(id,d).then(function(){_set(K.last,String(d.at));_set(K.ok,String(Date.now()));status('Synchronizováno '+hm(Date.now()),'on')})}
+  _set(K.ok,String(Date.now()));status('Synchronizováno '+hm(Date.now()),'on')})})
+ .catch(function(e){status('Chyba synchronizace: '+(e&&e.message||e),'err')}).then(function(){busy=false})}
+function push(){sync('push')}
+// UI
+function modal(){var on=!!LS.getItem(K.tok),root=document.createElement('div');
+ root.innerHTML='<div class="pm-bg" role="dialog" aria-modal="true"><div class="pm sy"><h2>☁ Synchronizace mobil ↔ PC</h2>'+
+ (on?'<p>Synchronizace je <b>zapnutá</b>. Odškrtnutí, profily, hotové kroky a poznámky se ukládají do soukromého Gistu na tvém GitHubu a ostatní zařízení si je stáhnou při otevření aplikace. Fotky podkladů se nesynchronizují (zůstávají v zařízení).</p>':
+ '<p>Odškrtnutí, profily, hotové kroky a poznámky se budou ukládat do <b>soukromého Gistu</b> na tvém GitHubu (malý soubor jen pro tebe). Stejný klíč vložíš na mobilu i na PC – pak se data drží stejná. Fotky podkladů se nesynchronizují.</p>'+
+ '<ol><li>Na GitHubu otevři <a href="https://github.com/settings/tokens/new?scopes=gist&description=AZS%20223%20synchronizace" target="_blank" rel="noopener">vytvoření klíče (Personal access token – classic)</a>. Oprávnění <b>gist</b> už bude zaškrtnuté, nic dalšího nezaškrtávej.</li><li>Expiration (platnost) nastav podle sebe – „No expiration“ = nevyprší.</li><li>Dole klikni <b>Generate token</b> a klíč (začíná <code>ghp_</code>) zkopíruj.</li><li>Vlož ho sem. Na druhém zařízení vlož <b>stejný</b> klíč (pošli si ho třeba e-mailem sám sobě a pak zprávu smaž).</li></ol>'+
+ '<label for="syTok">Klíč (token)</label><input id="syTok" type="password" autocomplete="off" placeholder="ghp_…">')+
+ '<div class="st" id="syncSt">'+(LS.getItem(K.ok)?'Naposledy synchronizováno '+hm(LS.getItem(K.ok)):'Zatím nesynchronizováno.')+'</div>'+
+ '<p class="hint">Klíč se uloží jen v tomto prohlížeči a smí jen zapisovat do tvých Gistů – k repozitářům ani účtu přístup nemá. Kdykoli ho zrušíš na GitHubu v Settings → Developer settings → Tokens.</p>'+
+ '<div class="row">'+(on?'<button type="button" id="syOff">Odpojit toto zařízení</button><button type="button" id="syNow">Synchronizovat teď</button>':'')+'<button type="button" id="syC">Zavřít</button>'+(on?'':'<button type="button" class="pri" id="syOk">Zapnout synchronizaci</button>')+'</div></div></div>';
+ document.body.appendChild(root);function close(){root.remove()}
+ root.querySelector('#syC').onclick=close;root.querySelector('.pm-bg').addEventListener('click',function(e){if(e.target===this)close()});
+ var ok=root.querySelector('#syOk');if(ok)ok.onclick=function(){var t=root.querySelector('#syTok').value.trim();if(!/^(ghp_|github_pat_)\w+/.test(t)){status('Tohle nevypadá jako klíč – má začínat ghp_ nebo github_pat_.','err');return}
+  _set(K.tok,t);_rem(K.gist);_rem(K.last);status('Připojuji…');
+  // první spojení: když vzdálená data existují a místní nic nemá, převezmi vzdálená; jinak nahraj místní
+  findGist().then(function(id){return readRemote(id).then(function(r){var has=r&&r.ls&&Object.keys(r.ls).length;
+   if(has){var mine=Object.keys(snap()).length;var takeRemote=!mine||confirm('Na GitHubu už jsou uložená data (z '+hm(r.at)+').\n\nOK = převzít data z GitHubu (doporučeno na druhém zařízení)\nZrušit = nahrát data z tohoto zařízení a přepsat GitHub');
+    if(takeRemote){apply(r);location.reload();return}}
+   var d={app:'azs223',at:Date.now(),ls:snap()};_set(K.at,String(d.at));return writeRemote(id,d).then(function(){_set(K.last,String(d.at));_set(K.ok,String(Date.now()));status('Synchronizace zapnutá ✓','on');setTimeout(close,1200)})})})
+  .catch(function(e){_rem(K.tok);status('Nepodařilo se připojit: '+(e&&e.message||e),'err')})};
+ var off=root.querySelector('#syOff');if(off)off.onclick=function(){if(!confirm('Odpojit synchronizaci na tomto zařízení? Data zůstanou v zařízení i na GitHubu.'))return;[K.tok,K.gist,K.last,K.ok].forEach(_rem);status('Synchronizace vypnutá');close()};
+ var nw=root.querySelector('#syNow');if(nw)nw.onclick=function(){sync('manual')};
+}
+var prof=document.querySelector('header.top .prof');
+if(prof){var b=document.createElement('button');b.id='syncBtn';b.type='button';b.textContent='☁ Synchronizace';b.onclick=modal;var imp=document.getElementById('bakImp');prof.insertBefore(b,imp?imp.nextSibling:null)}
+if(LS.getItem(K.tok)){document.getElementById('syncBtn').classList.add('on');
+ if(sessionStorage.getItem('zessync-reload')){sessionStorage.removeItem('zessync-reload');status('Synchronizováno '+hm(Date.now()),'on')}else sync('load')}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync('focus');else if(+(LS.getItem(K.at)||0)>+(LS.getItem(K.last)||0))sync('hide')});
+addEventListener('focus',function(){sync('focus')});
+setInterval(function(){if(document.visibilityState==='visible')sync('poll')},60000);
+var sn=document.getElementById('syncNote');if(sn)sn.textContent='Odškrtnutí a profily se ukládají v tomto zařízení. Pro stejná data na mobilu i PC zapni ☁ Synchronizace.';
+})();
+</script>
+<!--/SYNC-->
+
 </body>
 </html>
