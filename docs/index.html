@@ -422,7 +422,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <img src="d_L1.jpg" alt="Měřicí body levého kanálu" width="1200" height="1960" style="width:100%;max-width:760px;height:auto;border-radius:10px;border:2px solid var(--tr)">
     </div>
     <div id="tovarni" style="margin:30px 0 0">
-      <h2 style="font-size:28px;margin-bottom:6px">📕 Tovární návod Tesla – nastavení a kontrola</h2>
+      <h2 style="font-size:28px;margin-bottom:6px">📕 Tesla AZS 223 – Návod k údržbě (tovární)</h2>
       <p class="note" style="margin:0 0 10px">Podle originálního <b>Návodu k údržbě – Stereofonní zesilovač AZS 223</b> (Tesla). Hodnoty jsou přepsané z návodu; tam, kde návod a schéma nesouhlasí, je to napsané. Kde postup potřebuje přístroje, které nemáš, je uvedeno, jak to udělat s FNIRSI 2C53P.</p>
 
       <h3>1. Nejdůležitější: zesilovač se nenastavuje</h3>
@@ -453,7 +453,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       <h3>4. Kontrola po opravě (kap. 03 a 07)</h3>
       <p>Návod říká: <b>po každé opravě udělej kontrolu podle kap. 03.03</b>. Podmínky (03.01): oba výstupy zatížené <b>odpory 4 Ω</b> (tolerance ±1,5 %), které trvale snesou jmenovitý výkon; vstupy, které se neměří, zakončené odporem 1 kΩ.</p>
-      <div class="warn" style="margin:8px 0"><b>Podrobné návody krok za krokem jsou níže v bodě 8.</b> Ve zkratce: <b>Jak to udělat s 2C53P:</b> generátor neumí méně než 0,1 V, návod ale chce 30–90 mV. Dej mezi generátor a vstup <b>dělič</b>: 10 kΩ v cestě a 1 kΩ na zem (zmenší napětí asi 11×). Skutečnou úroveň na vstupu změř <b>kanálem 2 (Vrms)</b> a generátor dolaď, až ukáže požadovanou hodnotu. Výstup měř <b>kanálem 1 na zátěži 4 Ω (Vrms)</b>. 10 V rms na 4 Ω = 25 W = jmenovitý výkon (na osciloskopu 28,3 Vpp).</div>
+      <div class="warn" style="margin:8px 0"><b>Podrobné návody krok za krokem s tabulkami na zápis jsou v záložce 🔧 Postupy → <a href="#postupy/tm">📏 Měření podle Tesly</a>.</b> Ve zkratce: <b>Jak to udělat s 2C53P:</b> generátor neumí méně než 0,1 V, návod ale chce 30–90 mV. Dej mezi generátor a vstup <b>dělič</b>: 10 kΩ v cestě a 1 kΩ na zem (zmenší napětí asi 11×). Skutečnou úroveň na vstupu změř <b>kanálem 2 (Vrms)</b> a generátor dolaď, až ukáže požadovanou hodnotu. Výstup měř <b>kanálem 1 na zátěži 4 Ω (Vrms)</b>. 10 V rms na 4 Ω = 25 W = jmenovitý výkon (na osciloskopu 28,3 Vpp).</div>
       <div class="scroll"><table class="stack mt"><thead><tr><th>Bod</th><th>Co</th><th>Jak (podle návodu)</th><th>Má vyjít</th></tr></thead><tbody>
         <tr><td>03.03.01</td><td>Citlivost a souběh kanálů</td><td>AUX/CD 90 mV / 1 kHz, hlasitost naplno, balancí stejné napětí v obou kanálech. Totéž na 63 Hz (hloubky) a 16 kHz (výšky).</td><td>rozdíl kanálů max. 2 dB; pro 10 V na výstupu stačí max. 200 mV (lineární vstupy) a 3,5 mV (gramo)</td></tr>
         <tr><td>03.03.02</td><td>Rozsah korekcí</td><td>vstup 30 mV, kmitočty 63 Hz a 16 kHz</td><td>zdvih i pokles nejméně ±13 dB</td></tr>
@@ -478,7 +478,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <li>Čištění: hadřík navlhčený ve vlažné vodě se saponátem. Hřídele potenciometrů v místě průchodu maskou mazat silikonovou vazelínou jen v případě potřeby (při nadbytku vzlíná na přední panel).</li>
       </ul>
 
-      <style>.tmd{border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;margin:10px 0;background:var(--card)}.tmd>summary{font:700 18px Barlow,sans-serif;cursor:pointer;padding:6px 0}.tmd ol li{margin:6px 0}</style><h3 id="tm">8. Podrobné návody k měření podle Tesly – krok za krokem</h3>
+            <h3>7. Kde se návod liší od schématu (kusovník kap. 08)</h3>
+      <div class="scroll"><table class="stack mt"><thead><tr><th>Součástka</th><th>Schéma</th><th>Kusovník v návodu</th><th>Co s tím</th></tr></thead><tbody>
+        <tr><td>C53, C54</td><td>4,7 mF (4700 µF)</td><td>TC 937a 2000 µF</td><td>Větší kapacita = menší zvlnění; 4700 µF je v pořádku.</td></tr>
+        <tr><td>C43, C44</td><td>500 µF</td><td>TF 010 470 µF</td><td>Shodné s náhradou v aplikaci (470 µF).</td></tr>
+        <tr><td>C15, C16</td><td>47 µF</td><td>TE 981 20 µF</td><td>Na tvém kusu bylo 22 µF – odpovídá kusovníku. Náhrada 47 µF (podle schématu) jen sníží dolní mezní kmitočet stupně, funkci nemění.</td></tr>
+        <tr><td>C3, C4, C5, C6</td><td>22 µF</td><td>TE 981 20 µF</td><td>Stejná řada, 22 µF je správná náhrada.</td></tr>
+        <tr><td>C11, C12</td><td>2n2 (2,2 nF)</td><td>„TGL 5155 1u2“</td><td>Zřejmě tisková chyba v kusovníku – pro RIAA (R15 33 kΩ × C11 ≈ 73 µs) sedí jen 2,2 nF. Neměnit, nechat původní.</td></tr>
+        <tr><td>C45, C46</td><td>47 pF</td><td>TK 754 22 pF</td><td>Kompenzace stability – neměnit, ponechat co je osazeno.</td></tr>
+        <tr><td>Koncové tranzistory</td><td>T15/T16 KD367A, T17/T18 KD366A</td><td>na desce a v kusovníku T17–T20 (KD367A „376 A“ = překlep, KD366A)</td><td>Rozdílné číslování je už vyznačené u fotky desky.</td></tr>
+        <tr><td>IO indikátoru</td><td>A277D</td><td>text uvádí A177D, kusovník A277D</td><td>Osazen je A277D.</td></tr>
+      </tbody></table></div>
+      <p class="note">Ostatní hodnoty kondenzátorů v kusovníku (C19/20 220 µF, C31/32 2 µF, C33/34 470 µF, C39/40 10 µF, C41/42 220 µF, C49/50 100 µF, C101 470 µF, indikátor 22 µF / 47 µF / 1 µF) souhlasí s tím, co je v seznamu výměny.</p>
+    </div>
+    <div id="tmgrp" style="margin:30px 0 0">
+      <style>.tmd{border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;margin:10px 0;background:var(--card)}.tmd>summary{font:700 18px Barlow,sans-serif;cursor:pointer;padding:6px 0}.tmd ol li{margin:6px 0}</style><h2 id="tm" style="font-size:28px;margin-bottom:6px">📏 Měření podle Tesly – krok za krokem</h2><p class="note">Postupy z kapitoly 03.03 továrního návodu (záložka 📚 Manuály) upravené pro FNIRSI 2C53P. U každého měření je tabulka na zápis a fotky.</p>
       <div class="warn" style="margin:8px 0"><b>Kdy:</b> až zesilovač projde <b>Prvním oživením</b> a <b>šesti měřeními osciloskopem</b> (Měření 1–6). Tovární kontrola je poslední krok – ověřuje, že zesilovač má parametry jako z výroby.</div>
       <p><b>Co budeš potřebovat navíc</b> oproti Zapojení A: <b>1 rezistor 10 kΩ</b> a <b>1 rezistor 1 kΩ</b> (libovolné malé, 0,25 W), druhou sondu (je v balení 2C53P) a pro měření T5 ještě odpor 1 kΩ do zdířky na vstup. Všechno ostatní máš ze Zapojení A.</p>
 
@@ -606,18 +620,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p>Čísla mi pošli – vyhodnotím je s tebou.</p>
       </details>
 
-      <h3>7. Kde se návod liší od schématu (kusovník kap. 08)</h3>
-      <div class="scroll"><table class="stack mt"><thead><tr><th>Součástka</th><th>Schéma</th><th>Kusovník v návodu</th><th>Co s tím</th></tr></thead><tbody>
-        <tr><td>C53, C54</td><td>4,7 mF (4700 µF)</td><td>TC 937a 2000 µF</td><td>Větší kapacita = menší zvlnění; 4700 µF je v pořádku.</td></tr>
-        <tr><td>C43, C44</td><td>500 µF</td><td>TF 010 470 µF</td><td>Shodné s náhradou v aplikaci (470 µF).</td></tr>
-        <tr><td>C15, C16</td><td>47 µF</td><td>TE 981 20 µF</td><td>Na tvém kusu bylo 22 µF – odpovídá kusovníku. Náhrada 47 µF (podle schématu) jen sníží dolní mezní kmitočet stupně, funkci nemění.</td></tr>
-        <tr><td>C3, C4, C5, C6</td><td>22 µF</td><td>TE 981 20 µF</td><td>Stejná řada, 22 µF je správná náhrada.</td></tr>
-        <tr><td>C11, C12</td><td>2n2 (2,2 nF)</td><td>„TGL 5155 1u2“</td><td>Zřejmě tisková chyba v kusovníku – pro RIAA (R15 33 kΩ × C11 ≈ 73 µs) sedí jen 2,2 nF. Neměnit, nechat původní.</td></tr>
-        <tr><td>C45, C46</td><td>47 pF</td><td>TK 754 22 pF</td><td>Kompenzace stability – neměnit, ponechat co je osazeno.</td></tr>
-        <tr><td>Koncové tranzistory</td><td>T15/T16 KD367A, T17/T18 KD366A</td><td>na desce a v kusovníku T17–T20 (KD367A „376 A“ = překlep, KD366A)</td><td>Rozdílné číslování je už vyznačené u fotky desky.</td></tr>
-        <tr><td>IO indikátoru</td><td>A277D</td><td>text uvádí A177D, kusovník A277D</td><td>Osazen je A277D.</td></tr>
-      </tbody></table></div>
-      <p class="note">Ostatní hodnoty kondenzátorů v kusovníku (C19/20 220 µF, C31/32 2 µF, C33/34 470 µF, C39/40 10 µF, C41/42 220 µF, C49/50 100 µF, C101 470 µF, indikátor 22 µF / 47 µF / 1 µF) souhlasí s tím, co je v seznamu výměny.</p>
+
     </div>
     <div id="pol" style="margin:30px 0 0">
       <h2 style="font-size:28px;margin-bottom:6px">Kontrola polarity po výměně – než zapneš napláno</h2>
@@ -2585,7 +2588,8 @@ var _op=window.azsOnProf;window.azsOnProf=function(){if(_op)_op();[].forEach.cal
 
 <!--NAV3-->
 <style>
-#postupv{display:none}
+#postupv{display:none}#manv{display:none}body.v3-manualy #manv{display:block}
+body.v3-manualy #sch,body.v3-manualy #fot,body.v3-manualy #mer,body.v3-manualy #wikv,body.v3-manualy #navv{display:none!important}
 body.v3-postup #postupv{display:block}
 body.v3-postup #sch,body.v3-postup #fot,body.v3-postup #mer,body.v3-postup #wikv,body.v3-postup #navv{display:none!important}
 body:not(.v3-deska) aside{display:none!important}
@@ -2598,6 +2602,7 @@ body.om:not(.v3-postup) #modelv{display:none!important}
 body.om.v3-postup #modelv{display:block!important}
 body.om #postupv{display:none!important}
 body.om .nav3 [data-v=deska],body.om .nav3 [data-v=postupy]{display:none}
+body.om #tovarni{display:none}
 body:not(.v3-deska) #deskaSw{display:none}
 .nav3{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
 .nav3 button{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 16px Barlow,system-ui,sans-serif;min-height:42px;padding:0 16px;border-radius:21px;cursor:pointer}
@@ -2661,15 +2666,23 @@ if(nv&&osc){
  var hh=osc.querySelector(':scope>h2');if(hh&&hh.firstChild)hh.firstChild.textContent='Měření osciloskopem – zapojení, 6 měření, atlas průběhů';
 }
 
+// ---------- 1b) Manuály ----------
+var mv3=el('div',{id:'manv'});sec.appendChild(mv3);
+mv3.appendChild(el('h2',{style:'font-size:28px;margin:0 0 4px'},'📚 Manuály'));
+mv3.appendChild(el('p',{'class':'note'},'Originální návody: tovární Návod k údržbě Tesla AZS 223 a návod k osciloskopu FNIRSI 2C53P. Postupy měření jsou v záložce 🔧 Postupy.'));
+var tv=$('tovarni');if(tv){tv.classList.add('p3card');tv.style.margin='12px 0';mv3.appendChild(tv)}
+var o2m=$('o2c53');if(o2m&&nv){var sm=nv.querySelector('style');if(sm){var s2=document.createElement('style');s2.textContent=sm.textContent.split('#navv').join('#manv');mv3.appendChild(s2)}mv3.appendChild(o2m)}
+if(nv){var nn=nv.querySelector('p.note');if(nn)nn.textContent='Jak ovládat měřicí přístroje. Návod k 2C53P je v záložce 📚 Manuály, měření zesilovače v 🔧 Postupy.'}
 // ---------- 2) Postupy: seřadit do skupin ----------
 var mer=$('mer');
 if(mer){
  var tail=mer.querySelector(':scope>p.note:last-child');
- var G=[['📕 Tovární návod Tesla','Originální postupy nastavení a kontroly z Návodu k údržbě AZS 223.',['tovarni']],['🔌 Před prvním zapnutím','Než zesilovač po výměně kondenzátorů zapneš.',['pol','poj']],
+ var G=[['🔌 Před prvním zapnutím','Než zesilovač po výměně kondenzátorů zapneš.',['pol','poj']],
   ['⚡ První oživení','Zapnutí přes žárovku, ofset na výstupu, klidový proud a zvlnění zdroje.',['kpo','ofset','zvl']],
   ['🔬 Tranzistory','Test multimetrem, koncové tranzistory na chladiči a kde jsou ostatní.',['tdiag','to3','trz']],
   ['📈 Měření osciloskopem','Zapojení, šest měření a atlas průběhů. Ovládání osciloskopu je v záložce 🧰 Přístroje.',['osc']],
-  ['🩺 Hledání závady','Když něco nehraje.',['diagL']]];
+  ['🩺 Hledání závady','Když něco nehraje.',['diagL']],
+  ['📏 Měření podle Tesly','Kontrola po opravě podle továrního návodu – s tabulkami na zápis a fotkami.',['tmgrp']]];
  G.forEach(function(g){mer.insertBefore(el('h3',{'class':'grpH'},g[0]),tail);mer.insertBefore(el('p',{'class':'note'},g[1]),tail);g[2].forEach(function(id){var e=$(id);if(e)mer.insertBefore(e,tail)})});
  var mj=mer.querySelector('[data-jump]');if(mj){var bar=mj.parentElement;[].slice.call(bar.querySelectorAll('[data-jump="o2c53"],[data-jump="oskol"]')).forEach(function(b){b.remove()})}
 }
@@ -2682,7 +2695,7 @@ var STEPS=[
  ['První oživení','Zapnutí přes žárovku, ofset na výstupu, klidový proud, zvlnění zdroje.',[['Průvodce prvním oživením','kpo'],['Měření ofsetu','ofset'],['Zvlnění C53/C54','zvl']]],
  ['Měření osciloskopem','Nejdřív se nauč ovládat osciloskop, pak proveď šest měření.',[['🧰 Školení osciloskopu','oskol'],['Kompenzace sondy','v:pristroje'],['📈 Šest měření','osc']]],
  ['Hledání závad','Když průběh nevypadá dobře nebo něco nehraje.',[['Atlas průběhů','atlas'],['Diagnostika L kanálu','diagL'],['Test tranzistorů','tdiag'],['Koncové tranzistory','to3']]],
- ['Kontrola podle Tesly','Po opravě zkontroluj zesilovač podle továrního návodu: citlivost, korekce, loudness, odstup a nastavení indikátoru.',[['📕 Tovární návod – kontrola','tovarni']]]];
+ ['Kontrola podle Tesly','Po opravě zkontroluj zesilovač podle továrního návodu: citlivost, korekce, loudness, odstup a nastavení indikátoru.',[['📏 Měření podle Tesly','tm'],['📚 Tovární návod','tovarni']]]];
 function SKEY(){var p=window.azsGetProf?azsGetProf():null;return'azs223-steps:'+(p?p.id:'main')}
 function gs(){try{return JSON.parse(localStorage.getItem(SKEY())||'{}')}catch(e){return{}}}
 function capsCount(){var t=($('num')||{}).textContent||'';var m=t.match(/(\d+)\s*\/\s*(\d+)/);return m?[+m[1],+m[2]]:null}
@@ -2699,7 +2712,7 @@ pv.addEventListener('click',function(e){var b=e.target.closest('[data-sw],[data-
  if(b.dataset.seed==='1'){var p=azsGetProf(),k=p.id==='main'?'azs223-done':'azs223-done:'+p.id;try{localStorage.setItem(k,SEED);localStorage.setItem('azs223-seed-off','1')}catch(x){}location.reload()}
  else{try{localStorage.setItem('azs223-seed-off','1')}catch(x){}renderP()}});
 function renderP(){var st=gs(),c=capsCount();
- var pp=window.azsGetProf?azsGetProf():null;var h='<h2 style="font-size:28px;margin:0 0 4px">🏠 Postup opravy</h2><p class="note" style="margin:0 0 8px">Přístroj: <b>'+(pp?String(pp.n).replace(/</g,''):'')+'</b> · Jdi krok po kroku. Každé tlačítko tě přenese přímo na příslušný návod. Hotový krok si odškrtni.</p>'+rescue()+'<div class="ps" style="border-color:var(--tr);background:var(--trs)"><div class="pt"><div class="pn">📕</div><div style="flex:1"><h3>Tovární návod Tesla k AZS 223</h3><p>Originální postupy nastavení a kontroly, hodnoty z návodu a podrobné návody k měření s tabulkami na zápis výsledků a fotky.</p><div class="pl"><button type="button" data-go="tovarni">📕 Otevřít tovární návod →</button><button type="button" data-go="tm">📏 Měření podle Tesly →</button></div></div></div></div>';
+ var pp=window.azsGetProf?azsGetProf():null;var h='<h2 style="font-size:28px;margin:0 0 4px">🏠 Postup opravy</h2><p class="note" style="margin:0 0 8px">Přístroj: <b>'+(pp?String(pp.n).replace(/</g,''):'')+'</b> · Jdi krok po kroku. Každé tlačítko tě přenese přímo na příslušný návod. Hotový krok si odškrtni.</p>'+rescue()+'<div class="ps" style="border-color:var(--tr);background:var(--trs)"><div class="pt"><div class="pn">📕</div><div style="flex:1"><h3>Tovární návod Tesla k AZS 223</h3><p>Originální postupy nastavení a kontroly, hodnoty z návodu a podrobné návody k měření s tabulkami na zápis výsledků a fotky.</p><div class="pl"><button type="button" data-go="tovarni">📚 Tovární návod (Manuály) →</button><button type="button" data-go="tm">📏 Měření podle Tesly →</button></div></div></div></div>';
  STEPS.forEach(function(s,i){var ok=!!st[i],extra='';
   if(s[3]==='caps'&&c){extra='<p><b>Vyměněno '+c[0]+' / '+c[1]+'</b></p>';if(c[0]>=c[1]&&c[1]>0)ok=true}
   h+='<div class="ps'+(ok?' ok':'')+'"><div class="pt"><div class="pn">'+(ok?'✓':(i+1))+'</div><div style="flex:1"><h3>'+s[0]+'</h3><p>'+s[1]+'</p>'+extra+'<div class="pl">'+s[2].map(function(l){return'<button type="button" data-go="'+l[1]+'">'+l[0]+' →</button>'}).join('')+'</div>'+
@@ -2708,7 +2721,7 @@ function renderP(){var st=gs(),c=capsCount();
 pv.addEventListener('change',function(e){var i=e.target.dataset.st;if(i==null)return;var st=gs();st[i]=e.target.checked;try{localStorage.setItem(SKEY(),JSON.stringify(st))}catch(x){}renderP()});
 
 // ---------- 4) Navigace s historií (tlačítko Zpět) ----------
-var V=[['postup','🏠','Postup'],['deska','🗺️','Deska'],['postupy','🔧','Postupy'],['wiki','📖','Wiki'],['pristroje','🧰','Přístroje']];
+var V=[['postup','🏠','Postup'],['deska','🗺️','Deska'],['postupy','🔧','Postupy'],['wiki','📖','Wiki'],['pristroje','🧰','Přístroje'],['manualy','📚','Manuály']];
 var nav=el('nav',{'class':'nav3'+(mob?' mNav':''),'aria-label':'Hlavní menu'});
 V.forEach(function(v){var b=el('button',{type:'button','data-v':v[0]},'<i>'+v[1]+'</i>'+v[2]);b.onclick=function(){navTo(v[0]==='deska'?(cur3sub||'schema'):v[0])};nav.appendChild(b)});
 if(mob)document.body.appendChild(nav);else{var hd=document.querySelector('header.top'),pr=hd.querySelector('.prof');hd.insertBefore(nav,pr?pr.nextSibling:null)}
@@ -2716,8 +2729,8 @@ var sw=el('div',{id:'deskaSw'},'<button type="button" data-s="schema">🗺 Sché
 sec.insertBefore(sw,pv.nextSibling);
 sw.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)navTo(b.dataset.s)});
 [].forEach.call(document.querySelectorAll('aside .panel'),function(p){if(!p.id&&/Na co si dát pozor/.test(p.textContent))p.id='pozor'});
-var MAP={'':'postup',postup:'postup',schema:'deska',deska:'deska',fotka:'deska',mereni:'postupy',postupy:'postupy',wiki:'wiki',navod:'pristroje',pristroje:'pristroje'};
-var ORIG={postup:'schema',deska:'schema',postupy:'mereni',wiki:'wiki',pristroje:'navod'};
+var MAP={'':'postup',postup:'postup',schema:'deska',deska:'deska',fotka:'deska',mereni:'postupy',postupy:'postupy',wiki:'wiki',navod:'pristroje',pristroje:'pristroje',manualy:'manualy'};
+var ORIG={postup:'schema',deska:'schema',postupy:'mereni',wiki:'wiki',pristroje:'navod',manualy:'schema'};
 var cur3sub='schema',cur3='';
 window.view=function(k){k=(k||'').split('/')[0];var v=MAP[k];if(!v){v='postup'}
  var o=v==='deska'?(k==='fotka'?'fotka':'schema'):ORIG[v];if(v==='deska')cur3sub=o;
@@ -2733,7 +2746,7 @@ bk.onclick=function(){if(depth()>0)history.back();else navTo('postup')};
 document.body.appendChild(bk);
 function depth(){return(history.state&&history.state.d)||0}
 function updBack(){bk.hidden=depth()<1}
-function where(t){var e=t==='zak'?null:$(t);if(!e)return null;return e.closest('#navv')?'pristroje':e.closest('#mer')?'postupy':e.closest('#wikv')?'wiki':e.closest('#fot')?'fotka':e.closest('#postupv')?'postup':'schema'}
+function where(t){var e=t==='zak'?null:$(t);if(!e)return null;return e.closest('#manv')?'manualy':e.closest('#navv')?'pristroje':e.closest('#mer')?'postupy':e.closest('#wikv')?'wiki':e.closest('#fot')?'fotka':e.closest('#postupv')?'postup':'schema'}
 function scrollT(t){var e=$(t);if(!e)return;openTo(e);requestAnimationFrame(function(){setTimeout(function(){openTo(e);e.scrollIntoView({block:'start'})},60)})}
 function navTo(v,t){
  var h='#'+v+(t?'/'+t:'');
