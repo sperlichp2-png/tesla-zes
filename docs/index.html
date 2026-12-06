@@ -453,7 +453,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       <h3>4. Kontrola po opravě (kap. 03 a 07)</h3>
       <p>Návod říká: <b>po každé opravě udělej kontrolu podle kap. 03.03</b>. Podmínky (03.01): oba výstupy zatížené <b>odpory 4 Ω</b> (tolerance ±1,5 %), které trvale snesou jmenovitý výkon; vstupy, které se neměří, zakončené odporem 1 kΩ.</p>
-      <div class="warn" style="margin:8px 0"><b>Jak to udělat s 2C53P:</b> generátor neumí méně než 0,1 V, návod ale chce 30–90 mV. Dej mezi generátor a vstup <b>dělič</b>: 10 kΩ v cestě a 1 kΩ na zem (zmenší napětí asi 11×). Skutečnou úroveň na vstupu změř <b>kanálem 2 (Vrms)</b> a generátor dolaď, až ukáže požadovanou hodnotu. Výstup měř <b>kanálem 1 na zátěži 4 Ω (Vrms)</b>. 10 V rms na 4 Ω = 25 W = jmenovitý výkon (na osciloskopu 28,3 Vpp).</div>
+      <div class="warn" style="margin:8px 0"><b>Podrobné návody krok za krokem jsou níže v bodě 8.</b> Ve zkratce: <b>Jak to udělat s 2C53P:</b> generátor neumí méně než 0,1 V, návod ale chce 30–90 mV. Dej mezi generátor a vstup <b>dělič</b>: 10 kΩ v cestě a 1 kΩ na zem (zmenší napětí asi 11×). Skutečnou úroveň na vstupu změř <b>kanálem 2 (Vrms)</b> a generátor dolaď, až ukáže požadovanou hodnotu. Výstup měř <b>kanálem 1 na zátěži 4 Ω (Vrms)</b>. 10 V rms na 4 Ω = 25 W = jmenovitý výkon (na osciloskopu 28,3 Vpp).</div>
       <div class="scroll"><table class="stack mt"><thead><tr><th>Bod</th><th>Co</th><th>Jak (podle návodu)</th><th>Má vyjít</th></tr></thead><tbody>
         <tr><td>03.03.01</td><td>Citlivost a souběh kanálů</td><td>AUX/CD 90 mV / 1 kHz, hlasitost naplno, balancí stejné napětí v obou kanálech. Totéž na 63 Hz (hloubky) a 16 kHz (výšky).</td><td>rozdíl kanálů max. 2 dB; pro 10 V na výstupu stačí max. 200 mV (lineární vstupy) a 3,5 mV (gramo)</td></tr>
         <tr><td>03.03.02</td><td>Rozsah korekcí</td><td>vstup 30 mV, kmitočty 63 Hz a 16 kHz</td><td>zdvih i pokles nejméně ±13 dB</td></tr>
@@ -477,6 +477,134 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <li>Desky se vyjmou po vyšroubování upevňovacích šroubů a rozpojení zásuvek kabelových svazků.</li>
         <li>Čištění: hadřík navlhčený ve vlažné vodě se saponátem. Hřídele potenciometrů v místě průchodu maskou mazat silikonovou vazelínou jen v případě potřeby (při nadbytku vzlíná na přední panel).</li>
       </ul>
+
+      <style>.tmd{border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;margin:10px 0;background:var(--card)}.tmd>summary{font:700 18px Barlow,sans-serif;cursor:pointer;padding:6px 0}.tmd ol li{margin:6px 0}</style><h3 id="tm">8. Podrobné návody k měření podle Tesly – krok za krokem</h3>
+      <div class="warn" style="margin:8px 0"><b>Kdy:</b> až zesilovač projde <b>Prvním oživením</b> a <b>šesti měřeními osciloskopem</b> (Měření 1–6). Tovární kontrola je poslední krok – ověřuje, že zesilovač má parametry jako z výroby.</div>
+      <p><b>Co budeš potřebovat navíc</b> oproti Zapojení A: <b>1 rezistor 10 kΩ</b> a <b>1 rezistor 1 kΩ</b> (libovolné malé, 0,25 W), druhou sondu (je v balení 2C53P) a pro měření T5 ještě odpor 1 kΩ do zdířky na vstup. Všechno ostatní máš ze Zapojení A.</p>
+
+      <details class="tmd" open><summary>📐 Příprava T – zapojení pro všechna tovární měření</summary>
+      <figure style="margin:10px 0;text-align:center"><svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;height:auto;color:var(--ink)" font-family="Barlow,system-ui,sans-serif" font-size="14">
+        <rect x="10" y="40" width="120" height="120" rx="12" fill="#1d2326"/><text x="70" y="70" text-anchor="middle" fill="#fff" font-weight="700">2C53P</text>
+        <text x="40" y="100" text-anchor="middle" fill="#4fc3f7" font-weight="700">CH2</text><text x="70" y="125" text-anchor="middle" fill="#f2c200" font-weight="700">CH1</text><text x="105" y="100" text-anchor="middle" fill="#7cfc00" font-weight="700">GEN</text>
+        <path d="M105 105 V190 H175" stroke="#d7261e" stroke-width="3" fill="none"/><text x="140" y="183" fill="#d7261e">červená</text>
+        <rect x="175" y="181" width="56" height="18" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="203" y="176" text-anchor="middle" font-weight="700">10 kΩ</text>
+        <path d="M231 190 H330" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="190" r="5" fill="currentColor"/>
+        <path d="M280 190 V215" stroke="currentColor" stroke-width="3"/><rect x="271" y="215" width="18" height="44" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="296" y="242">1 kΩ</text>
+        <path d="M280 259 V285 H105 V160" stroke="currentColor" stroke-width="3" fill="none"/><text x="120" y="300">černá (zem)</text>
+        <path d="M280 285 H330" stroke="currentColor" stroke-width="3"/>
+        <rect x="330" y="170" width="110" height="130" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="385" y="160" text-anchor="middle" font-weight="700">cinch → AUX L</text>
+        <text x="385" y="195" text-anchor="middle">střed (signál)</text><text x="385" y="290" text-anchor="middle">plášť (zem)</text>
+        <path d="M40 105 V140 C40 160 220 140 280 186" stroke="#4fc3f7" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/><text x="200" y="135" fill="#4fc3f7" font-weight="700">sonda CH2 ×1: hrot sem</text>
+        <rect x="470" y="40" width="160" height="80" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="550" y="66" text-anchor="middle" font-weight="700">AZS 223</text><text x="550" y="88" text-anchor="middle">REPRO L → zátěž 5 Ω</text>
+        <text x="510" y="150" font-weight="700">A (+)</text><text x="575" y="150" font-weight="700">B (−)</text>
+        <path d="M70 130 C70 20 450 10 520 135" stroke="#f2c200" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/><text x="300" y="30" fill="#b38f00" font-weight="700">sonda CH1 ×10: hrot na A, krokosvorka na B</text>
+        <text x="320" y="325" text-anchor="middle" fill="var(--mute)" font-size="13">Krokosvorka sondy CH2 patří na zem (plášť cinche / černá krokosvorka generátoru) – nikdy jinam.</text>
+      </svg><figcaption style="font-size:13px;color:var(--mute)">Dělič 10 kΩ + 1 kΩ zmenší signál z generátoru asi 11×. Sonda CH2 měří, kolik skutečně jde do zesilovače.</figcaption></figure>
+      <ol>
+        <li><b>Zapoj Zapojení A</b> (Postupy → Měření osciloskopem → E. Příprava): zátěž na <b>REPRO L</b>, sonda CH1 hrot na <b>A</b>, krokosvorka na <b>B</b>, přepínač sondy <b>×10</b>.</li>
+        <li><b>Vlož dělič</b> mezi generátor a cinch: červenou krokosvorku generátoru skousni na jeden konec <b>10 kΩ</b>. Druhý konec 10 kΩ na <b>středový kolík cinche</b>. Rezistor <b>1 kΩ</b> mezi <b>středový kolík a plášť</b> cinche. Černou krokosvorku generátoru na <b>plášť</b>. (Rezistory můžeš spájet nebo skousnout krokosvorkami – hlavně ať se nic nedotýká.)</li>
+        <li><b>Druhá sonda do CH2</b>, přepínač na těle sondy na <b>×1</b> (signál na vstupu je malý). Hrot na <b>středový kolík cinche</b> (bod mezi 10 kΩ a 1 kΩ), krokosvorku na <b>plášť</b>.</li>
+        <li><b>Nastav kanály:</b> klepni na „CH1“ nahoře → sonda <b>X10</b>, vazba <b>AC</b>. Klepni na „CH2“ → sonda <b>X1</b>, vazba <b>AC</b>. <i>Nastavení sondy v menu musí sedět s přepínačem na sondě, jinak budou čísla 10× špatně.</i></li>
+        <li><b>Zapni měřené hodnoty:</b> FUNCATION → <b>Measure</b> → nahoře CH1 → zapni <b>Vrms</b> a <b>Vp-p</b>, pak CH2 → zapni <b>Vrms</b>. Dole na obrazovce uvidíš čísla obou kanálů.</li>
+        <li><b>Zesilovač:</b> vstup <b>CD/AUX</b> stisknutý, reproduktory zapnuté (na zátěž), basy, výšky a balance <b>ve středu</b>, loudness <b>vypnuté</b>, hlasitost <b>na nule</b>. U měření s výstupem 10 V (T1, T2, T5) zapoj <b>bez žárovky</b> – ta by výkon omezila. Ostatní můžeš přes žárovku.</li>
+        <li>2C53P měř <b>na baterii</b>, ne na nabíječce.</li>
+      </ol>
+      <p><b>Proč máš zátěž 5 Ω a Tesla 4 Ω:</b> všechna tovární čísla jsou <b>napětí</b> na výstupu. Zesilovač se zápornou zpětnou vazbou dá na 4 i 5 Ω prakticky stejné napětí, takže tabulky platí. Jen výkon je jiný: 10 V na 4 Ω = 25 W, na tvých 5 Ω = 20 W. Rezistory 2× 50 W to vydrží, ale hřejí – měř vždy jen krátce (do minuty) a mezi měřeními nech hlasitost na nule.</p>
+      <p><b>Převody, které se hodí:</b> osciloskop ukazuje Vrms i Vp-p. U sinusovky platí <b>Vp-p = Vrms × 2,83</b>. Decibely z návodu: 2 dB = 1,26×, 4 dB = 1,58×, 6 dB = 2×, 13 dB = 4,47×.</p>
+      </details>
+
+      <details class="tmd" id="tm1"><summary>T1 · Citlivost a souběh kanálů (03.03.01)</summary>
+      <p><b>Co zjišťuješ:</b> jestli zesilovač zesiluje dost a oba kanály stejně.</p>
+      <ol>
+        <li><b>Příprava T</b>, bez žárovky. Generátor zatím <b>vypnutý</b> (❚❚).</li>
+        <li><b>Generátor:</b> MENU → Signal Source → <b>Sine Wave</b>, Frequency <b>1000</b> → OK, Amplitude <b>1.0</b> → OK, ▶ zapnout. MENU → osciloskop.</li>
+        <li><b>Osciloskop:</b> CH1 <b>5 V/díl</b>, CH2 <b>50 mV/díl</b>, časová základna <b>500 µs</b>, spouštění Auto, CH1. (Nebo stiskni <b>AUTO</b> a nech přístroj nastavit sám.)</li>
+        <li>Generátorem (Amplitude) dolaď, až <b>CH2 Vrms = 90 mV</b> (asi 0,25 Vp-p). To je tovární vstupní signál.</li>
+        <li><b>Hlasitost pomalu naplno.</b> Sleduj CH1 – sinusovka roste.</li>
+        <li>Zapiš <b>CH1 Vrms</b> = výstup levého kanálu při 90 mV.</li>
+        <li><b>Pravý kanál:</b> hlasitost na nulu, přepoj cinch do <b>AUX R</b> a zátěž + sondu CH1 na <b>REPRO R</b>. Opakuj body 4–6. Balance zůstává ve středu.</li>
+        <li><b>Citlivost:</b> s hlasitostí naplno zvyšuj generátor, až <b>CH1 Vrms = 10 V</b> (asi 28 Vp-p). Odečti <b>CH2 Vrms</b>. Pak hned hlasitost na nulu.</li>
+      </ol>
+      <table class="stack mt"><thead><tr><th>Co</th><th>Má vyjít (Tesla)</th></tr></thead><tbody>
+        <tr><td>Rozdíl výstupů L a R při 90 mV</td><td>max. <b>2 dB</b> = větší napětí smí být nejvýš <b>1,26×</b> menšího. Např. L 6,0 V → R mezi 4,8 a 7,6 V. Rozdíl doladí balance.</td></tr>
+        <tr><td>Vstup potřebný pro 10 V na výstupu</td><td><b>nejvýš 200 mV</b> (CH2 Vrms). Víc = zesilovač zesiluje málo.</td></tr>
+        <tr><td>Tvar při 10 V</td><td>čistá sinusovka, <b>bez plochých vrcholů</b> (zploštění = ořezávání).</td></tr>
+      </tbody></table>
+      </details>
+
+      <details class="tmd" id="tm2"><summary>T2 · Rozsah korekcí – basy a výšky (03.03.02)</summary>
+      <p><b>Co zjišťuješ:</b> jestli knoflíky BASS a TREBLE přidávají a ubírají, kolik mají.</p>
+      <ol>
+        <li><b>Příprava T</b>, levý kanál, bez žárovky. Hlasitost naplno jako v T1.</li>
+        <li>Generátor sinus a amplitudou dolaď <b>CH2 Vrms = 30 mV</b>.</li>
+        <li><b>Basy:</b> Frequency <b>63</b> → OK. Zkontroluj CH2 (pořád 30 mV, případně dolaď). Časová základna <b>5 ms</b> (nebo AUTO). BASS ve středu → zapiš CH1 Vrms = <b>U střed</b>. BASS <b>naplno</b> → <b>U max</b>. BASS <b>na minimum</b> → <b>U min</b>. BASS zpět na střed.</li>
+        <li><b>Výšky:</b> Frequency <b>16000</b> → OK, CH2 zase 30 mV, časová základna <b>50 µs</b>. Totéž s knoflíkem TREBLE.</li>
+        <li>Když se při „naplno“ sinusovka zplošťuje, sniž generátor (třeba na 20 mV) a změř všechny tři hodnoty znovu – rozhoduje poměr, ne absolutní číslo.</li>
+      </ol>
+      <table class="stack mt"><thead><tr><th>Co</th><th>Má vyjít (Tesla: nejméně ±13 dB)</th></tr></thead><tbody>
+        <tr><td>U max ÷ U střed</td><td><b>alespoň 4,47×</b> (63 Hz i 16 kHz)</td></tr>
+        <tr><td>U střed ÷ U min</td><td><b>alespoň 4,47×</b></td></tr>
+      </tbody></table>
+      </details>
+
+      <details class="tmd" id="tm3"><summary>T3 · Fyziologická regulace hlasitosti – LOUDNESS (03.03.03)</summary>
+      <p><b>Co zjišťuješ:</b> jestli tlačítko LOUDNESS při tichém poslechu přidá basy a výšky.</p>
+      <ol>
+        <li><b>Příprava T</b>, levý kanál. Tady stačí výstup malý – můžeš přes žárovku.</li>
+        <li>Dělič tu není potřeba, ale nevadí – generátor sinus <b>1000 Hz</b>, dolaď <b>CH2 Vrms = 200 mV</b> (s děličem amplituda asi 2,2).</li>
+        <li><b>LOUDNESS stisknout.</b> Basy, výšky, balance ve středu.</li>
+        <li>Osciloskop CH1 <b>200 mV/díl</b>, časová základna 500 µs. <b>Hlasitostí</b> nastav <b>CH1 Vrms = 0,316 V</b> (asi 0,9 Vp-p). Hlasitostí už nehýbej.</li>
+        <li>Frequency <b>63</b> → OK, zkontroluj CH2 = 200 mV, časová základna 5 ms, odečti CH1 Vrms.</li>
+        <li>Frequency <b>16000</b> → OK, CH2 = 200 mV, časová základna 50 µs, odečti CH1 Vrms.</li>
+        <li>Pravý kanál stejně (přepojit cinch AUX R, zátěž REPRO R).</li>
+      </ol>
+      <table class="stack mt"><thead><tr><th>Kmitočet</th><th>Má vyjít (Tesla)</th></tr></thead><tbody>
+        <tr><td>1 kHz</td><td>0,316 V (nastaveno)</td></tr>
+        <tr><td>63 Hz</td><td><b>alespoň 0,63 V</b> (= +6 dB)</td></tr>
+        <tr><td>16 kHz</td><td><b>alespoň 0,5 V</b> (= +4 dB)</td></tr>
+      </tbody></table>
+      </details>
+
+      <details class="tmd" id="tm4"><summary>T4 · Nastavení indikátoru výkonu (03.03.07)</summary>
+      <p><b>Co zjišťuješ:</b> jestli poslední LED indikátoru (D23) rozsvítí právě jmenovitý výkon. Toto je <b>jediné místo v zesilovači, které se podle Tesly nastavuje</b>.</p>
+      <ol>
+        <li><b>Napájení indikátoru</b> (multimetrem, zesilovač zapnutý, bez signálu): multimetr <b>V DC</b>, černý hrot na zem (bod G u pojistek F1/F2), červený na <b>+ vývod C302</b> (47 µF na destičce indikátoru – v aplikaci na fotce destičky indikátoru). Má být <b>asi 15 V</b>.</li>
+        <li><b>Příprava T</b>, levý kanál, bez žárovky. Generátor 1 kHz, hlasitostí nastav <b>CH1 Vrms = 10 V</b> (asi 28 Vp-p) – to odpovídá jmenovitému výkonu.</li>
+        <li>Podívej se na indikátor: <b>D23</b> (nejvyšší LED) má právě svítit <b>plným jasem jako D18–D22</b>.</li>
+        <li>Jen když to nesedí: hlasitost na nulu, <b>vypnout</b>, malým šroubovákem pootoč trimrem <b>R304</b> o kousek, zapni a zkus znovu. Opakuj, až D23 při 10 V právě naskočí naplno. Zapamatuj si původní polohu trimru (vyfoť).</li>
+        <li>Hned po měření hlasitost na nulu – zátěž hřeje.</li>
+      </ol>
+      </details>
+
+      <details class="tmd" id="tm5"><summary>T5 · Šum a brum (orientačně, 03.03.05)</summary>
+      <p><b>Co zjišťuješ:</b> jestli zesilovač bez signálu nešumí nebo nebrumí víc, než má. Přesně (−86 dB = 0,5 mV) to 2C53P nezměří, ale <b>výraznou</b> chybu uvidíš.</p>
+      <ol>
+        <li>Příprava T, levý kanál. <b>Generátor odpoj</b> a místo něj zasuň do AUX L cinch, na kterém je mezi středem a pláštěm <b>jen rezistor 1 kΩ</b> (náhradní zátěž vstupu).</li>
+        <li>Sondu CH1 přepni na <b>×1</b> a v menu CH1 nastav <b>X1</b>, <b>10 mV/díl</b>, vazba AC, časová základna <b>10 ms</b>.</li>
+        <li>Hlasitost <b>naplno</b>, basy, výšky, balance ve středu.</li>
+        <li>Odečti CH1 Vrms a podívej se na tvar.</li>
+      </ol>
+      <table class="stack mt"><thead><tr><th>Co vidíš</th><th>Co to znamená</th></tr></thead><tbody>
+        <tr><td>Skoro rovná čára, jen „chlupatá“, Vrms do pár mV</td><td>✅ v pořádku – je to hlavně šum samotného osciloskopu (Tesla: 0,5 mV, pod rozlišením přístroje)</td></tr>
+        <tr><td>Pravidelná vlna s periodou <b>10 ms</b> (100 Hz), desítky mV</td><td>❌ brum ze zdroje – podezřelé filtrační kondenzátory (C53/C54, C43/C44, C19/C20) nebo zemnění</td></tr>
+        <tr><td>Vlna s periodou <b>20 ms</b> (50 Hz)</td><td>⚠ brum indukovaný ze sítě – často kabely, zem měřicího zapojení</td></tr>
+        <tr><td>Velmi hustá „rozmazaná“ stopa, desítky mV a víc</td><td>❌ možné rozkmitání – viz Měření 1</td></tr>
+      </tbody></table>
+      <p class="note">Sondu pak vrať na <b>×10</b> a v menu na <b>X10</b>.</p>
+      </details>
+
+      <details class="tmd"><summary>📋 Tabulka výsledků – co zapsat</summary>
+      <table class="stack mt"><thead><tr><th>Měření</th><th>Levý</th><th>Pravý</th><th>Limit Tesla</th></tr></thead><tbody>
+        <tr><td>T1 výstup při 90 mV, hlasitost naplno</td><td>… V</td><td>… V</td><td>rozdíl max. 1,26×</td></tr>
+        <tr><td>T1 vstup pro 10 V</td><td>… mV</td><td>… mV</td><td>max. 200 mV</td></tr>
+        <tr><td>T2 basy 63 Hz: max / střed / min</td><td>… / … / …</td><td>… / … / …</td><td>poměry min. 4,47×</td></tr>
+        <tr><td>T2 výšky 16 kHz: max / střed / min</td><td>… / … / …</td><td>… / … / …</td><td>poměry min. 4,47×</td></tr>
+        <tr><td>T3 loudness 63 Hz / 16 kHz</td><td>… / … V</td><td>… / … V</td><td>min. 0,63 / 0,5 V</td></tr>
+        <tr><td>T4 C302 / D23 při 10 V</td><td colspan="2">… V / svítí ano–ne</td><td>asi 15 V / svítí</td></tr>
+        <tr><td>T5 šum (Vrms, tvar)</td><td>…</td><td>…</td><td>bez brumu 100 Hz</td></tr>
+      </tbody></table>
+      <p>Čísla mi pošli – vyhodnotím je s tebou.</p>
+      </details>
 
       <h3>7. Kde se návod liší od schématu (kusovník kap. 08)</h3>
       <div class="scroll"><table class="stack mt"><thead><tr><th>Součástka</th><th>Schéma</th><th>Kusovník v návodu</th><th>Co s tím</th></tr></thead><tbody>
@@ -2344,7 +2472,7 @@ function ghSend(){var st0=document.getElementById('ghSt');if(!localStorage.getIt
   return chain.then(function(){st0.textContent='Ukládám přehled…';return put(base+'/podklady.json',b64t(JSON.stringify(info,null,1)),'Podklady '+info.pristroj+': přehled')}).then(function(){
    st0.style.color='var(--ok)';st0.innerHTML='✓ Odesláno ('+todo.length+' nových souborů, celkem '+a.length+'). Teď napiš Claudovi: <b>„podklady k '+esc(info.pristroj)+' jsou nahrané“</b>.'})})
  .catch(function(e){st0.style.color='var(--red)';st0.textContent='Odeslání selhalo: '+(e&&e.message||e)+' Už odeslané soubory zůstanou, příště se pošle jen zbytek.'}).then(function(){btn.disabled=false})}
-window.azsOnProf=render;
+window.azsGhSet=ghSet;window.azsOnProf=render;
 // ---------- jednorázový import přes odkaz #import=… ----------
 (function(){var h=location.hash;if(h.indexOf('#import=')!==0)return;try{var j=JSON.parse(decodeURIComponent(escape(atob(h.slice(8).replace(/-/g,'+').replace(/_/g,'/')))));
  if(j&&j.app==='azs223'&&j.ls&&confirm('Načíst tvůj postup z verze v Claude ('+(j.at||'').slice(0,10)+')? Současné odškrtnutí v tomto zařízení se přepíše.')){for(var k in j.ls)if(k.indexOf('azs223')===0)localStorage.setItem(k,j.ls[k]);history.replaceState(null,'',location.pathname);location.reload();return}}catch(e){alert('Odkaz pro načtení postupu je poškozený.')}
@@ -2354,6 +2482,106 @@ setTimeout(render,600);
 })();
 </script>
 <!--/PROF2-->
+
+<!--MFORM-->
+<style>
+.mf{border:2px solid var(--tr);border-radius:14px;padding:12px;margin:16px 0;background:var(--card)}
+.mf h4{margin:0 0 6px;font-size:18px}
+.mf table{width:100%;border-collapse:collapse;font-size:15px}
+.mf th,.mf td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:middle}
+.mf input[type=text],.mf select{width:100%;min-width:0;box-sizing:border-box;font:600 16px Barlow,sans-serif;padding:7px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.mf .lim{font-size:13px;color:var(--mute)}
+.mf .ev{font-weight:700;white-space:nowrap}
+.mf .ok{color:var(--ok)}.mf .bad{color:var(--red)}.mf .warn2{color:#c88a00}
+.mf textarea{width:100%;box-sizing:border-box;min-height:44px;font:500 15px Barlow,sans-serif;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.mf .ph{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mf .ph figure{margin:0;position:relative}.mf .ph img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.mf .ph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.mf .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mf .row button{min-height:42px;padding:0 14px;border-radius:21px;border:1.5px solid var(--tr);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+.mf .row button.pri{background:var(--tr);color:#fff}
+.mf .st{font-size:14px;margin-top:6px}
+@media(max-width:700px){.mf th.c,.mf td.c{width:28%}}
+</style>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(v){if(v==null||v==='')return NaN;return parseFloat(String(v).replace(',','.').replace(/[^\d.\-]/g,''))}
+var OK=function(t){return{c:'ok',t:'✓ '+(t||'OK')}},BAD=function(t){return{c:'bad',t:'✗ '+(t||'mimo')}},WRN=function(t){return{c:'warn2',t:'⚠ '+t}};
+function ge(lim){return function(v){var x=num(v);if(isNaN(x))return null;return x>=lim?OK():BAD()}}
+function le(lim){return function(v){var x=num(v);if(isNaN(x))return null;return x<=lim?OK():BAD()}}
+function sel(good){return function(v){if(!v)return null;return v===good?OK():BAD()}}
+// formuláře: rows [id, popis, jednotka, sloupce, typ, kontrola, limit text]
+var LR=['L','R'],ONE=['—'];
+var F={
+ o1:{t:'Měření 1 – Rozkmitání',rows:[['vpp','Vpp šumu (10 µs/díl)','mV',LR,'n',le(20),'pár mV'],['tvar','Vzhled čáry','',LR,['téměř rovná','hustá chlupatá vlna'],sel('téměř rovná'),'téměř rovná']]},
+ o2:{t:'Měření 2 – Zvlnění napájení',rows:[['p0','+26 V (T15) naprázdno','V p-p',ONE,'n',le(0.1),'desítky mV'],['n0','−26 V (T17) naprázdno','V p-p',ONE,'n',le(0.1),'desítky mV'],['p1','+26 V při výkonu','V p-p',ONE,'n',le(2),'do ~1–2 V'],['n1','−26 V při výkonu','V p-p',ONE,'n',le(2),'do ~1–2 V']]},
+ o3:{t:'Měření 3 – Ořez a výkon',rows:[['vpp','Vpp těsně před ořezem','V',LR,'n',ge(32),'≥ 32 V'],['sym','Ořez nahoře i dole stejně','',LR,['stejně','nesouměrně'],sel('stejně'),'stejně']]},
+ o4:{t:'Měření 4 – Přechodové zkreslení',rows:[['pr','Průchod nulou','',LR,['hladký','schůdek'],sel('hladký'),'hladký']]},
+ o5:{t:'Měření 5 – Stabilita (obdélník)',rows:[['hr','Hrany obdélníku','',LR,['OK – max. 1 překmit','zvonění'],sel('OK – max. 1 překmit'),'bez zvonění']]},
+ o6:{t:'Měření 6 – Porovnání L a R',calc:function(D){var a=num(g(D,'o3','vpp','L')),b=num(g(D,'o3','vpp','R'));if(isNaN(a)||isNaN(b))return'Vyplň Vpp L a R v Měření 3 – porovnání se spočítá samo.';var r=Math.abs(a-b)/Math.max(a,b)*100;return'Rozdíl Vpp ořezu L/R: <b>'+r.toFixed(1).replace('.',',')+' %</b> '+(r<=10?'<span class="ok">✓ do 10 %</span>':'<span class="bad">✗ víc než 10 %</span>')},rows:[]},
+ tm1:{t:'T1 – Citlivost a souběh',rows:[['u90','Výstup při 90 mV, hlasitost naplno','V',LR,'n',null,'L a R max. 1,26× rozdíl'],['uin','Vstup pro 10 V na výstupu','mV',LR,'n',le(200),'≤ 200 mV'],['tvar','Tvar při 10 V','',LR,['čistá sinusovka','zploštělé vrcholy'],sel('čistá sinusovka'),'čistá']],
+  calc:function(D){var a=num(g(D,'tm1','u90','L')),b=num(g(D,'tm1','u90','R'));if(isNaN(a)||isNaN(b))return'';var r=Math.max(a,b)/Math.min(a,b);return'Poměr L/R: <b>'+r.toFixed(2).replace('.',',')+'×</b> ('+(20*Math.log10(r)).toFixed(1).replace('.',',')+' dB) '+(r<=1.26?'<span class="ok">✓ do 2 dB</span>':'<span class="bad">✗ víc než 2 dB</span>')}},
+ tm2:{t:'T2 – Rozsah korekcí',rows:[['bmax','Basy 63 Hz – BASS naplno','V',LR,'n'],['bmid','Basy 63 Hz – BASS střed','V',LR,'n'],['bmin','Basy 63 Hz – BASS minimum','V',LR,'n'],['tmax','Výšky 16 kHz – TREBLE naplno','V',LR,'n'],['tmid','Výšky 16 kHz – TREBLE střed','V',LR,'n'],['tmin','Výšky 16 kHz – TREBLE minimum','V',LR,'n']],
+  calc:function(D){var o=[];['L','R'].forEach(function(c){[['b','Basy'],['t','Výšky']].forEach(function(k){var mx=num(g(D,'tm2',k[0]+'max',c)),md=num(g(D,'tm2',k[0]+'mid',c)),mn=num(g(D,'tm2',k[0]+'min',c));if(isNaN(md))return;var s=k[1]+' '+c+': ';if(!isNaN(mx)){var r=mx/md;s+='zdvih '+r.toFixed(2).replace('.',',')+'× '+(r>=4.47?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+'; '}if(!isNaN(mn)&&mn>0){var r2=md/mn;s+='pokles '+r2.toFixed(2).replace('.',',')+'× '+(r2>=4.47?'<span class="ok">✓</span>':'<span class="bad">✗</span>')}o.push(s)})});return o.length?o.join('<br>')+'<br><span class="lim">Tesla: nejméně 4,47× (±13 dB)</span>':''}},
+ tm3:{t:'T3 – Loudness',rows:[['f63','63 Hz (LOUDNESS stisknuto)','V',LR,'n',ge(0.63),'≥ 0,63 V'],['f16','16 kHz','V',LR,'n',ge(0.5),'≥ 0,5 V']]},
+ tm4:{t:'T4 – Indikátor výkonu',rows:[['c302','Napětí na C302','V DC',ONE,'n',function(v){var x=num(v);if(isNaN(x))return null;return x>=13.5&&x<=16.5?OK():WRN('daleko od 15 V')},'asi 15 V'],['d23','D23 při 10 V na výstupu','',ONE,['svítí právě naplno','nesvítí','svítí už dřív'],sel('svítí právě naplno'),'svítí právě naplno'],['r304','R304 nastavován','',ONE,['ne','ano'],null,'jen když bylo nutné']]},
+ tm5:{t:'T5 – Šum a brum',rows:[['vrms','Vrms bez signálu (×1, 10 mV/díl)','mV',LR,'n',le(5),'pár mV'],['tvar','Tvar','',LR,['rovná, jen šum','vlna 10 ms (100 Hz)','vlna 20 ms (50 Hz)','hustá rozmazaná'],sel('rovná, jen šum'),'rovná']]}
+};
+function KEY(){var p=window.azsGetProf?azsGetProf():null;return'azs223-mer:'+(p?p.id:'main')}
+function load(){try{return JSON.parse(localStorage.getItem(KEY())||'{}')}catch(e){return{}}}
+function save(D){try{localStorage.setItem(KEY(),JSON.stringify(D))}catch(e){}}
+function g(D,f,r,c){return D[f]&&D[f][r+'|'+c]}
+// fotky (stejná databáze jako podklady)
+var dbp;function idb(){if(dbp)return dbp;dbp=new Promise(function(res,rej){var q=indexedDB.open('azs-podklady',1);q.onupgradeneeded=function(){q.result.createObjectStore('f',{keyPath:'k'})};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}});return dbp}
+function st(m){return idb().then(function(d){return d.transaction('f',m).objectStore('f')})}
+function put(o){return st('readwrite').then(function(s){return new Promise(function(r,j){var q=s.put(o);q.onsuccess=r;q.onerror=function(){j(q.error)}})})}
+function del(k){return st('readwrite').then(function(s){return new Promise(function(r){var q=s.delete(k);q.onsuccess=r;q.onerror=r})})}
+function list(pref){return st('readonly').then(function(s){return new Promise(function(r){var o=[],q=s.openCursor();q.onsuccess=function(){var c=q.result;if(!c){r(o);return}if(String(c.key).indexOf(pref)===0)o.push(c.value);c.continue()};q.onerror=function(){r(o)}})})}
+function pid(){var p=window.azsGetProf?azsGetProf():null;return p?p.id:'main'}
+function render(fid,box){var f=F[fid],D=load(),d=D[fid]||{};
+ var h='<h4>📝 Zápis výsledků – '+esc(f.t)+'</h4>';
+ if(f.rows.length){var cols=f.rows[0][3];h+='<table><thead><tr><th>Co</th>'+cols.map(function(c){return'<th class="c">'+(c==='—'?'Hodnota':c)+'</th>'}).join('')+'<th>Limit</th></tr></thead><tbody>';
+  f.rows.forEach(function(r){h+='<tr><td>'+esc(r[1])+(r[2]?' <span class="lim">['+esc(r[2])+']</span>':'')+'</td>';
+   r[3].forEach(function(c){var v=d[r[0]+'|'+c]||'',inp=Array.isArray(r[4])?'<select data-k="'+r[0]+'|'+c+'"><option value=""></option>'+r[4].map(function(o){return'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>':'<input type="text" inputmode="decimal" data-k="'+r[0]+'|'+c+'" value="'+esc(v)+'" placeholder="…">';
+    var ev=r[5]?r[5](v):null;h+='<td class="c">'+inp+'<div class="ev '+(ev?ev.c:'')+'" data-ev="'+r[0]+'|'+c+'">'+(ev?ev.t:'')+'</div></td>'});
+   h+='<td class="lim">'+esc(r[6]||'')+'</td></tr>'});
+  h+='</tbody></table>'}
+ h+='<div class="st" data-calc>'+(f.calc?f.calc(D):'')+'</div>';
+ h+='<textarea data-k="pozn|—" placeholder="Poznámka – co jsi viděl, cokoli zvláštního">'+esc(d['pozn|—']||'')+'</textarea>';
+ h+='<div class="ph" data-ph></div><div class="row"><button type="button" data-cam>📷 Přidat fotku displeje</button><input type="file" accept="image/*" multiple hidden data-file><button type="button" class="pri" data-send>📤 Odeslat měření Claudovi</button></div><div class="st" data-sst></div>';
+ box.innerHTML=h;photos(fid,box)}
+function photos(fid,box){list(pid()+'|mer-'+fid+'|').then(function(a){var el=box.querySelector('[data-ph]');if(!el)return;el.innerHTML='';a.forEach(function(x){var u=URL.createObjectURL(x.b),fg=document.createElement('figure');fg.innerHTML='<img alt="fotka měření"><button aria-label="Odebrat">×</button>';fg.querySelector('img').src=u;fg.querySelector('img').onclick=function(){window.azsLB?azsLB(u):open(u)};fg.querySelector('button').onclick=function(){if(confirm('Odebrat fotku?'))del(x.k).then(function(){photos(fid,box)})};el.appendChild(fg)})})}
+function mount(fid,host){if(!host||host.querySelector(':scope>.mf'))return;var b=document.createElement('div');b.className='mf';b.dataset.form=fid;host.appendChild(b);render(fid,b)}
+function mountAll(){['o1','o2','o3','o4','o5','o6','tm1','tm2','tm3','tm4','tm5'].forEach(function(id){mount(id,$(id))})}
+document.addEventListener('input',function(e){var t=e.target,box=t.closest('.mf');if(!box||!t.dataset.k)return;var fid=box.dataset.form,D=load();D[fid]=D[fid]||{};D[fid][t.dataset.k]=t.value;D[fid]._at=new Date().toISOString();save(D);
+ var r=F[fid].rows.filter(function(x){return x[0]===t.dataset.k.split('|')[0]})[0],ev=box.querySelector('[data-ev="'+t.dataset.k+'"]');if(r&&ev){var v=r[5]?r[5](t.value):null;ev.className='ev '+(v?v.c:'');ev.textContent=v?v.t:''}
+ [].forEach.call(document.querySelectorAll('.mf'),function(b){var f=F[b.dataset.form];if(f.calc)b.querySelector('[data-calc]').innerHTML=f.calc(load())})});
+document.addEventListener('change',function(e){var t=e.target,box=t.closest('.mf');if(!box)return;if(t.tagName==='SELECT'){t.dispatchEvent(new Event('input',{bubbles:true}));return}
+ if(t.dataset.file!==undefined&&t.files.length){var fid=box.dataset.form;Promise.all([].map.call(t.files,function(f){return put({k:pid()+'|mer-'+fid+'|'+Date.now()+Math.random().toString(36).slice(2,6),b:f,nm:f.name,t:f.type})})).then(function(){photos(fid,box)}).catch(function(){alert('Fotku se nepodařilo uložit.')})}});
+document.addEventListener('click',function(e){var b=e.target.closest('.mf [data-cam],.mf [data-send]');if(!b)return;var box=b.closest('.mf');
+ if(b.dataset.cam!==undefined){var i=box.querySelector('[data-file]');i.value='';i.click();return}
+ send(box)});
+// odeslání do soukromého repozitáře (stejné nastavení jako u podkladů)
+function slug(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'x'}
+function b64(blob){return new Promise(function(r,j){var fr=new FileReader();fr.onload=function(){r(String(fr.result).split(',')[1]||'')};fr.onerror=j;fr.readAsDataURL(blob)})}
+function b64t(t){return btoa(unescape(encodeURIComponent(t)))}
+function api(path,o){o=o||{};o.headers=Object.assign({'Authorization':'Bearer '+localStorage.getItem('zespod-token'),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},o.headers||{});o.cache='no-store';return fetch('https://api.github.com'+path,o).then(function(r){if(r.status===404&&o.a404)return null;if(!r.ok)throw new Error(r.status===401?'klíč neplatí':r.status===403?'klíč nemá právo zapisovat':r.status===404?'repozitář nenalezen':'chyba '+r.status);return r.json()})}
+function putF(rp,path,content,msg){var u='/repos/'+rp+'/contents/'+path.split('/').map(encodeURIComponent).join('/');return api(u,{a404:true}).then(function(ex){var b={message:msg,content:content};if(ex&&ex.sha)b.sha=ex.sha;return api(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})})}
+function send(box){var o=box.querySelector('[data-sst]'),rp=localStorage.getItem('zespod-repo');
+ if(!localStorage.getItem('zespod-token')||!rp){o.innerHTML='Nejdřív nastav odesílání (klíč a repozitář <b>tesla-zes-podklady1</b>).';if(window.azsGhSet)azsGhSet();return}
+ var p=window.azsGetProf?azsGetProf():{id:'main',n:'AZS 223'},base='azs223/'+slug(p.n||p.id)+'/mereni',SK='zespod-mersent:'+p.id,sent={};try{sent=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+ o.className='st';o.textContent='Kontroluji repozitář…';
+ api('/repos/'+rp).then(function(j){if(!j.private)throw new Error('repozitář je veřejný – odeslání zastaveno');return list(p.id+'|mer-')}).then(function(a){var todo=a.filter(function(x){return!sent[x.k]}),n=0,ch=Promise.resolve();
+  todo.forEach(function(x){ch=ch.then(function(){n++;o.textContent='Nahrávám fotku '+n+' / '+todo.length+'…';var k=x.k.split('|');return b64(x.b).then(function(c){return putF(rp,base+'/'+k[1].replace('mer-','')+'/'+k[2].slice(-6)+'-'+slug(x.nm),c,'Měření AZS 223: '+k[1])}).then(function(){sent[x.k]=1;localStorage.setItem(SK,JSON.stringify(sent))})})});
+  return ch.then(function(){o.textContent='Ukládám hodnoty…';var D=load(),out={pristroj:'Tesla AZS 223',kus:p.n,odeslano:new Date().toISOString(),mereni:{}};Object.keys(F).forEach(function(k){if(D[k])out.mereni[k]={nazev:F[k].t,hodnoty:D[k]}});return putF(rp,base+'/mereni.json',b64t(JSON.stringify(out,null,1)),'Měření AZS 223: hodnoty')}).then(function(){o.innerHTML='<span class="ok">✓ Odesláno.</span> Napiš Claudovi „měření odesláno“.'})})
+ .catch(function(e){o.innerHTML='<span class="bad">Odeslání selhalo: '+esc(e.message||e)+'</span>'})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountAll);else mountAll();setTimeout(mountAll,800);
+var _op=window.azsOnProf;window.azsOnProf=function(){if(_op)_op();[].forEach.call(document.querySelectorAll('.mf'),function(b){render(b.dataset.form,b)})};
+})();
+</script>
+<!--/MFORM-->
 
 <!--NAV3-->
 <style>
@@ -2471,7 +2699,7 @@ pv.addEventListener('click',function(e){var b=e.target.closest('[data-sw],[data-
  if(b.dataset.seed==='1'){var p=azsGetProf(),k=p.id==='main'?'azs223-done':'azs223-done:'+p.id;try{localStorage.setItem(k,SEED);localStorage.setItem('azs223-seed-off','1')}catch(x){}location.reload()}
  else{try{localStorage.setItem('azs223-seed-off','1')}catch(x){}renderP()}});
 function renderP(){var st=gs(),c=capsCount();
- var pp=window.azsGetProf?azsGetProf():null;var h='<h2 style="font-size:28px;margin:0 0 4px">🏠 Postup opravy</h2><p class="note" style="margin:0 0 8px">Přístroj: <b>'+(pp?String(pp.n).replace(/</g,''):'')+'</b> · Jdi krok po kroku. Každé tlačítko tě přenese přímo na příslušný návod. Hotový krok si odškrtni.</p>'+rescue();
+ var pp=window.azsGetProf?azsGetProf():null;var h='<h2 style="font-size:28px;margin:0 0 4px">🏠 Postup opravy</h2><p class="note" style="margin:0 0 8px">Přístroj: <b>'+(pp?String(pp.n).replace(/</g,''):'')+'</b> · Jdi krok po kroku. Každé tlačítko tě přenese přímo na příslušný návod. Hotový krok si odškrtni.</p>'+rescue()+'<div class="ps" style="border-color:var(--tr);background:var(--trs)"><div class="pt"><div class="pn">📕</div><div style="flex:1"><h3>Tovární návod Tesla k AZS 223</h3><p>Originální postupy nastavení a kontroly, hodnoty z návodu a podrobné návody k měření s tabulkami na zápis výsledků a fotky.</p><div class="pl"><button type="button" data-go="tovarni">📕 Otevřít tovární návod →</button><button type="button" data-go="tm">📏 Měření podle Tesly →</button></div></div></div></div>';
  STEPS.forEach(function(s,i){var ok=!!st[i],extra='';
   if(s[3]==='caps'&&c){extra='<p><b>Vyměněno '+c[0]+' / '+c[1]+'</b></p>';if(c[0]>=c[1]&&c[1]>0)ok=true}
   h+='<div class="ps'+(ok?' ok':'')+'"><div class="pt"><div class="pn">'+(ok?'✓':(i+1))+'</div><div style="flex:1"><h3>'+s[0]+'</h3><p>'+s[1]+'</p>'+extra+'<div class="pl">'+s[2].map(function(l){return'<button type="button" data-go="'+l[1]+'">'+l[0]+' →</button>'}).join('')+'</div>'+
