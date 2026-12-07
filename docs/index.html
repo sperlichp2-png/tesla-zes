@@ -3429,7 +3429,7 @@ var L=[
  {d:'<b>Hotovo – lekce 3.</b> Shrnutí: malý střídavý signál na velkém stejnosměrném napětí měříš ve vazbě AC. Velké zvlnění = kondenzátor nefiltruje = brum.',why:''}
 ]}
 ];
-var G={l:0,s:0,on:true};
+var G={l:0,s:0,on:true};window.__oscG=G;
 var box=$('oscsim');
 box.addEventListener('click',function(e){var n=e.target.closest('[data-gnext]');if(n){G.s++;render();var gb=$('osGuide');window.scrollTo({top:gb.getBoundingClientRect().top+window.scrollY-8,behavior:'smooth'});return}var b=e.target.closest('[data-go2]');if(!b)return;var el=$(b.dataset.go2);if(!el)return;var sc=box.querySelector('.os-scr'),off=(getComputedStyle(sc).position==='sticky'?sc.offsetHeight:0)+8;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-(b.dataset.go2==='osGuide'?8:off),behavior:'smooth'})});
 var gp=document.createElement('div');gp.id='osGuide';gp.className='os-task';
@@ -3445,7 +3445,7 @@ function startL(i){G.l=i;G.s=0;var x=L[i],r=x.reset;$('osScen').value=x.sc;O.set
  if(x.sc==='B'){S.div=true;$('osDiv').checked=true;S.vol=100;$('osVol').value=100;S.fault='ok';$('osFault').value='ok';S.ch[2].on=false;$('osOn2').checked=false}
  if(x.sc==='C'){S.cap='ok';$('osCap').value='ok';S.load=0.3;$('osLoad').value='0.3'}
  O.autoN=0;O.tops();lessonBtns();render()}
-function render(){var x=L[G.l],p=x.steps[G.s],ok=!p.ok||p.ok();
+function render(){var x=L[G.l],p=x.steps[G.s],ok=!p.ok||p.ok();G.text=p.d;
  [].forEach.call(box.querySelectorAll('.os-hl'),function(e){e.classList.remove('os-hl')});if(p.hl&&$(p.hl))$(p.hl).classList.add('os-hl');
  var last=G.s===x.steps.length-1;
  $('osGB').innerHTML='<div class="os-stp">Lekce '+(G.l+1)+' · krok '+(G.s+1)+' z '+x.steps.length+'</div><div>👉 '+p.d+'</div>'+(p.why?'<div class="os-why">💡 <b>Proč:</b> '+p.why+'</div>':'')+
@@ -3460,6 +3460,81 @@ gp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
  else if(b.id==='osGOff'){G.on=!G.on;b.textContent=G.on?'vypnout průvodce':'zapnout průvodce';$('osGB').hidden=!G.on;$('osGL').hidden=!G.on;$('osGMini').innerHTML='';tsel.hidden=G.on;$('osTask').hidden=G.on;
   [].forEach.call(box.querySelectorAll('.os-hl'),function(x){x.classList.remove('os-hl')});if(G.on)startL(G.l)}});
 tsel.hidden=true;$('osTask').hidden=true;startL(0);
+})();
+</script>
+<script>
+(function(){
+var O=window.__osc;if(!O)return;var S=O.S,$=function(i){return document.getElementById(i)},box=$('oscsim');
+var H={
+dilek:['Dílek','Jeden čtvereček mřížky. Obrazovka má 10 dílků na šířku a 8 na výšku. Malé značky na středních osách dělí dílek na 5 částí (po 1/5 dílku), aby se dalo přesněji odečítat.'],
+vdiv:['V/díl (volty na dílek)','Kolik voltů představuje <b>jeden čtvereček na výšku</b>.<br>Příklad: 200 mV/díl a vlna vysoká 5 dílků → 5 × 200 mV = <b>1 V</b>.<br><b>−</b> = jemnější měřítko (vlna se zvětší), <b>+</b> = hrubší (vlna se zmenší). Nastav tak, aby vlna zabírala zhruba 4–8 dílků a nevylézala z obrazovky.'],
+probe:['Sonda ×1 / ×10','Sonda ×10 zmenšuje signál desetkrát – hodí se pro velká napětí (např. výstup zesilovače) a méně zatěžuje měřený obvod. Osciloskop pak musí vědět, že má čísla násobit 10 – proto <b>přepínač na sondě a nastavení ×1/×10 v osciloskopu musí být vždy stejné</b>. Jinak čteš 10× špatnou hodnotu.'],
+coup:['Vazba DC / AC','<b>DC</b> ukazuje všechno – i stejnosměrné napětí (čára se posune nahoru/dolů).<br><b>AC</b> stejnosměrnou část odfiltruje a ukáže jen to, co se mění. Použiješ ji, když chceš vidět malé vlnky na velkém napětí (zvlnění zdroje, brum).'],
+pos:['Poloha','Posune průběh nahoru nebo dolů po obrazovce. Na velikosti nic nemění. Šipka vlevo (1▶, 2▶) ukazuje, kde je u daného kanálu nula voltů.'],
+tdiv:['Čas/díl (časová základna)','Kolik času představuje <b>jeden čtvereček na šířku</b>.<br>Příklad: 200 µs/díl a jedna vlna dlouhá 5 dílků → perioda 5 × 200 µs = 1 ms → kmitočet 1 / 0,001 s = <b>1000 Hz</b>.<br><b>−</b> = rychlejší (vlny se roztáhnou), <b>+</b> = pomalejší (vln je víc vedle sebe). Dobré je mít na obrazovce 2–5 vln.'],
+trig:['Spouštění (trigger)','Osciloskop kreslí obraz pořád dokola. Aby obraz stál, začne kreslit vždy ve chvíli, kdy signál projde <b>úrovní triggeru</b> (šipka vpravo) ve zvoleném směru. Když je úroveň mimo signál, obraz utíká (Auto) nebo zamrzne a čeká (Normal).'],
+tsrc:['Zdroj triggeru','Podle kterého kanálu se má obraz „chytat“. Volí se ten, kde je čistý a dost velký signál – obvykle CH1.'],
+tedge:['Hrana ↑ / ↓','↑ = začni kreslit, když signál <b>stoupá</b> přes úroveň. ↓ = když <b>klesá</b>. Pro běžné měření je to jedno, jen se vlna na obrazovce posune.'],
+tmode:['Režim Auto / Normal','<b>Auto</b> – když trigger nic nenajde, kreslí stejně (obraz může utíkat). Vhodné na začátek, vždycky něco uvidíš.<br><b>Normal</b> – kreslí jen při splnění triggeru, jinak čeká a nechá poslední obraz. Vhodné pro nepravidelné signály.'],
+tlvl:['Úroveň triggeru','Výška (napětí), při které se obraz spouští. Musí ležet <b>mezi spodkem a vrcholem</b> vlny, jinak trigger nechytí.'],
+run:['RUN / STOP','STOP zmrazí obraz, abys ho mohl v klidu odečíst (nebo vyfotit). RUN obnoví kreslení.'],
+auto:['AUTO','Osciloskop sám nastaví V/díl, čas/díl a trigger, aby byl signál vidět. Dobrý start – potom si měřítka dolaď ručně.'],
+single:['Single','Zachytí jeden jediný obraz při splnění triggeru a zastaví se. Hodí se na jednorázové děje (např. ruch při zapnutí).'],
+gamp:['Amplituda generátoru','Jak velký signál generátor posílá. V simulátoru je to napětí špička–špička (Vpp). 2C53P umí 0,1–3,0 V. Jak to přesně počítá tvůj přístroj, ověř tak, že generátor připojíš přímo na CH1 a podíváš se na naměřené Vpp.'],
+gf:['Kmitočet generátoru','Kolik vln za sekundu (Hz). 1000 Hz = 1 kHz je standardní zkušební tón, Tesla s ním měří většinu kontrol. Slyšitelný rozsah je zhruba 20 Hz – 20 kHz.'],
+vpp:['Vpp – špička–špička','Napětí od <b>nejnižšího bodu</b> vlny po <b>nejvyšší</b>. Odečteš ho přímo z obrazovky: výška ve dílcích × V/díl.<br>Příklad: vlna od −0,5 V do +0,5 V má <b>1 Vpp</b>.'],
+vrms:['Vrms – efektivní hodnota','Napětí, které by v reproduktoru (nebo žárovce) udělalo stejnou práci jako stejnosměrné. <b>Tohle ukazuje multimetr na AC a v těchto hodnotách píše Tesla</b> (90 mV, 10 V…).<br>Pro vlnu souměrnou kolem nuly s vrcholem Vš (= Vpp/2):<br>• sinus: Vrms = Vš ÷ 1,41 (Vpp ÷ 2,83)<br>• trojúhelník: Vrms = Vš ÷ 1,73<br>• obdélník: Vrms = Vš'],
+avg:['Avg – průměr','Průměrné napětí. U vlny souměrné kolem nuly je 0. Když není nula, má signál stejnosměrnou složku (posunutí). Na výstupu zesilovače má být prakticky nula – jinak je tam ofset.'],
+freq:['Freq – kmitočet','Kolik vln proběhne za sekundu (Hz). Spočítáš ho i sám: kmitočet = 1 ÷ perioda, perioda = délka jedné vlny ve dílcích × čas/díl.'],
+pw:['Výkon do 4 Ω','Výkon, který by šel do reproduktoru 4 Ω: P = Vrms² ÷ R. Příklad: 10 V rms → 100 ÷ 4 = 25 W, což je jmenovitý výkon AZS 223.']
+};
+var md=document.createElement('div');md.id='osHelp';md.style.cssText='position:fixed;inset:0;z-index:9999;background:#0008;display:none;align-items:center;justify-content:center;padding:14px';
+md.innerHTML='<div style="background:var(--card);color:var(--ink);max-width:480px;width:100%;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px #0006;max-height:85vh;overflow:auto"><div id="osHB"></div><div class="os-row" style="justify-content:flex-end;margin-top:10px"><button class="ob on" id="osHX">Rozumím</button></div></div>';
+box.appendChild(md);
+function show(h){md.querySelector('#osHB').innerHTML=h;md.style.display='flex'}
+function hide(){md.style.display='none'}
+md.addEventListener('click',function(e){if(e.target===md||e.target.id==='osHX')hide()});
+var st=document.createElement('style');st.textContent='#oscsim .osi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--tr);color:var(--tr);background:transparent;font:700 13px sans-serif;cursor:pointer;padding:0;margin-left:2px;vertical-align:middle}#oscsim [data-h]{cursor:pointer}#oscsim .os-meas [data-h]{text-decoration:underline dotted}#osAsk textarea{width:100%;min-height:80px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px;font:14px sans-serif;box-sizing:border-box}';box.appendChild(st);
+function ib(k){return '<button class="osi" type="button" data-h="'+k+'" title="Co to je?">i</button>'}
+function after(sel,k){var e=box.querySelector(sel);if(e)e.insertAdjacentHTML('afterend',ib(k))}
+after('#osV1','vdiv');after('#osV2','vdiv');after('[data-p="1"][data-x="10"]','probe');after('[data-p="2"][data-x="10"]','probe');
+after('[data-c="1"][data-k="AC"]','coup');after('[data-c="2"][data-k="AC"]','coup');after('#osP1','pos');after('#osP2','pos');
+after('#osTp','tdiv');after('#osFTr legend','trig');after('[data-ts="2"]','tsrc');after('[data-te="-1"]','tedge');after('[data-tm="Normal"]','tmode');after('#osTl','tlvl');
+after('#osRunB','run');after('#osAuto','auto');after('#osSingle','single');after('#osGAv','gamp');after('#osGF','gf');
+// lišta nad obrazovkou
+$('osT1').dataset.h='vdiv';$('osT2').dataset.h='vdiv';$('osTT').dataset.h='tdiv';$('osTTr').dataset.h='trig';box.querySelector('.os-top').insertAdjacentHTML('beforeend',ib('dilek'));
+// popisky měření (přepisují se pořád znovu)
+var mm=$('osMeas');
+new MutationObserver(function(){if(mm.dataset.done===mm.innerHTML)return;var h=mm.innerHTML.replace(/>Vpp /g,'><span data-h="vpp">Vpp</span> ').replace(/>Vrms /g,'><span data-h="vrms">Vrms</span> ').replace(/>Avg /g,'><span data-h="avg">Avg</span> ').replace(/>Freq /g,'><span data-h="freq">Freq</span> ').replace('<b>Výkon do 4 Ω</b>','<b data-h="pw">Výkon do 4 Ω</b>');
+ if(h!==mm.innerHTML){mm.innerHTML=h}mm.dataset.done=mm.innerHTML}).observe(mm,{childList:true,subtree:true,characterData:true});
+box.addEventListener('click',function(e){var t=e.target.closest('[data-h]');if(!t||!box.contains(t))return;var k=H[t.dataset.h];if(k){e.stopPropagation();show('<h3 style="margin-top:0">'+k[0]+'</h3>'+k[1])}},true);
+// ---------- Zeptej se Clauda ----------
+var PURL='https://claude.ai/project/01a21d24-b629-753e-8ab0-40f303379eb3';
+function fv(v){var a=Math.abs(v);return a>=1?(+v.toFixed(2))+' V':(+(v*1e3).toFixed(1))+' mV'}
+function ctx(){var G=window.__oscG,c=['[Simulátor osciloskopu v aplikaci AZS 223]'];
+ if(G&&G.on){var tx=document.createElement('div');tx.innerHTML=G.text||'';c.push('Lekce '+(G.l+1)+', krok '+(G.s+1)+': '+tx.textContent.replace(/\s+/g,' ').slice(0,220))}
+ else c.push('Úloha: '+$('osScen').options[$('osScen').selectedIndex].text);
+ var n=['','CH1','CH2'];for(var i=1;i<=2;i++)c.push(n[i]+': '+(S.ch[i].on?fv(O.vdiv(i))+'/díl, sonda ×'+S.ch[i].x+', '+S.ch[i].c+', poloha '+S.ch[i].p:'vypnuto'));
+ c.push('Čas/díl: '+$('osTv').textContent+'; trigger '+S.tm+' '+(S.te>0?'↑':'↓')+' CH'+S.ts+', úroveň '+S.tl+' dílku');
+ c.push('Generátor: '+(S.g.on?{sin:'sinus',sq:'obdélník',tri:'trojúhelník'}[S.g.s]+' '+S.g.f+' Hz, '+S.g.a.toFixed(1)+' Vpp':'vypnutý'));
+ if(S.sc==='B')c.push('Zesilovač: dělič '+(S.div?'zapnutý':'vypnutý')+', hlasitost '+S.vol+' %, stav '+S.fault);
+ if(S.sc==='C')c.push('Zdroj: kondenzátor '+S.cap+', zátěž '+S.load);
+ if(S.last)for(i=1;i<=2;i++)if(S.ch[i].on){var s=O.stats(S.last.tr[i]);c.push('Měření '+n[i]+': Vpp '+fv(s.pp)+', Vrms '+fv(s.rms)+', Avg '+fv(s.avg))}
+ return c.join('\n')}
+var ak=document.createElement('div');ak.id='osAsk';ak.style.cssText=md.style.cssText;
+ak.innerHTML='<div style="background:var(--card);color:var(--ink);max-width:520px;width:100%;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px #0006;max-height:90vh;overflow:auto"><h3 style="margin-top:0">❓ Zeptej se Clauda</h3><p class="note" style="margin:0 0 6px">Napiš otázku. Aplikace k ní přidá, co právě vidíš (lekce, nastavení, naměřené hodnoty), zkopíruje to a otevře projekt „Oprava AZS223“ na claude.ai. Tam jen dlouze podrž v poli zprávy → <b>Vložit</b> → odeslat.</p><textarea id="osAQ" placeholder="Např.: Proč je Vrms menší než Vpp?"></textarea><details style="margin-top:6px"><summary class="note">Co se přidá k otázce</summary><pre id="osAC" style="white-space:pre-wrap;font-size:12px;margin:4px 0"></pre></details><div class="os-row" style="justify-content:flex-end;margin-top:8px"><button class="ob" id="osAX">Zrušit</button><button class="ob on" id="osAGo">📋 Zkopírovat a otevřít Clauda</button></div><div id="osAM" class="os-chk"></div></div>';
+box.appendChild(ak);
+function openAsk(){$('osAC').textContent=ctx();$('osAM').textContent='';ak.style.display='flex';setTimeout(function(){$('osAQ').focus()},50)}
+function copy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(function(r,j){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');r()}catch(e){j(e)}a.remove()})}
+ak.addEventListener('click',function(e){if(e.target===ak||e.target.id==='osAX'){ak.style.display='none';return}
+ if(e.target.id==='osAGo'){var q=$('osAQ').value.trim();var t=ctx()+'\n\nMoje otázka: '+(q||'(dopiš otázku)');
+  var pr=copy(t);window.open(PURL,'_blank');pr.then(function(){$('osAM').className='os-chk os-ok';$('osAM').textContent='✅ Zkopírováno. Claude se otevřel v nové kartě – vlož zprávu do nového chatu v projektu.'},function(){$('osAM').className='os-chk os-no';$('osAM').textContent='Kopírování se nepovedlo – označ text v „Co se přidá k otázce“ a zkopíruj ho ručně.';$('osAC').parentNode.open=true})}});
+var ab='<button class="ob" type="button" data-ask="1">❓ Zeptej se Clauda</button>';
+box.addEventListener('click',function(e){if(e.target.closest('[data-ask]'))openAsk()});
+var row=$('osRunB').parentNode;row.insertAdjacentHTML('beforeend',ab);
+var gl=$('osGuide');if(gl)gl.querySelector('.os-row span').insertAdjacentHTML('afterbegin',ab+' ');
+// do lišty pod obrazovkou (pro mobil)
+var mini=$('osGMini');if(mini){new MutationObserver(function(){if(!mini.querySelector('[data-ask]'))mini.insertAdjacentHTML('beforeend',' '+ab)}).observe(mini,{childList:true});mini.insertAdjacentHTML('beforeend',' '+ab)}
 })();
 </script>
 </div>
