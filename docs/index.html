@@ -3205,7 +3205,7 @@ var _op=window.azsOnProf;window.azsOnProf=function(){if(_op)_op();if(loaded)rend
 #oscsim select,#oscsim input[type=number]{min-height:34px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px}
 #oscsim .os-task{border-left:4px solid var(--tr);background:var(--trs);padding:8px 10px;border-radius:6px;margin:8px 0}
 #oscsim .os-chk{margin-top:6px;font-weight:700}
-#oscsim .os-ok{color:var(--ok)}#oscsim .os-no{color:var(--miss)}
+#oscsim .os-ok{color:var(--ok)}@media(max-width:760px){#oscsim .os-scr{position:sticky;top:0;z-index:6;background:var(--bg);padding:4px 0 6px;box-shadow:0 6px 8px -6px #0005}#oscsim canvas{max-height:34vh;width:auto;max-width:100%;margin:0 auto}#oscsim .os-meas{display:flex;overflow-x:auto;gap:4px}#oscsim .os-meas div{flex:0 0 auto;font-size:11px;padding:2px 4px}#oscsim .os-meas br{display:none}#oscsim .os-meas div>*{margin-right:4px}}#oscsim #osGMini{font-size:13px;font-weight:700;margin:4px 0 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}#oscsim .os-no{color:var(--miss)}
 </style>
 
 <div class="os-row"><b>Úloha:</b>
@@ -3219,37 +3219,37 @@ var _op=window.azsOnProf;window.azsOnProf=function(){if(_op)_op();if(loaded)rend
 <div class="os-wrap">
  <div class="os-scr">
   <div class="os-top"><span class="os-c1" id="osT1"></span><span class="os-c2" id="osT2"></span><span class="os-tb" id="osTT"></span><span id="osTTr"></span><span id="osRun"></span></div>
-  <canvas id="osCv" width="640" height="512"></canvas>
+  <canvas id="osCv" width="640" height="512"></canvas><div id="osGMini"></div>
   <div class="os-meas" id="osMeas"></div>
  </div>
  <div class="os-pan">
   <fieldset><legend>⚙️ Ovládání</legend>
    <div class="os-row"><button class="ob" id="osRunB">▶❚❚ RUN/STOP</button><button class="ob" id="osAuto">Ⓐ AUTO</button><button class="ob" id="osSingle">Single</button></div>
   </fieldset>
-  <fieldset><legend style="color:#b89a00">CH1 (žlutá)</legend>
+  <fieldset id="osF1"><legend style="color:#b89a00">CH1 (žlutá)</legend>
    <div class="os-row"><label><input type="checkbox" id="osOn1" checked> zapnuto</label>
    <button class="ob" data-v="1" data-d="-1">−</button><span class="os-val" id="osV1"></span><button class="ob" data-v="1" data-d="1">+</button></div>
    <div class="os-row"><button class="ob" data-p="1" data-x="1">×1</button><button class="ob" data-p="1" data-x="10">×10</button>
    <button class="ob" data-c="1" data-k="DC">DC</button><button class="ob" data-c="1" data-k="AC">AC</button></div>
    <div class="os-row">poloha <input type="range" id="osP1" min="-4" max="4" step="0.1" value="0"></div>
   </fieldset>
-  <fieldset><legend style="color:#0090c0">CH2 (modrá)</legend>
+  <fieldset id="osF2"><legend style="color:#0090c0">CH2 (modrá)</legend>
    <div class="os-row"><label><input type="checkbox" id="osOn2"> zapnuto</label>
    <button class="ob" data-v="2" data-d="-1">−</button><span class="os-val" id="osV2"></span><button class="ob" data-v="2" data-d="1">+</button></div>
    <div class="os-row"><button class="ob" data-p="2" data-x="1">×1</button><button class="ob" data-p="2" data-x="10">×10</button>
    <button class="ob" data-c="2" data-k="DC">DC</button><button class="ob" data-c="2" data-k="AC">AC</button></div>
    <div class="os-row">poloha <input type="range" id="osP2" min="-4" max="4" step="0.1" value="0"></div>
   </fieldset>
-  <fieldset><legend style="color:#1f9a4c">Časová základna</legend>
+  <fieldset id="osFT"><legend style="color:#1f9a4c">Časová základna</legend>
    <div class="os-row"><button class="ob" id="osTm">−</button><span class="os-val" id="osTv"></span><button class="ob" id="osTp">+</button></div>
   </fieldset>
-  <fieldset><legend>⚡ Spouštění (trigger)</legend>
+  <fieldset id="osFTr"><legend>⚡ Spouštění (trigger)</legend>
    <div class="os-row">zdroj <button class="ob" data-ts="1">CH1</button><button class="ob" data-ts="2">CH2</button>
    hrana <button class="ob" data-te="1">↑</button><button class="ob" data-te="-1">↓</button></div>
    <div class="os-row">režim <button class="ob" data-tm="Auto">Auto</button><button class="ob" data-tm="Normal">Normal</button></div>
    <div class="os-row">úroveň <input type="range" id="osTl" min="-4" max="4" step="0.05" value="0"></div>
   </fieldset>
-  <fieldset><legend>〰️ Generátor (výstup vpravo nahoře)</legend>
+  <fieldset id="osFG"><legend>〰️ Generátor (výstup vpravo nahoře)</legend>
    <div class="os-row"><label><input type="checkbox" id="osGOn" checked> běží</label>
    <select id="osGS"><option value="sin">sinus</option><option value="sq">obdélník</option><option value="tri">trojúhelník</option></select></div>
    <div class="os-row">kmitočet <input type="number" id="osGF" value="1000" min="1" max="100000" step="1" style="width:100px"> Hz</div>
@@ -3328,8 +3328,8 @@ function meas(fr){
  var f=baseF(),span=fr.span;
  for(var c=1;c<=2;c++){if(!S.ch[c].on)continue;var st=stats(fr.tr[c]),vd=vdiv(c),over=st.mx>4*vd-S.ch[c].p*vd||st.mn<-4*vd-S.ch[c].p*vd;
   var per=f?span*f:0,fs=(f&&per>=1&&st.pp>vd*0.2)?fmtF(f):'--';
-  h+='<div style="color:'+(c===1?'#b89a00':'#0090c0')+'"><b>CH'+c+'</b><br>Vpp '+(over?'<span class="os-no">mimo obrazovku!</span>':fmtV(st.pp))+'<br>Vrms '+fmtV(st.rms)+'<br>Avg '+fmtV(st.avg)+'<br>Freq '+fs+'</div>'}
- if(S.sc==='B'&&S.ch[2].on){var o=stats(fr.tr[2]);h+='<div><b>Výkon do 4 Ω</b><br>'+(o.rms*o.rms/4).toFixed(2)+' W<br><span class="note">P = U²/R</span></div>'}
+  h+='<div style="color:'+(c===1?'#b89a00':'#0090c0')+'"><b>CH'+c+'</b> <br>Vpp '+(over?'<span class="os-no">mimo obrazovku!</span>':fmtV(st.pp))+' <br>Vrms '+fmtV(st.rms)+' <br>Avg '+fmtV(st.avg)+' <br>Freq '+fs+'</div>'}
+ if(S.sc==='B'&&S.ch[2].on){var o=stats(fr.tr[2]);h+='<div><b>Výkon do 4 Ω</b> <br>'+(o.rms*o.rms/4).toFixed(2)+' W <br><span class="note">P = U²/R</span></div>'}
  $('osMeas').innerHTML=h;S.last=fr}
 function tops(){
  for(var c=1;c<=2;c++)$('osT'+c).textContent='CH'+c+' '+(S.ch[c].on?fmtV(vdiv(c))+' X'+S.ch[c].x+' '+S.ch[c].c:'vyp');
@@ -3362,7 +3362,7 @@ function setScen(s){S.sc=s;$('osTask').innerHTML=TASK[s].t+'<div class="os-chk" 
 function auto(){var f=baseF();for(var c=1;c<=2;c++){if(!S.ch[c].on)continue;S.ch[c].p=0;$('osP'+c).value=0;var dc=S.ch[c].c==='AC'?dcOf(c):0,n=200,mx=-1e9,mn=1e9;
   for(var i=0;i<n;i++){var v=sig(c,i/n/(f||50))-dc;if(v>mx)mx=v;if(v<mn)mn=v}var need=Math.max(Math.abs(mx),Math.abs(mn))/3;
   var k=0;while(k<VD.length-1&&VD[k]*S.ch[c].x<need)k++;S.ch[c].vi=k}
- if(f){var td=3/f/10,j=0;while(j<TD.length-1&&TD[j]<td)j++;S.ti=j}S.tl=0;$('osTl').value=0;S.tm='Auto';S.run=true;S.single=false;tops()}
+ if(f){var td=3/f/10,j=0;while(j<TD.length-1&&TD[j]<td)j++;S.ti=j}S.tl=0;$('osTl').value=0;S.tm='Auto';S.run=true;S.single=false;window.__osc.autoN++;tops()}
 function frame(){if(S.run){var fr=acq();if(!fr)$('osRun').textContent='⏳ čeká na trigger';else tops();if(fr||!S.last){draw(fr||null);meas(fr)}if(S.single&&fr){S.run=false;S.single=false;tops()}}
  var ck=$('osChk');if(ck){var r=TASK[S.sc].chk(S.last&&S.run?S.last:S.last);ck.className='os-chk '+(r[0]?'os-ok':'os-no');ck.textContent=(r[0]?'✅ ':'⏳ ')+r[1]}}
 var box=$('oscsim');
@@ -3382,12 +3382,84 @@ bind('osGF','change',function(e){var v=Math.max(1,Math.min(100000,+e.value||1000
 bind('osGA','input',function(e){S.g.a=+e.value});bind('osDiv','change',function(e){S.div=e.checked});
 bind('osVol','input',function(e){S.vol=+e.value});bind('osFault','change',function(e){S.fault=e.value});
 bind('osCap','change',function(e){S.cap=e.value});bind('osLoad','change',function(e){S.load=+e.value});
-setScen('A');var tm=null;
+window.__osc={S:S,vdiv:vdiv,stats:stats,setScen:setScen,tops:tops,autoN:0};setScen('A');var tm=null;
 function vis(){var on=box.offsetParent!==null;if(on&&!tm)tm=setInterval(frame,120);if(!on&&tm){clearInterval(tm);tm=null}}
 new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',vis);setTimeout(vis,300);setInterval(vis,1500);
 function place(){var nv=$('navv');if(!nv)return;var nt=nv.querySelector('p.note');if(nt&&nt.nextSibling)nv.insertBefore(box,nt.nextSibling);else nv.insertBefore(box,nv.firstChild)}
 place();
+})();
+</script>
+<script>
+(function(){
+var O=window.__osc;if(!O)return;var S=O.S,$=function(i){return document.getElementById(i)};
+function vd(c){return O.vdiv(c)}
+function st(c){return S.last?O.stats(S.last.tr[c]):null}
+function hasSig(c){var s=st(c);return s&&s.pp>0}
+var L=[
+{n:'1 · Co osciloskop vlastně ukazuje',sc:'A',reset:{vi1:6,ti:9},steps:[
+ {d:'<b>Osciloskop je voltmetr, který kreslí graf.</b> Multimetr ti ukáže jedno číslo. Osciloskop ukáže, jak se napětí mění v čase.<br>• <b>svisle</b> (nahoru–dolů) = napětí,<br>• <b>vodorovně</b> (zleva doprava) = čas,<br>• každý čtvereček mřížky = <b>1 dílek</b>. Obrazovka má 10 dílků na šířku a 8 na výšku.',why:'Bez toho, co znamenají dílky, se z obrázku nedá nic přečíst. Všechno další je jen počítání dílků.',hl:'osCv'},
+ {d:'Žlutá čára je signál z <b>generátoru</b>, ten má tvůj 2C53P vestavěný. Nastav generátor na <b>sinus</b> a kmitočet <b>1000 Hz</b>.',why:'Generátor nahrazuje hudbu. Místo písničky pouští jeden čistý tón (1000 Hz = 1000 kmitů za sekundu, slyšel bys pískání). Na čistém tónu se pozná, jestli ho přístroj nějak zkresluje.',hl:'osFG',ok:function(){return S.g.s==='sin'&&S.g.f==1000}},
+ {d:'Nastav amplitudu generátoru na <b>2,0 Vpp</b> (posuvník amplituda).',why:'Vpp = napětí „špička–špička“, tedy od nejnižšího bodu vlny po nejvyšší. 2 Vpp znamená, že vlna jde od −1 V do +1 V. Uvidíš, že se vlna na obrazovce zvětší.',hl:'osFG',ok:function(){return Math.abs(S.g.a-2)<0.05}},
+ {d:'Teď <b>měřítko napětí</b>: tlačítky − / + u CH1 nastav <b>500 mV</b> na dílek.',why:'V/díl říká, kolik voltů je jeden čtvereček na výšku. Při 500 mV/díl je vlna 2 Vpp vysoká 2 ÷ 0,5 = <b>4 dílky</b> – spočítej si to na mřížce. Když je měřítko moc hrubé, je vlna placka. Když moc jemné, vyleze z obrazovky.',hl:'osF1',ok:function(){return S.ch[1].vi===5&&S.ch[1].x===1}},
+ {d:'Teď <b>měřítko času</b>: tlačítky − / + v Časové základně nastav <b>200 µs</b> na dílek.',why:'Čas/díl říká, kolik času je jeden čtvereček na šířku. Tón 1000 Hz má jednu vlnu (periodu) dlouhou 1 ms = 1000 µs. To je 1000 ÷ 200 = <b>5 dílků</b>, takže na obrazovku (10 dílků) se vejdou <b>2 celé vlny</b>. Zkus to spočítat.',hl:'osFT',ok:function(){return S.ti===7}},
+ {d:'<b>Trigger</b> – proč obraz stojí. Přepni režim spouštění na <b>Normal</b> a posuvník <b>úroveň</b> dej úplně nahoru.',why:'Osciloskop kreslí obraz pořád dokola. Aby se vlna netřásla, začíná kreslit vždy ve stejném bodě – když signál projde <b>úrovní triggeru</b> (žlutá šipka vpravo). Když je úroveň nad vrcholem vlny, signál ji nikdy nepřekročí – v režimu Normal osciloskop čeká a obraz zamrzne („čeká na trigger“).',hl:'osFTr',ok:function(){return S.tm==='Normal'&&S.tl*vd(1)>1.05}},
+ {d:'Vrať úroveň triggeru doprostřed (do výšky vlny) – obraz se zase rozběhne a bude stát.',why:'Tohle je nejčastější důvod, proč na skutečném osciloskopu „nic není“ nebo obraz utíká: trigger je mimo signál. Úroveň musí být někde mezi spodkem a vrcholem vlny.',hl:'osFTr',ok:function(){return Math.abs(S.tl*vd(1))<0.9&&S.last&&S.run}},
+ {d:'Zmáčkni <b>AUTO</b>.',why:'AUTO udělá to, co jsi teď udělal ručně: zvolí V/díl, čas/díl a trigger. V praxi ho zmáčkneš první, ale musíš rozumět, co nastavil, abys z obrazu dokázal číst hodnoty.',hl:'osAuto',ok:function(){return O.autoN>0}},
+ {d:'<b>Hotovo – lekce 1.</b> Shrnutí: výška vlny = počet dílků × V/díl, délka vlny = počet dílků × čas/díl, trigger drží obraz na místě. Dole pod obrazovkou osciloskop ty hodnoty počítá i sám (Vpp, Vrms, Freq). Pokračuj lekcí 2 – tam to použijeme na zesilovač.',why:'',hl:'osMeas'}
+]},
+{n:'2 · Měření zesilovače – vstup a výstup',sc:'B',reset:{vi1:6,vi2:6,ti:9,a:1,div:true,vol:100,fault:'ok'},steps:[
+ {d:'<b>Proč zesilovač měříme osciloskopem?</b> Zesilovač má jediný úkol: slabý signál <b>zvětšit</b>, ale <b>nezměnit jeho tvar</b>. Osciloskopem uvidíš obojí najednou: na <b>CH1 (žlutá) vstup</b>, na <b>CH2 (modrá) výstup</b>.',why:'Ze sluchu poznáš, že „něco chrčí“. Z osciloskopu poznáš <b>co</b> a <b>kde</b>: jestli kanál zesiluje málo, ořezává vrcholy, nebo do zvuku přidává brum.'},
+ {d:'Zapojení (tady už je virtuálně hotové): generátor → <b>dělič 10k/1k</b> → vstup AUX zesilovače. Hrot CH1 na vstup, hrot CH2 na výstup reproduktoru se zátěží 4 Ω, obě krokosvorky na zem. Zatrhni u CH2 <b>zapnuto</b> (pokud není).',why:'Dělič zmenší signál z generátoru 11×. Zesilovač chce na vstupu desítky až stovky mV a generátor jde nastavit jen po krocích 0,1 V – s děličem nastavíš i malá napětí jemněji. Zátěž 4 Ω nahrazuje reproduktor (tak to předepisuje Tesla).',hl:'osF2',ok:function(){return S.ch[2].on}},
+ {d:'Nastav amplitudu generátoru na <b>2,8 Vpp</b>. Za děličem to dá na vstupu zesilovače 90 mV (efektivní hodnota, Vrms) – podívej se dole na CH1 Vrms.',why:'90 mV na vstupu AUX předepisuje tovární kontrola 03.03.01. Tesla udává napětí v efektivní hodnotě (rms) – to je hodnota, kterou ukazuje i multimetr na AC. Pro sinus platí Vpp = 2,83 × Vrms.',hl:'osFG',ok:function(){var s=st(1);return s&&Math.abs(s.rms-0.09)<0.006}},
+ {d:'Každý kanál potřebuje jiné měřítko. Nastav <b>CH1 na 50 mV</b>/díl a <b>CH2 na 2 V</b>/díl.',why:'Výstup je asi 50× větší než vstup. Kdybys měl oba kanály na stejném měřítku, byl by jeden placka a druhý by vylezl z obrazovky. Proto má každý kanál vlastní V/díl.',hl:'osF1',ok:function(){return S.ch[1].vi===2&&S.ch[2].vi===7&&S.ch[1].x===1&&S.ch[2].x===1}},
+ {d:'Přečti dole <b>Vrms</b> u CH1 a CH2 a porovnej. Výstup by měl být asi <b>4,5 V</b>.',why:'4,5 V ÷ 0,09 V = <b>zesílení 50×</b>. Přesně tolik má AZS 223 mít (200 mV na vstupu → 10 V na výstupu při plné hlasitosti). <b>Na skutečném zesilovači:</b> pokud jeden kanál dává výrazně méně než druhý, je v něm závada – to je smysl kontroly „souběh kanálů“.',hl:'osMeas',ok:function(){var s=st(2);return s&&Math.abs(s.rms-4.5)<0.4}},
+ {d:'Stáhni <b>hlasitost</b> pod 50 %.',why:'Modrý výstup se zmenší, žlutý vstup zůstane stejný. Potenciometr hlasitosti (P1) je mezi vstupem a zesilovačem – ubírá signál dřív, než se zesílí. Proto Tesla měří s hlasitostí na maximu: jinak bys neměřil zesilovač, ale polohu knoflíku.',hl:'osAmp',ok:function(){return S.vol<50}},
+ {d:'Hlasitost vrať na 100 %. Pak <b>vypni dělič</b> a pomalu zvyšuj amplitudu generátoru. Sleduj modrou vlnu.',why:'Při určité velikosti se vrcholy modré vlny <b>usekávají naplocho</b> – zesilovač už nemá z čeho dát víc napětí (narazil na napájení). Tomu se říká <b>limitace (ořez)</b>. V reproduktoru je to tvrdé chrčení. Proto se zesilovač nemá přebuzovat.',hl:'osAmp',ok:function(){var s=st(2);return S.vol==100&&!S.div&&s&&s.mx>16.5}},
+ {d:'Přepni stav na <b>„vada: nesymetrická limitace“</b> a porovnej horní a dolní část modré vlny.',why:'Spodní půlvlna se teď usekává dřív než horní. Zdravý zesilovač ořezává <b>nahoře i dole stejně</b>. Tesla to v továrním návodu výslovně hlídá (R19/R20 a R57/R58) – nesymetrie znamená, že některý tranzistor nebo odpor ve stupni nesedí.',hl:'osAmp',ok:function(){return S.fault==='asym'}},
+ {d:'<b>Hotovo – lekce 2.</b> Shrnutí: CH1 = co do zesilovače jde, CH2 = co z něj leze. Poměr = zesílení. Tvar musí být stejný (sinus zůstane sinus). Usekané vrcholy = přebuzení, nesouměrné = závada. Přesně tohle budeš dělat naostro v 🔧 Postupy → 📏 Měření podle Tesly.',why:''}
+]},
+{n:'3 · Zvlnění napájení (brum)',sc:'C',reset:{vi1:8,ti:12,cap:'ok',load:0.3},steps:[
+ {d:'<b>Co měříme:</b> zdroj zesilovače dělá ze střídavého napětí ze sítě stejnosměrné. Velké filtrační kondenzátory ho vyhlazují. Malý zbytek „vlnek“ se jmenuje <b>zvlnění</b> – a když je velký, slyšíš ho jako <b>brum</b>. <i>Čísla v této lekci jsou jen ilustrační.</i>',why:'Vyschlé elektrolytické kondenzátory jsou u starých zesilovačů nejčastější závada – a právě zvlnění ukáže, jestli kondenzátor ještě filtruje.'},
+ {d:'Podívej se na obrazovku: ve vazbě <b>DC</b> je jen rovná čára vysoko (kolem 30 V). Žádné vlnky nevidíš.',why:'Vlnky jsou malé (desetiny voltu) a sedí na velkém napětí 30 V. Při 5 V/díl jsou menší než tloušťka čáry. A kdybys zvětšil měřítko, čára vyjede z obrazovky.',hl:'osCv'},
+ {d:'Přepni CH1 na <b>AC</b>.',why:'Vazba AC odfiltruje stejnosměrnou část (těch 30 V) a nechá jen to, co se mění. Čára skočí doprostřed obrazovky.',hl:'osF1',ok:function(){return S.ch[1].c==='AC'}},
+ {d:'Zmenšuj V/díl u CH1, až uvidíš vlnky – nastav <b>50 mV</b>/díl.',why:'Teď je jeden dílek jen 50 mV, takže malé zvlnění bude vidět přes několik dílků.',hl:'osF1',ok:function(){return S.ch[1].vi===2}},
+ {d:'Čas/díl nastav na <b>2 ms</b>.',why:'Zvlnění má kmitočet 100 Hz (u běžného dvoucestného usměrňovače dvojnásobek síťových 50 Hz) – jedna vlnka trvá 10 ms = 5 dílků. Uvidíš „pilu“: kondenzátor se rychle nabije na špičce a pak se pomalu vybíjí do zesilovače.',hl:'osFT',ok:function(){return S.ti===10}},
+ {d:'Přepni kondenzátor na <b>„vyschlý“</b> a zátěž na <b>„velká“</b>. Případně uprav V/díl, ať se vlna vejde.',why:'Vyschlý kondenzátor má menší kapacitu – vybije se rychleji a zuby pily jsou mnohem vyšší. Při hlasitém poslechu (velký odběr) je to ještě horší. <b>Tohle je důvod, proč se ve starých zesilovačích mění elektrolyty.</b>',hl:'osPsu',ok:function(){return S.cap==='bad'&&S.load==1}},
+ {d:'<b>Hotovo – lekce 3.</b> Shrnutí: malý střídavý signál na velkém stejnosměrném napětí měříš ve vazbě AC. Velké zvlnění = kondenzátor nefiltruje = brum.',why:''}
+]}
+];
+var G={l:0,s:0,on:true};
+var box=$('oscsim');
+box.addEventListener('click',function(e){var n=e.target.closest('[data-gnext]');if(n){G.s++;render();var gb=$('osGuide');window.scrollTo({top:gb.getBoundingClientRect().top+window.scrollY-8,behavior:'smooth'});return}var b=e.target.closest('[data-go2]');if(!b)return;var el=$(b.dataset.go2);if(!el)return;var sc=box.querySelector('.os-scr'),off=(getComputedStyle(sc).position==='sticky'?sc.offsetHeight:0)+8;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-(b.dataset.go2==='osGuide'?8:off),behavior:'smooth'})});
+var gp=document.createElement('div');gp.id='osGuide';gp.className='os-task';
+gp.innerHTML='<div class="os-row" style="justify-content:space-between"><b>🧭 Průvodce krok za krokem</b><span><button class="ob" id="osGOff">vypnout průvodce</button></span></div><div class="os-row" id="osGL"></div><div id="osGB"></div>';
+var tsel=$('osScen').parentNode;tsel.parentNode.insertBefore(gp,tsel);
+var st2=document.createElement('style');st2.textContent='#oscsim .os-hl{outline:3px solid #ff8a00;outline-offset:2px;animation:oshl 1s infinite alternate;border-radius:8px}@keyframes oshl{from{outline-color:#ff8a00}to{outline-color:#ffd27a}}#oscsim .os-why{background:var(--card);border:1px dashed var(--line);border-radius:6px;padding:6px 8px;margin-top:6px}#oscsim .os-stp{font-size:12px;color:var(--mute)}';box.appendChild(st2);
+function freeMode(on){tsel.hidden=!on;$('osTask').hidden=!on;$('osGL').hidden=!on?false:false}
+function lessonBtns(){$('osGL').innerHTML=L.map(function(x,i){return'<button class="ob'+(i===G.l?' on':'')+'" data-gl="'+i+'">'+x.n+'</button>'}).join('')}
+function startL(i){G.l=i;G.s=0;var x=L[i],r=x.reset;$('osScen').value=x.sc;O.setScen(x.sc);
+ S.ch[1].vi=r.vi1||6;S.ch[1].x=1;S.ch[1].c='DC';S.ch[1].p=0;$('osP1').value=0;S.ch[2].vi=r.vi2||6;S.ch[2].x=1;S.ch[2].c='DC';S.ch[2].p=0;$('osP2').value=0;
+ S.ti=r.ti;S.tl=0;$('osTl').value=0;S.tm='Auto';S.ts=1;S.te=1;S.g={on:true,s:'sin',f:1000,a:r.a||1};$('osGOn').checked=true;$('osGS').value='sin';$('osGF').value=1000;$('osGA').value=S.g.a;
+ if(x.sc==='A'){S.g.a=1;$('osGA').value=1;S.g.f=500;$('osGF').value=500;S.g.s='tri';$('osGS').value='tri'}
+ if(x.sc==='B'){S.div=true;$('osDiv').checked=true;S.vol=100;$('osVol').value=100;S.fault='ok';$('osFault').value='ok';S.ch[2].on=false;$('osOn2').checked=false}
+ if(x.sc==='C'){S.cap='ok';$('osCap').value='ok';S.load=0.3;$('osLoad').value='0.3'}
+ O.autoN=0;O.tops();lessonBtns();render()}
+function render(){var x=L[G.l],p=x.steps[G.s],ok=!p.ok||p.ok();
+ [].forEach.call(box.querySelectorAll('.os-hl'),function(e){e.classList.remove('os-hl')});if(p.hl&&$(p.hl))$(p.hl).classList.add('os-hl');
+ var last=G.s===x.steps.length-1;
+ $('osGB').innerHTML='<div class="os-stp">Lekce '+(G.l+1)+' · krok '+(G.s+1)+' z '+x.steps.length+'</div><div>👉 '+p.d+'</div>'+(p.why?'<div class="os-why">💡 <b>Proč:</b> '+p.why+'</div>':'')+
+ (p.hl&&p.hl!=='osCv'&&p.hl!=='osMeas'?'<div class="os-stp">Ovládání, na které máš sáhnout, bliká oranžově. <button class="ob" data-go2="'+p.hl+'">👇 ukaž mi ho</button></div>':'')+
+ '<div class="os-row" style="margin-top:6px">'+(G.s?'<button class="ob" id="osGPrev">‹ zpět</button>':'')+
+ (last?(G.l<L.length-1?'<button class="ob on" id="osGNL">Další lekce ›</button>':'<b class="os-ok">🎉 Všechny lekce hotové! Teď si můžeš zkoušet volně.</b>'):(ok?'<button class="ob on" id="osGNext">Další krok ›</button> <span class="os-ok">'+(p.ok?'✅ správně':'')+'</span>':'<span class="os-no">⏳ čekám, až to nastavíš…</span>'))+'</div>';
+ G.okShown=ok;var mt=L[G.l].steps[G.s];$('osGMini').innerHTML=G.on?('<span class="os-stp">Krok '+(G.s+1)+'/'+x.steps.length+'</span>'+(mt.ok?(ok?'<span class="os-ok">✅ správně</span> <button class="ob on" data-gnext="1">Další krok ›</button>':'<span class="os-no">⏳ ještě ne</span>'):'')+(p.hl&&p.hl!=='osCv'&&p.hl!=='osMeas'?' <button class="ob" data-go2="'+p.hl+'">👇 k ovládání</button>':'')+' <button class="ob" data-go2="osGuide">👆 k textu</button>'):''}
+setInterval(function(){if(!G.on||box.offsetParent===null)return;var p=L[G.l].steps[G.s];if(p.ok&&p.ok()!==G.okShown)render()},400);
+gp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.gl!==undefined){startL(+b.dataset.gl);return}
+ if(b.id==='osGNext'){G.s++;render()}else if(b.id==='osGPrev'){G.s--;render()}else if(b.id==='osGNL'){startL(G.l+1)}
+ else if(b.id==='osGOff'){G.on=!G.on;b.textContent=G.on?'vypnout průvodce':'zapnout průvodce';$('osGB').hidden=!G.on;$('osGL').hidden=!G.on;$('osGMini').innerHTML='';tsel.hidden=G.on;$('osTask').hidden=G.on;
+  [].forEach.call(box.querySelectorAll('.os-hl'),function(x){x.classList.remove('os-hl')});if(G.on)startL(G.l)}});
+tsel.hidden=true;$('osTask').hidden=true;startL(0);
 })();
 </script>
 </div>
