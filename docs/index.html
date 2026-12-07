@@ -2778,6 +2778,98 @@ route(false);
 })();
 </script>
 <!--/NAV3-->
+<!--LIB-->
+<style>
+.libx{border:2px solid var(--tr);border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.libx h3{margin:0 0 6px;font-size:21px}
+.libx table{width:100%;border-collapse:collapse;font-size:15px}
+.libx th,.libx td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}
+.libx .b{display:inline-block;margin:2px 4px 2px 0;padding:6px 12px;border-radius:16px;border:1.5px solid var(--tr);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.libx .b.pri{background:var(--tr);color:#fff}
+.libx .b{white-space:normal;text-align:left}
+@media(max-width:700px){.libx thead{display:none}.libx tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.libx td{display:block;border:0;padding:3px 0}.libx td:nth-child(2)::before{content:"Originál: ";font-weight:700;font-size:13px;color:var(--mute)}.libx td:nth-child(3)::before{content:"Přepis / zpracování: ";font-weight:700;font-size:13px;color:var(--mute)}}
+.libx .lock{font-size:13px;color:var(--mute)}
+.libx select{font:600 15px Barlow,sans-serif;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.libx .st{font-size:14px;margin-top:6px}
+.libv{position:fixed;inset:0;z-index:160;background:rgba(5,15,18,.75);display:flex;flex-direction:column}
+.libv .bar{flex:none;min-height:58px;display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--band);color:#fff}
+.libv .bar b{flex:1;font:700 16px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libv .bar button,.libv .bar a{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #fff;background:transparent;color:#fff;font:700 14px Barlow,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.libv iframe,.libv .im{flex:1;border:0;background:#fff;width:100%}
+.libv .im{overflow:auto;display:block}.libv .im img{max-width:none;width:100%;height:auto;display:block}
+</style>
+<script>
+(function(){
+var mv=document.getElementById('manv');if(!mv)return;
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CAT=[['servisni-navod-original','Servisní návod – originál (sken)'],['servisni-navod-prepis','Servisní návod – přepis 1:1'],['schema','Schéma'],['deska','Deska / výkresy'],['ostatni','Ostatní']];
+function catName(k){var c=CAT.filter(function(x){return x[0]===k})[0];return c?c[1]:k}
+var box=document.createElement('div');
+var after=mv.querySelector(':scope>p.note');mv.insertBefore(box,after?after.nextSibling:mv.firstChild);
+function tok(){return localStorage.getItem('zespod-token')}function repo(){return localStorage.getItem('zespod-repo')}
+function api(path,o){o=o||{};o.headers=Object.assign({'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},o.headers||{});o.cache='no-store';return fetch('https://api.github.com'+path,o).then(function(r){if(r.status===404&&o.a404)return null;if(!r.ok)throw new Error(r.status===401?'klíč neplatí':r.status===403?'klíč nemá oprávnění':r.status===404?'repozitář nenalezen':'chyba '+r.status);return o.raw?r.blob():r.json()})}
+function enc(p){return p.split('/').map(encodeURIComponent).join('/')}
+function model(){var p=window.azsGetProf?azsGetProf():null;return p&&p.m&&p.m!=='azs223'?(p.m==='vlastni'?'vlastni':p.m):'azs223'}
+// ---- Seznam dokumentů (pevný) ----
+function lbImg(src){if(window.azsLB)azsLB(src);else open(src)}
+window.azsLibImg=lbImg;
+function render(files){var m=model(),az=m==='azs223';
+ var h='<div class="libx"><h3>📋 Seznam dokumentů</h3><table><thead><tr><th>Dokument</th><th>Originál</th><th>Přepis / zpracování</th></tr></thead><tbody>';
+ if(az){
+  h+='<tr><td><b>Schéma zapojení</b> (Obr. 3)</td><td><button class="b" onclick="azsLibImg(\'schema.png\')">🖼 Originál</button><button class="b" onclick="azsLibImg(\'schema2.png\')">🖼 S napětími</button></td><td><a class="b" href="#schema">🗺 Interaktivní schéma (Deska)</a></td></tr>';
+  h+='<tr><td><b>Deska zesilovače</b> (Obr. 4 a 5)</td><td><button class="b" onclick="azsLibImg(\'dps_soucastky.png\')">🖼 Strana součástek</button><button class="b" onclick="azsLibImg(\'dps_spoje.png\')">🖼 Strana spojů</button></td><td><a class="b" href="#fotka">📷 Fotka desky se značkami</a></td></tr>';
+  h+='<tr><td><b>Návod k údržbě Tesla</b> (servisní manuál)</td><td>'+priv(files,'servisni-navod-original')+'</td><td>'+priv(files,'servisni-navod-prepis')+'<a class="b" href="#manualy/tovarni">📕 Výtah (níže)</a></td></tr>';
+ }
+ h+='<tr><td><b>FNIRSI 2C53P</b> – návod k osciloskopu</td><td><span class="lock">originál PDF od výrobce je v projektu Claude „Oprava AZS223“</span></td><td><a class="b" href="#manualy/o2c53">📟 Český překlad s obrázky (níže)</a></td></tr>';
+ h+='</tbody></table><p class="lock" style="margin:8px 0 0">🔒 = soubor je jen ve tvém soukromém repozitáři na GitHubu, ne ve veřejné aplikaci. Otevře se jen tam, kde je nastavený klíč pro odesílání.</p></div>';
+ // ---- Moje dokumenty ----
+ h+='<div class="libx"><h3>🔒 Moje dokumenty (soukromé)</h3>';
+ if(!tok()||!repo()){h+='<p>Pro zobrazení a nahrávání dokumentů nastav klíč a soukromý repozitář (stejné jako pro odesílání podkladů).</p><button class="b pri" data-libset>⚙ Nastavit</button>'}
+ else if(files===null){h+='<p class="lock">Načítám…</p>'}
+ else if(files&&files.err){h+='<p class="bad">Nepodařilo se načíst: '+esc(files.err)+'</p><button class="b" data-libset>⚙ Nastavení</button> <button class="b" data-libre>↻ Zkusit znovu</button>'}
+ else{var mine=(files||[]).filter(function(f){return f.path.indexOf('dokumenty/'+m+'/')===0});
+  if(!mine.length)h+='<p class="lock">Zatím žádné dokumenty. Nahraj je tlačítkem níže.</p>';
+  else{var g={};mine.forEach(function(f){var c=f.path.split('/')[2];(g[c]=g[c]||[]).push(f)});
+   Object.keys(g).forEach(function(c){h+='<p style="margin:10px 0 4px"><b>'+esc(catName(c))+'</b></p>'+g[c].map(function(f){return'<button class="b" data-open="'+esc(f.path)+'">'+ico(f.path)+' '+esc(f.path.split('/').pop())+'</button>'}).join('')})}
+  h+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><select id="libCat">'+CAT.map(function(c){return'<option value="'+c[0]+'">'+esc(c[1])+'</option>'}).join('')+'</select><button class="b pri" data-libup>⬆ Nahrát dokument</button><input type="file" id="libFile" multiple hidden><button class="b" data-libre>↻</button></div>'}
+ h+='<div class="st" id="libSt"></div></div>';
+ box.innerHTML=h}
+function ico(p){return/\.(jpe?g|png|webp|gif)$/i.test(p)?'🖼':/\.pdf$/i.test(p)?'📄':/\.html?$/i.test(p)?'📝':'📎'}
+function priv(files,cat){var m=model();if(!files||files.err)return'<span class="lock">🔒 v soukromém repozitáři</span>';var f=files.filter(function(x){return x.path.indexOf('dokumenty/'+m+'/'+cat+'/')===0});
+ if(!f.length)return'<span class="lock">🔒 zatím nenahráno</span>';return f.map(function(x){return'<button class="b" data-open="'+esc(x.path)+'">🔒 '+ico(x.path)+' '+esc(x.path.split('/').pop())+'</button>'}).join('')}
+var cache;
+function load(){if(!tok()||!repo()){render(undefined);return}render(null);
+ api('/repos/'+repo()+'/git/trees/HEAD?recursive=1').then(function(j){cache=(j.tree||[]).filter(function(t){return t.type==='blob'&&t.path.indexOf('dokumenty/')===0});render(cache)}).catch(function(e){render({err:e.message})})}
+// ---- prohlížeč ----
+function view(path){var st=document.getElementById('libSt');if(st)st.textContent='Otevírám…';
+ api('/repos/'+repo()+'/contents/'+enc(path),{raw:true,headers:{'Accept':'application/vnd.github.raw'}}).then(function(b){if(st)st.textContent='';var name=path.split('/').pop(),u,v=document.createElement('div');v.className='libv';
+  var type=/\.pdf$/i.test(name)?'application/pdf':/\.html?$/i.test(name)?'text/html':b.type;u=URL.createObjectURL(new Blob([b],{type:type}));
+  v.innerHTML='<div class="bar"><b>'+esc(name)+'</b><a href="'+u+'" download="'+esc(name)+'">⬇ Stáhnout</a><button type="button">✕ Zavřít</button></div>';
+  if(/\.(jpe?g|png|webp|gif)$/i.test(name)){var d=document.createElement('div');d.className='im';d.innerHTML='<img alt="">';d.firstChild.src=u;v.appendChild(d)}
+  else if(/\.html?$/i.test(name)){var f=document.createElement('iframe');f.setAttribute('sandbox','');b.text().then(function(t){f.srcdoc=t});v.appendChild(f)}
+  else{var f2=document.createElement('iframe');f2.src=u;v.appendChild(f2)}
+  v.querySelector('.bar button').onclick=function(){v.remove()};document.body.appendChild(v)}).catch(function(e){if(st)st.textContent='Nepodařilo se otevřít: '+e.message})}
+// ---- nahrání ----
+function b64(blob){return new Promise(function(r,j){var fr=new FileReader();fr.onload=function(){r(String(fr.result).split(',')[1]||'')};fr.onerror=j;fr.readAsDataURL(blob)})}
+function slug(t){var e=t.lastIndexOf('.'),b=e>0?t.slice(0,e):t,x=e>0?t.slice(e):'';return(b.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.-]+/g,'_').slice(0,70)||'soubor')+x.toLowerCase()}
+function upload(files){var st=document.getElementById('libSt'),cat=document.getElementById('libCat').value,m=model(),n=0,ch=Promise.resolve();
+ ch=ch.then(function(){return api('/repos/'+repo()).then(function(j){if(!j.private)throw new Error('repozitář je veřejný – nahrávání zastaveno')})});
+ [].forEach.call(files,function(f){ch=ch.then(function(){n++;st.textContent='Nahrávám '+n+' / '+files.length+': '+f.name+'…';var path='dokumenty/'+m+'/'+cat+'/'+slug(f.name),u='/repos/'+repo()+'/contents/'+enc(path);
+  return api(u,{a404:true}).then(function(ex){return b64(f).then(function(c){var body={message:'Dokument: '+f.name,content:c};if(ex&&ex.sha)body.sha=ex.sha;return api(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})})})});
+ ch.then(function(){st.innerHTML='<span class="ok">✓ Nahráno.</span>';load()}).catch(function(e){st.innerHTML='<span class="bad">Nahrání selhalo: '+esc(e.message)+'</span>'})}
+box.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-libset],[data-libup],[data-libre]');if(!t)return;
+ if(t.dataset.open){view(t.dataset.open);return}
+ if(t.hasAttribute('data-libset')){if(window.azsGhSet)azsGhSet();var iv=setInterval(function(){if(!document.querySelector('.pm-bg')){clearInterval(iv);load()}},500);return}
+ if(t.hasAttribute('data-libup')){var i=document.getElementById('libFile');i.value='';i.click();return}
+ if(t.hasAttribute('data-libre'))load()});
+box.addEventListener('change',function(e){if(e.target.id==='libFile'&&e.target.files.length)upload(e.target.files)});
+var loaded=false;function maybe(){if(!loaded&&document.body.classList.contains('v3-manualy')){loaded=true;load()}}
+new MutationObserver(maybe).observe(document.body,{attributes:true,attributeFilter:['class']});setTimeout(maybe,300);render(tok()&&repo()?null:undefined);
+var _op=window.azsOnProf;window.azsOnProf=function(){if(_op)_op();if(loaded)render(cache)};
+})();
+</script>
+<!--/LIB-->
+
 
 <!--SYNC-->
 <style>
