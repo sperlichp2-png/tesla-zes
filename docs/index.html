@@ -3294,11 +3294,11 @@ function vin(t){return gen(t)/(S.div?11:1)}
 function vout(t){var y=vin(t)*GAIN_AUX*volGain();var cp=CLIPP,cn=S.fault==='asym'?-11:CLIPN;if(y>cp)y=cp;if(y<cn)y=cn;
  if(S.fault==='hum')y+=0.15*Math.sin(2*Math.PI*100*t);return y}
 function psu(t){var a=(S.cap==='ok'?0.25:2.5)*S.load*2;var ph=t*100;ph=ph-Math.floor(ph);return 30+a*(ph<0.85?0.5-ph/0.85:-0.5+(ph-0.85)/0.15)}
-function sig(c,t){
+function sig(c,t){if(S.sc==='M'&&window.__oscM)return window.__oscM.sig(c,t);
  if(S.sc==='A')return c===1?gen(t):0;
  if(S.sc==='B')return c===1?vin(t):vout(t);
  return c===1?psu(t):0}
-function baseF(){return S.sc==='C'?100:(S.g.on?S.g.f:0)}
+function baseF(){if(S.sc==='M'&&window.__oscM)return window.__oscM.f();return S.sc==='C'?100:(S.g.on?S.g.f:0)}
 function dcOf(c){var f=baseF()||50,n=400,s=0;for(var i=0;i<n;i++)s+=sig(c,i/n/f);return s/n}
 function noise(c){return (Math.random()-0.5)*vdiv(c)*0.04}
 function acq(){
@@ -3388,7 +3388,7 @@ bind('osGF','change',function(e){var v=Math.max(1,Math.min(100000,+e.value||1000
 bind('osGA','input',function(e){S.g.a=+e.value});bind('osDiv','change',function(e){S.div=e.checked});
 bind('osVol','input',function(e){S.vol=+e.value});bind('osFault','change',function(e){S.fault=e.value});
 bind('osCap','change',function(e){S.cap=e.value});bind('osLoad','change',function(e){S.load=+e.value});
-window.__osc={S:S,vdiv:vdiv,stats:stats,setScen:setScen,tops:tops,autoN:0};setScen('A');var tm=null;
+window.__osc={S:S,vdiv:vdiv,stats:stats,setScen:setScen,tops:tops,autoN:0,TASK:TASK,volGain:volGain};setScen('A');var tm=null;
 function vis(){var on=box.offsetParent!==null;if(on&&!tm)tm=setInterval(frame,120);if(!on&&tm){clearInterval(tm);tm=null}}
 new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',vis);setTimeout(vis,300);setInterval(vis,1500);
@@ -3544,6 +3544,184 @@ var row=$('osRunB').parentNode;row.insertAdjacentHTML('beforeend',ab);
 var gl=$('osGuide');if(gl)gl.querySelector('.os-row span').insertAdjacentHTML('afterbegin',ab+' ');
 // do lišty pod obrazovkou (pro mobil)
 var mini=$('osGMini');if(mini){new MutationObserver(function(){if(!mini.querySelector('[data-ask]'))mini.insertAdjacentHTML('beforeend',' '+ab)}).observe(mini,{childList:true});mini.insertAdjacentHTML('beforeend',' '+ab)}
+})();
+</script>
+<script>
+(function(){
+var O=window.__osc;if(!O)return;O.TASK.M={t:'',chk:function(){return[1,'']}};var S=O.S,$=function(i){return document.getElementById(i)},box=$('oscsim');
+var PI2=2*Math.PI;
+// ---------- svorky ve schématu ----------
+var TP={
+'GEN.s':[300,58,'+','#d7261e'],'GEN.g':[345,58,'zem','#222'],
+'CH1.t':[40,58,'hrot','#b89a00'],'CH1.g':[85,58,'zem','#222'],
+'CH2.t':[150,58,'hrot','#0090c0'],'CH2.g':[195,58,'zem','#222'],
+'ZAS':[48,184,'',''],'ZAR.in':[116,184,'',''],'ZAR.out':[184,184,'',''],
+'DIV.in':[240,158,'',''],'DIV.mid':[312,158,'',''],'DIV.gnd':[384,158,'',''],
+'TERM.s':[128,272,'střed',''],'TERM.g':[172,272,'plášť',''],
+'LOAD.A':[250,272,'A (+)',''],'LOAD.B':[364,272,'B (−)',''],
+'AUXL.s':[40,394,'střed',''],'AUXL.g':[78,394,'plášť',''],'AUXR.s':[128,394,'střed',''],'AUXR.g':[166,394,'plášť',''],
+'REPL+':[226,394,'+',''],'REPL-':[262,394,'−',''],'REPR+':[314,394,'+',''],'REPR-':[350,394,'−',''],
+'AMP.p':[372,430,'síť',''],
+'T15':[70,524,'T15 (+26 V)',''],'T17':[170,524,'T17 (−26 V)',''],'GNDP':[290,524,'zem (ověřená)','']};
+var GROUND=['AUXL.g','AUXR.g','REPL-','REPR-','GNDP'];
+var W=[],sel=null;
+function nets(){var p={};function f(x){while(p[x]&&p[x]!==x)x=p[x];return x}function u(a,b){a=f(a);b=f(b);if(a!==b)p[a]=b}
+ for(var k in TP)p[k]=k;GROUND.forEach(function(g){u(g,'GNDP')});W.forEach(function(w){u(w[0],w[1])});return f}
+function svg(){var h='<svg viewBox="0 0 400 560" style="width:100%;max-width:520px;display:block;margin:0 auto;font:11px sans-serif;user-select:none">';
+ function bx(x,y,w,hh,t,c){h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="8" fill="var(--card)" stroke="'+(c||'var(--line)')+'" stroke-width="2"/><text x="'+(x+6)+'" y="'+(y+14)+'" font-weight="700" fill="var(--ink)">'+t+'</text>'}
+ bx(8,6,384,90,'📟 FNIRSI 2C53P','var(--tr)');h+='<text x="62" y="38" text-anchor="middle" font-weight="700" fill="#b89a00">CH1</text><text x="172" y="38" text-anchor="middle" font-weight="700" fill="#0090c0">CH2</text><text x="322" y="38" text-anchor="middle" font-weight="700" fill="#d7261e">GENERÁTOR</text>';
+ bx(8,140,82,70,'🔌 230 V','#d7261e');bx(98,140,104,70,'💡 žárovka');h+='<circle cx="150" cy="184" r="12" fill="#ffd54a55" stroke="#c9a000"/>';
+ bx(222,112,172,74,'Dělič');h+='<rect x="256" y="152" width="40" height="12" fill="none" stroke="var(--ink)"/><text x="262" y="180" fill="var(--mute)">10 kΩ</text><rect x="328" y="152" width="40" height="12" fill="none" stroke="var(--ink)"/><text x="336" y="180" fill="var(--mute)">1 kΩ</text><line x1="240" y1="158" x2="256" y2="158" stroke="var(--ink)"/><line x1="296" y1="158" x2="328" y2="158" stroke="var(--ink)"/><line x1="368" y1="158" x2="384" y2="158" stroke="var(--ink)"/>';
+ bx(98,226,104,62,'cinch s 1 kΩ');bx(222,226,172,62,'Zátěž 4–5 Ω, ≥25 W');h+='<rect x="287" y="266" width="40" height="12" fill="none" stroke="var(--ink)"/><line x1="250" y1="272" x2="287" y2="272" stroke="var(--ink)"/><line x1="327" y1="272" x2="364" y2="272" stroke="var(--ink)"/>';
+ bx(8,318,384,138,'🔊 AZS 223 – zadní panel');h+='<text x="59" y="358" text-anchor="middle" font-weight="700" fill="var(--mute)">AUX L</text><text x="147" y="358" text-anchor="middle" font-weight="700" fill="var(--mute)">AUX R</text><text x="244" y="358" text-anchor="middle" font-weight="700" fill="var(--mute)">REPRO L</text><text x="332" y="358" text-anchor="middle" font-weight="700" fill="var(--mute)">REPRO R</text><text x="16" y="436" fill="var(--mute)" font-size="10">Pláště cinchů, − výstupů a zem uvnitř</text><text x="16" y="449" fill="var(--mute)" font-size="10">jsou spojené (ověř pípákem!)</text><text x="352" y="452" fill="var(--mute)" font-size="10">šňůra</text>';
+ bx(8,470,384,84,'🔧 uvnitř (kryt sundaný)');
+ var f=nets(),gr=f('GNDP');
+ W.forEach(function(w,i){var a=TP[w[0]],b=TP[w[1]],my=(a[1]+b[1])/2-30;h+='<path data-w="'+i+'" d="M'+a[0]+' '+a[1]+' Q'+((a[0]+b[0])/2)+' '+my+' '+b[0]+' '+b[1]+'" fill="none" stroke="'+(w[2]||'#7a5cff')+'" stroke-width="5" stroke-linecap="round" style="cursor:pointer" opacity=".85"/>'});
+ for(var k in TP){var q=TP[k];var g=f(k)===gr;h+='<g data-t="'+k+'" style="cursor:pointer"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="11" fill="'+(sel===k?'#ff8a00':(q[3]||(g?'#555':'#fff')))+'" stroke="var(--ink)" stroke-width="2"/>'+(q[2]?'<text x="'+q[0]+'" y="'+(q[1]+(q[1]<100?24:-16))+'" text-anchor="middle" fill="var(--ink)" font-size="10">'+q[2]+'</text>':'')+'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="20" fill="transparent"/></g>'}
+ return h+'</svg>'}
+var WC=['#7a5cff','#e0457b','#1d9a6c','#e07b00','#3478f6','#8e44ad'];
+// ---------- měření ----------
+var M=[
+{id:'m1',n:'Měření 1 – Rozkmitání',go:'o1',pw:'bulb',gen:'off',ch2:0,ch1:'load',
+ todo:'Generátor <b>vypnutý</b> (v simulátoru odškrtni „běží“). Hlasitost na nulu, pak na polovinu. Osciloskop: CH1 <b>×10</b>, vazba <b>AC</b>, <b>20 mV/díl</b>, <b>10 µs/díl</b>.',
+ F:[['ok','✅ V pořádku – jen tenká „chlupatá“ čára (šum)','Správně. Na výstupu bez signálu nemá být nic kromě šumu.'],['osc','❌ Zesilovač kmitá','Hustá pravidelná vlna o vysokém kmitočtu bez vstupního signálu = rozkmitání. Hřeje tranzistory – <b>nepokračuj, vypni a napiš mi</b>.']]},
+{id:'m2',n:'Měření 2 – Zvlnění napájení',go:'o2',pw:'bulb',gen:'direct',ch2:0,ch1:'rail',
+ todo:'Hrot CH1 na pouzdro <b>T15</b> (pak <b>T17</b>), krokosvorka na zem. Osciloskop: vazba <b>AC</b> (nutné – odfiltruje 26 V), <b>0,2 V/díl</b>, <b>5 ms/díl</b>. Nejdřív bez signálu (generátor vypnutý), pak sinus 1 kHz a hlasitost na polovinu.',
+ F:[['ok','✅ V pořádku – pila 100 Hz, naprázdno desítky mV','Správně: naprázdno desítky mV, při výkonu do 1–2 V, obě větve podobně.'],['dry','❌ Vyschlé C53/C54 – stovky mV už naprázdno','Už bez signálu stovky mV → filtrační kondenzátory nefiltrují, vyměnit.'],['one','❌ Jedna větev má zvlnění 2× větší','Jedna větev výrazně horší → vysychá kondenzátor té větve (C53 nebo C54).']]},
+{id:'m4',n:'Měření 4 – Přechodové zkreslení',go:'o4',pw:'bulb',gen:'direct',ch2:0,ch1:'load',
+ todo:'Generátor sinus <b>1000 Hz, 0,5 V</b>. Hlasitost pomalu zvyšuj, až výstup ukazuje <b>0,5–1 Vpp</b>. Osciloskop: vazba DC, <b>0,2 V/díl</b>, <b>0,2 ms/díl</b>. Sleduj místo, kde vlna prochází nulou (pomůže STOP).',
+ F:[['ok','✅ Hladká sinusovka i v průchodu nulou','Správně – klidový proud koncových tranzistorů je v pořádku.'],['xo','❌ „Schůdek“ v průchodu nulou','Schůdek = malý klidový proud koncového stupně (podle aplikace D6–D11, R97–R100).']]},
+{id:'m5',n:'Měření 5 – Stabilita (obdélník)',go:'o5',pw:'bulb',gen:'direct',ch2:0,ch1:'load',
+ todo:'Generátor <b>obdélník 10 000 Hz, 0,5 V</b>. Hlasitost tak, aby výstup ukazoval asi <b>4 Vpp</b>. Osciloskop: vazba DC, <b>1 V/díl</b>, <b>20 µs/díl</b>. Zastav obraz a prohlédni hrany.',
+ F:[['ok','✅ Zaoblené hrany, nanejvýš jeden malý překmit','Správně – zesilovač je stabilní.'],['ring','❌ Za hranou několik zákmitů (zvonění)','Zvonění = zesilovač je na hraně stability. Pošli mi fotku displeje.']]},
+{id:'m3',n:'Měření 3 – Ořez a výkon',go:'o3',pw:'direct',gen:'direct',ch2:0,ch1:'load',
+ todo:'<b>Bez žárovky.</b> Generátor sinus <b>1000 Hz, 0,5 V</b>. Osciloskop: vazba DC, <b>5 V/díl</b>, <b>0,5 ms/díl</b>. Hlasitost z nuly pomalu zvyšuj, až se vrcholy začnou zplošťovat. Porovnej horní a dolní vrchol. Pak hned hlasitost dolů.',
+ F:[['ok','✅ Ořez nahoře i dole stejně','Správně – koncový stupeň je symetrický.'],['asym','❌ Jedna půlvlna se ořezává dřív','Nesymetrický ořez – Tesla to hlídá symetrickou limitací (T1–T3 přes R19/R20, T7–T10 přes R57/R58). Zkontroluj pracovní body.']]},
+{id:'t1',n:'T1 – Citlivost a souběh',go:'tm1',pw:'direct',gen:'direct',ch2:1,ch1:'load',
+ todo:'Generátor sinus <b>1 kHz</b>, amplitudou dolaď <b>CH2 Vrms = 90 mV</b> (asi 0,25 V). Hlasitost naplno, zapiš CH1 Vrms. Pak zvyšuj generátor, až <b>CH1 Vrms = 10 V</b>, a odečti CH2 Vrms (Tesla: nejvýš 200 mV). Osciloskop: CH1 ×10 <b>5 V/díl</b>, CH2 ×1 <b>50 mV/díl</b>, 500 µs/díl.',
+ F:[['ok','✅ Zesiluje dost – pro 10 V stačí do 200 mV','Správně – citlivost odpovídá Tesle (200 mV → 10 V, zesílení asi 50×).'],['low','❌ Zesiluje málo – pro 10 V je potřeba víc než 200 mV','Kanál zesiluje málo. Porovnej s druhým kanálem a pracovní body ve schématu.']]},
+{id:'t4',n:'T4 – Indikátor výkonu',go:'tm4',pw:'direct',gen:'direct',ch2:1,ch1:'load',
+ todo:'Jako konec T1: hlasitostí a generátorem nastav <b>CH1 Vrms = 10 V</b>. Sleduj LED indikátoru níže. D23 má při 10 V <b>právě</b> naskočit. Když ne: trimrem R304 (posuvník) dolaď.',
+ F:[['ok','✅ D23 při 10 V právě svítí','Správně – indikátor je seřízený.'],['cal','❌ D23 při 10 V nesvítí / svítí už dřív – dolaďuji R304','R304 je jediný nastavovací prvek zesilovače. Pootoč, až D23 při 10 V právě naskočí.']]},
+{id:'t3',n:'T3 – Loudness',go:'tm3',pw:'any',gen:'direct',ch2:1,ch1:'load',
+ todo:'LOUDNESS zapnuté. Generátor sinus <b>1 kHz</b>, dolaď <b>CH2 = 200 mV</b> (asi 0,6 V). Hlasitostí nastav <b>CH1 Vrms = 0,316 V</b>. Pak jen změň kmitočet na <b>63 Hz</b> a <b>16000 Hz</b> a odečti CH1 Vrms (Tesla: ≥ 0,63 V a ≥ 0,5 V).',
+ F:[['ok','✅ Basy i výšky přidá (≥ 0,63 V / ≥ 0,5 V)','Správně – loudness funguje.'],['no','❌ Na 63 Hz a 16 kHz skoro stejně jako na 1 kHz','Loudness nepřidává – zkontroluj spínač LOUDNESS a jeho obvod.']]},
+{id:'t2',n:'T2 – Korekce basy/výšky',go:'tm2',pw:'direct',gen:'div',ch2:1,ch1:'load',
+ todo:'<b>S děličem.</b> Hlasitost naplno. Generátor sinus <b>63 Hz</b>, dolaď <b>CH2 = 30 mV</b> (asi 0,9 V). Knoflík korekce (níže) dej na <b>střed / max / min</b> a pokaždé odečti CH1 Vrms. Totéž na <b>16000 Hz</b>. Tesla: max ÷ střed i střed ÷ min aspoň <b>4,47×</b>.',
+ F:[['ok','✅ Poměry aspoň 4,47× (±13 dB)','Správně – korekce mají plný rozsah.'],['weak','❌ Poměry výrazně menší (korekce slabé)','Korekce nemají rozsah – zkontroluj potenciometry BASS/TREBLE a součástky korekčního obvodu.']]},
+{id:'t5',n:'T5 – Šum a brum',go:'tm5',pw:'any',gen:'term',ch2:0,ch1:'load',
+ todo:'Generátor <b>odpojený</b>, do AUX L cinch s 1 kΩ. Sonda CH1 <b>×1</b> (v simulátoru i v menu), vazba <b>AC</b>, <b>10 mV/díl</b>, <b>10 ms/díl</b>. Hlasitost naplno.',
+ F:[['ok','✅ Skoro rovná „chlupatá“ čára, pár mV','V pořádku – je to hlavně šum osciloskopu.'],['h100','❌ Pravidelná vlna s periodou 10 ms (100 Hz)','Brum ze zdroje – podezřelé filtrační kondenzátory (C53/C54, C43/C44, C19/C20) nebo zemnění.'],['h50','⚠ Vlna s periodou 20 ms (50 Hz)','Brum indukovaný ze sítě – často kabely nebo zem měřicího zapojení.']]}
+];
+var T={i:0,ph:1,fault:'ok',pick:null,tone:'mid',trim:1,shown:false};
+// ---------- požadavky na zapojení ----------
+function req(m){var r=[['REPL+','LOAD.A','repro kabel + na zátěž A'],['REPL-','LOAD.B','repro kabel − na zátěž B'],['CH1.g','GNDP','krokosvorka CH1 na zem']];
+ if(m.ch1==='load')r.push(['CH1.t','LOAD.A','hrot CH1 na zátěž A (výstup)']);
+ if(m.gen==='direct'){r.push(['GEN.s','AUXL.s','GEN + na střed AUX L']);r.push(['GEN.g','GNDP','GEN − na plášť AUX L'])}
+ if(m.gen==='div'){r.push(['GEN.s','DIV.in','GEN + na začátek děliče (10 kΩ)']);r.push(['DIV.mid','AUXL.s','střed děliče na střed AUX L']);r.push(['DIV.gnd','GNDP','konec děliče (1 kΩ) na zem']);r.push(['GEN.g','GNDP','GEN − na zem'])}
+ if(m.gen==='term'){r.push(['TERM.s','AUXL.s','cinch s 1 kΩ do AUX L (střed)']);r.push(['TERM.g','GNDP','cinch s 1 kΩ do AUX L (plášť)'])}
+ if(m.ch2){r.push(['CH2.t','AUXL.s','hrot CH2 na vstup AUX L']);r.push(['CH2.g','GNDP','krokosvorka CH2 na zem'])}
+ return r}
+function check(){var m=M[T.i],f=nets(),g=f('GNDP'),err=[],warn=[],miss=[];
+ function s(a,b){return f(a)===f(b)}
+ // nebezpečné
+ if(s('LOAD.A','GNDP'))err.push('Výstup L+ je spojený se zemí – <b>zkrat výstupu</b>!');
+ if(s('T15','GNDP')||s('T17','GNDP')||s('T15','T17'))err.push('Napájecí větev (T15/T17) je spojená se zemí nebo spolu – <b>zkrat zdroje</b>!');
+ if(s('GEN.s','GNDP'))err.push('GEN + je na zemi – zkrat generátoru.');
+ ['CH1.g','CH2.g','GEN.g'].forEach(function(k){if(W.some(function(w){return w[0]===k||w[1]===k})&&!s(k,'GNDP'))err.push(TP[k][2]+' není na zemi – země 2C53P jsou uvnitř spojené, tohle by udělalo <b>zkrat přes osciloskop</b>!')});
+ var zn=W.filter(function(w){return w[0]==='ZAS'||w[1]==='ZAS'}).map(function(w){return w[0]==='ZAS'?w[1]:w[0]});
+ zn.forEach(function(x){if(x!=='ZAR.in'&&x!=='AMP.p')err.push('Zásuvka 230 V smí jít jen na žárovku nebo síťovou šňůru – <b>nebezpečí úrazu</b>!')});
+ if(W.some(function(w){return (w[0]==='AMP.p'||w[1]==='AMP.p')&&!(w[0]==='ZAS'||w[1]==='ZAS'||w[0]==='ZAR.out'||w[1]==='ZAR.out')}))err.push('Síťová šňůra zesilovače smí jít jen do zásuvky nebo za žárovku.');
+ if(m.gen!=='off'&&s('ZAR.in','ZAR.out'))err.push('Žárovka je přemostěná.');
+ // napájení
+ var bulb=s('ZAS','ZAR.in')&&s('ZAR.out','AMP.p')&&!s('ZAS','AMP.p'),dir=s('ZAS','AMP.p')&&!s('ZAR.out','AMP.p');
+ if(m.pw==='bulb'&&!bulb)miss.push('napájení <b>přes žárovku</b>: zásuvka → žárovka → síťová šňůra');
+ if(m.pw==='direct'&&!dir)miss.push('napájení <b>přímo</b> (bez žárovky): zásuvka → síťová šňůra');
+ if(m.pw==='any'&&!bulb&&!dir)miss.push('napájení: zásuvka → (žárovka) → síťová šňůra');
+ req(m).forEach(function(r){if(!s(r[0],r[1]))miss.push(r[2])});
+ if(m.ch1==='rail'&&!(s('CH1.t','T15')||s('CH1.t','T17')))miss.push('hrot CH1 na pouzdro T15 nebo T17');
+ if(m.gen==='div'&&s('GEN.s','AUXL.s'))err.push('GEN + jde přímo na vstup – dělič je obejitý.');
+ if(m.gen!=='div'&&s('DIV.mid','AUXL.s'))warn.push('Tady dělič nepatří – vstupní signál by byl 11× menší.');
+ if(m.gen==='term'&&s('GEN.s','AUXL.s'))err.push('U T5 má být generátor odpojený.');
+ if(m.ch2===0&&W.some(function(w){return w[0].indexOf('CH2')===0||w[1].indexOf('CH2')===0}))warn.push('CH2 tu není potřeba (nevadí, pokud je krokosvorka na zemi).');
+ if(s('AUXR.s','GEN.s')||s('REPR+','CH1.t'))warn.push('Měříme levý kanál – pravý vynech (zopakuješ pak zvlášť).');
+ return {err:err,miss:miss,warn:warn}}
+function solve(){var m=M[T.i];W=[];req(m).forEach(function(r,i){W.push([r[0],r[1],WC[i%WC.length]])});
+ if(m.ch1==='rail')W.push(['CH1.t','T15','#b89a00']);
+ if(m.pw==='bulb'){W.push(['ZAS','ZAR.in','#d7261e']);W.push(['ZAR.out','AMP.p','#d7261e'])}else W.push(['ZAS','AMP.p','#d7261e'])}
+// ---------- signály ----------
+function vin(t){var g=S.g;if(!g.on)return 0;var m=M[T.i];if(m.gen==='term'||m.gen==='off')return 0;var v=g.a/2*({sin:Math.sin(PI2*g.f*t),sq:((g.f*t)%1+1)%1<0.5?1:-1,tri:0}[g.s]);
+ if(g.s==='tri'){var p=((g.f*t)%1+1)%1;v=g.a/2*(p<0.25?4*p:p<0.75?2-4*p:4*p-4)}return m.gen==='div'?v/11:v}
+function gainAt(f){var m=M[T.i],k=1;
+ if(m.id==='t2'){var b=T.fault==='weak'?2:5.6;k=T.tone==='max'?b:T.tone==='min'?1/b:1}
+ if(m.id==='t3'&&T.fault!=='no'){k=f<200?2.3:f>8000?1.8:1}
+ return 50*O.volGain()*k*(m.id==='t1'&&T.fault==='low'?0.4:1)}
+function out(t){var m=M[T.i],G,v;
+ if(m.id==='m1')return T.fault==='osc'?0.9*Math.sin(PI2*180000*t)+0.15*Math.sin(PI2*183000*t):0;
+ if(m.id==='t5'){var vg=O.volGain();return T.fault==='h100'?0.035*vg*(((t*100)%1+1)%1-0.5)*2:T.fault==='h50'?0.02*vg*Math.sin(PI2*50*t):0}
+ if(m.id==='m5'&&S.g.on&&S.g.s==='sq'){var f=S.g.f,per=1/f,ph=((t%per)+per)%per,sgn=ph<per/2?1:-1,te=ph<per/2?ph:ph-per/2,A=Math.abs(S.g.a/2*gainAt(f));
+  v=A*sgn*(1-2*Math.exp(-te/3e-6));if(T.fault==='ring')v+=A*0.55*sgn*Math.exp(-te/9e-6)*Math.sin(PI2*160000*te);return Math.max(-17,Math.min(17,v))}
+ v=vin(t)*gainAt(S.g.f);
+ if(m.id==='m4'&&T.fault==='xo'){var d=0.12;v=Math.abs(v)<d?0:v-Math.sign(v)*d}
+ var cn=(m.id==='m3'&&T.fault==='asym')?-11:-17;if(v>17)v=17;if(v<cn)v=cn;return v}
+function rail(t){var f=nets(),neg=f('CH1.t')===f('T17'),dc=neg?-26:26,load=(S.g.on&&O.volGain()>0.02)?1+20*O.volGain()*Math.min(1,S.g.a):1,a=0.045*load;
+ if(T.fault==='dry')a*=10;if(T.fault==='one'&&neg)a*=2.2;var p=((t*100)%1+1)%1;return dc+a*(p<0.85?0.5-p/0.85:-0.5+(p-0.85)/0.15)}
+window.__oscM={sig:function(c,t){var m=M[T.i];if(c===1)return m.ch1==='rail'?rail(t):out(t);return m.ch2?vin(t):0},
+ f:function(){var m=M[T.i];if(m.id==='m2')return 100;if(m.id==='m1')return T.fault==='osc'?180000:1000;if(m.id==='t5')return T.fault==='h50'?50:100;return S.g.on?S.g.f:1000}};
+// ---------- UI ----------
+var tp=document.createElement('div');tp.id='osTrain';tp.className='os-task';tp.hidden=true;
+tp.innerHTML='<div class="os-row" style="justify-content:space-between"><b>🎯 Trénink měření – zapoj, změř, urči závadu</b></div><div class="os-row"><select id="osTM"></select></div><div id="osTB"></div>';
+var gd=$('osGuide');gd.parentNode.insertBefore(tp,gd.nextSibling);
+var sw=document.createElement('div');sw.className='os-row';sw.innerHTML='<button class="ob on" id="osModeG">🧭 Lekce</button><button class="ob" id="osModeT">🎯 Trénink měření (zapojení + závady)</button>';gd.parentNode.insertBefore(sw,gd);
+$('osTM').innerHTML=M.map(function(m,i){return'<option value="'+i+'">'+(i+1)+' · '+m.n+'</option>'}).join('');
+var st=document.createElement('style');st.textContent='#osTrain .tled{display:inline-block;width:22px;height:22px;border-radius:50%;margin:2px;border:2px solid #555;background:#333}#osTrain .tled.on{background:#ff3b30;box-shadow:0 0 10px #ff3b30}#osTrain .tbad{color:var(--red);font-weight:700}#osTrain ul{margin:4px 0;padding-left:18px}';box.appendChild(st);
+function mode(tr){tp.hidden=!tr;gd.hidden=tr;$('osModeT').classList.toggle('on',tr);$('osModeG').classList.toggle('on',!tr);
+ var G=window.__oscG;if(G)G.on=!tr;[].forEach.call(box.querySelectorAll('.os-hl'),function(e){e.classList.remove('os-hl')});
+ if(tr)startM(T.i);else{$('osDiv').closest('.os-row').hidden=false;$('osFault').closest('.os-row').hidden=false;var b=gd.querySelector('[data-gl]');if(b)b.click()}}
+function startM(i){T.i=i;T.ph=1;T.pick=null;W=[];sel=null;var m=M[i];
+ var mode=$('osTF')?$('osTF').value:'rand';T.fmode=T.fmode||'rand';
+ var fs=m.F.map(function(x){return x[0]});T.fault=T.fmode==='rand'?(Math.random()<0.4?'ok':fs[1+Math.floor(Math.random()*(fs.length-1))]):T.fmode==='ok'?'ok':fs[Math.min(fs.length-1,1)];
+ S.sc='M';$('osTask').hidden=true;$('osScen').parentNode.hidden=true;
+ S.ch[1]={on:true,vi:6,x:m.id==='t5'?1:10,c:'DC',p:0};S.ch[2]={on:!!m.ch2,vi:6,x:1,c:'DC',p:0};$('osOn2').checked=!!m.ch2;$('osOn1').checked=true;$('osP1').value=0;$('osP2').value=0;
+ S.vol=0;$('osVol').value=0;S.g={on:m.gen!=='off'&&m.gen!=='term',s:m.id==='m5'?'sq':'sin',f:m.id==='m5'?10000:m.id==='t2'?63:1000,a:0.5};
+ $('osGOn').checked=S.g.on;$('osGS').value=S.g.s;$('osGF').value=S.g.f;$('osGA').value=0.5;S.ti=9;S.tl=0;$('osTl').value=0;S.tm='Auto';S.run=true;
+ $('osAmp').hidden=false;$('osPsu').hidden=true;$('osDiv').closest('.os-row').hidden=true;$('osFault').closest('.os-row').hidden=true;
+ T.tone='mid';T.trim=1;O.tops();render()}
+function leds(){var s=S.last?O.stats(S.last.tr[1]):null,v=s?s.rms:0,P=v*v/4,cal=(T.fault==='cal'?1.45:1)*T.trim,th=[0.1,0.3,1,3,10,25];
+ return '<div>Indikátor (D18 → D23): '+th.map(function(x){return'<span class="tled'+(P>=x*cal?' on':'')+'"></span>'}).join('')+' <span class="note">výstup '+v.toFixed(2)+' V rms</span></div><div class="os-row">trimr R304 <input type="range" id="osTrim" min="0.5" max="1.6" step="0.01" value="'+T.trim+'"></div>'}
+function render(){var m=M[T.i],h='';
+ h+='<div class="os-stp">'+m.n+' · <a href="#" data-go="'+m.go+'">podrobný návod v Postupech →</a></div>';
+ h+='<div class="os-row">Stav virtuálního zesilovače: <select id="osTF"><option value="rand">🎲 náhodná tajná závada</option><option value="ok">vždy zdravý</option><option value="bad">vždy se závadou</option></select> <button class="ob" id="osTNew">🔄 znovu</button></div>';
+ if(T.ph===1){var c=check();
+  h+='<div><b>1️⃣ Zapoj.</b> Klepni na svorku a pak na druhou – vznikne vodič. Klepnutím na vodič ho smažeš. Zesilovač je vypnutý, dokud není zapojení v pořádku.</div><div id="osTS">'+svg()+'</div>';
+  h+='<div class="os-row"><button class="ob on" id="osTChk">✔ Zkontrolovat zapojení</button><button class="ob" id="osTClr">🗑 Smazat vodiče</button><button class="ob" id="osTSol">💡 Ukaž řešení</button></div><div id="osTR"></div>'}
+ else{h+='<div><b>2️⃣ Změř.</b> '+m.todo+'</div>';
+  if(m.id==='t4')h+=leds();
+  if(m.id==='t2')h+='<div class="os-row">knoflík korekce (BASS na 63 Hz / TREBLE na 16 kHz): <button class="ob'+(T.tone==='min'?' on':'')+'" data-tone="min">min</button><button class="ob'+(T.tone==='mid'?' on':'')+'" data-tone="mid">střed</button><button class="ob'+(T.tone==='max'?' on':'')+'" data-tone="max">max</button></div>';
+  h+='<div style="margin-top:6px"><b>3️⃣ Tvoje diagnóza:</b></div><div class="os-row" style="flex-direction:column;align-items:stretch">'+m.F.map(function(x){return'<button class="ob'+(T.pick===x[0]?' on':'')+'" data-dg="'+x[0]+'" style="text-align:left;padding:6px 10px">'+x[1]+'</button>'}).join('')+'</div>';
+  if(T.pick){var f=m.F.filter(function(x){return x[0]===T.fault})[0],ok=T.pick===T.fault;
+   h+='<div class="os-why">'+(ok?'<b class="os-ok">✅ Správně!</b> ':'<b class="os-no">❌ Tentokrát ne.</b> Skutečný stav: <b>'+f[1].replace(/^[^ ]+ /,'')+'</b>. ')+f[2]+'</div><div class="os-row"><button class="ob on" id="osTNew2">🔄 Další pokus (nová náhodná závada)</button>'+(T.i<M.length-1?'<button class="ob" id="osTNext">Další měření ›</button>':'')+'</div>'}
+  h+='<div class="os-row"><button class="ob" id="osTBack">‹ zpět k zapojení</button></div>'}
+ $('osTB').innerHTML=h;$('osTF').value=T.fmode||'rand';$('osTM').value=T.i;
+ var tr=$('osTrim');if(tr)tr.oninput=function(){T.trim=+this.value}}
+function showRes(c){var h='';if(c.err.length)h+='<div class="tbad">⛔ Chyba:</div><ul>'+c.err.map(function(x){return'<li class="tbad">'+x+'</li>'}).join('')+'</ul>';
+ if(c.miss.length)h+='<div><b>Chybí:</b></div><ul>'+c.miss.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';
+ if(c.warn.length)h+='<ul>'+c.warn.map(function(x){return'<li>⚠ '+x+'</li>'}).join('')+'</ul>';
+ if(!c.err.length&&!c.miss.length){h+='<div class="os-ok"><b>✅ Zapojeno správně!</b> Teď můžeš zesilovač zapnout a měřit.</div><div class="os-row"><button class="ob on" id="osTGo">Zapnout a měřit ›</button></div>'}
+ $('osTR').innerHTML=h}
+tp.addEventListener('click',function(e){var g=e.target.closest('[data-t]'),w=e.target.closest('[data-w]'),b=e.target.closest('button');
+ if(g){var k=g.dataset.t;if(sel===null)sel=k;else if(sel===k)sel=null;else{if(!W.some(function(x){return(x[0]===sel&&x[1]===k)||(x[0]===k&&x[1]===sel)}))W.push([sel,k,WC[W.length%WC.length]]);sel=null}$('osTS').innerHTML=svg();return}
+ if(w){W.splice(+w.dataset.w,1);$('osTS').innerHTML=svg();return}
+ if(!b)return;
+ if(b.id==='osTChk')showRes(check());else if(b.id==='osTClr'){W=[];sel=null;$('osTS').innerHTML=svg();$('osTR').innerHTML=''}
+ else if(b.id==='osTSol'){solve();$('osTS').innerHTML=svg();showRes(check())}
+ else if(b.id==='osTGo'){T.ph=2;render()}else if(b.id==='osTBack'){T.ph=1;render();$('osTS').innerHTML=svg()}
+ else if(b.dataset.dg){T.pick=b.dataset.dg;render()}else if(b.dataset.tone){T.tone=b.dataset.tone;render()}
+ else if(b.id==='osTNew'||b.id==='osTNew2'){var keep=W.slice(),ph=T.ph;startM(T.i);W=keep;T.ph=ph;render()}
+ else if(b.id==='osTNext')startM(T.i+1)});
+tp.addEventListener('change',function(e){if(e.target.id==='osTM')startM(+e.target.value);if(e.target.id==='osTF'){T.fmode=e.target.value;var keep=W.slice(),ph=T.ph;startM(T.i);W=keep;T.ph=ph;render()}});
+sw.addEventListener('click',function(e){if(e.target.id==='osModeT')mode(true);if(e.target.id==='osModeG')mode(false)});
+setInterval(function(){if(!tp.hidden&&T.ph===2&&M[T.i].id==='t4'&&box.offsetParent!==null){var d=$('osTB').querySelector('.tled');if(d){var p=d.parentNode,n=document.createElement('div');n.innerHTML=leds();p.replaceWith(n.firstChild);}}},400);
 })();
 </script>
 </div>
