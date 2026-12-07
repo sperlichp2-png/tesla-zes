@@ -3259,7 +3259,7 @@ var _op=window.azsOnProf;window.azsOnProf=function(){if(_op)_op();if(loaded)rend
    <div class="os-row"><label><input type="checkbox" id="osGOn" checked> běží</label>
    <select id="osGS"><option value="sin">sinus</option><option value="sq">obdélník</option><option value="tri">trojúhelník</option></select></div>
    <div class="os-row">kmitočet <input type="number" id="osGF" value="1000" min="1" max="100000" step="1" style="width:100px"> Hz</div>
-   <div class="os-row">amplituda <input type="range" id="osGA" min="0.1" max="3" step="0.1" value="1"><span class="os-val" id="osGAv"></span></div>
+   <div class="os-row">amplituda <input type="range" id="osGA" min="0.1" max="3" step="0.01" value="1"><input type="text" inputmode="decimal" id="osGAn" value="1.00" style="width:70px;min-height:34px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px"> V</div>
    <p class="note" style="margin:2px 0">Simulátor bere amplitudu generátoru jako špička–špička (Vpp). Na tvém přístroji si to ověř: připoj generátor na CH1 a podívej se na naměřené Vpp.</p>
   </fieldset>
   <fieldset id="osAmp" hidden><legend>🔊 Virtuální AZS 223</legend>
@@ -3335,7 +3335,7 @@ function meas(fr){
  for(var c=1;c<=2;c++){if(!S.ch[c].on)continue;var st=stats(fr.tr[c]),vd=vdiv(c),over=st.mx>4*vd-S.ch[c].p*vd||st.mn<-4*vd-S.ch[c].p*vd;
   var per=f?span*f:0,fs=(f&&per>=1&&st.pp>vd*0.2)?fmtF(f):'--';
   h+='<div style="color:'+(c===1?'#b89a00':'#0090c0')+'"><b>CH'+c+'</b> <br>Vpp '+(over?'<span class="os-no">mimo obrazovku!</span>':fmtV(st.pp))+' <br>Vrms '+fmtV(st.rms)+' <br>Avg '+fmtV(st.avg)+' <br>Freq '+fs+'</div>'}
- if(S.sc==='B'){var gi=stats(fr.tr[1]),go=stats(fr.tr[2]);h+='<div style="grid-column:1/-1;flex-basis:100%"><b>Cesta signálu:</b> generátor '+(S.g.on?S.g.a.toFixed(1)+' Vpp':'vypnutý')+(S.div?' → dělič ÷11 → ':' → (bez děliče) → ')+'<span style="color:#b89a00">vstup '+fmtV(gi.pp)+' (CH1)</span> → zesilovač'+(gi.pp>0?' ×'+(go.pp/gi.pp).toFixed(1):'')+' → <span style="color:#0090c0">výstup '+fmtV(go.pp)+' (CH2)</span>'+(go.mx>16.9||go.mn<-10.9&&S.fault==="asym"?' <span class="os-no">– ořez! zesílení už neplatí</span>':'')+'</div>'}if(S.sc==='B'&&S.ch[2].on){var o=stats(fr.tr[2]);h+='<div><b>Výkon do 4 Ω</b> <br>'+(o.rms*o.rms/4).toFixed(2)+' W <br><span class="note">P = U²/R</span></div>'}
+ if(S.sc==='B'){var gi=stats(fr.tr[1]),go=stats(fr.tr[2]);h+='<div style="grid-column:1/-1;flex-basis:100%"><b>Cesta signálu:</b> generátor '+(S.g.on?S.g.a.toFixed(2)+' Vpp':'vypnutý')+(S.div?' → dělič ÷11 → ':' → (bez děliče) → ')+'<span style="color:#b89a00">vstup '+fmtV(gi.pp)+' (CH1)</span> → zesilovač'+(gi.pp>0?' ×'+(go.pp/gi.pp).toFixed(1):'')+' → <span style="color:#0090c0">výstup '+fmtV(go.pp)+' (CH2)</span>'+(go.mx>16.9||go.mn<-10.9&&S.fault==="asym"?' <span class="os-no">– ořez! zesílení už neplatí</span>':'')+'</div>'}if(S.sc==='B'&&S.ch[2].on){var o=stats(fr.tr[2]);h+='<div><b>Výkon do 4 Ω</b> <br>'+(o.rms*o.rms/4).toFixed(2)+' W <br><span class="note">P = U²/R</span></div>'}
  $('osMeas').innerHTML=h;S.last=fr}
 function tops(){
  for(var c=1;c<=2;c++)$('osT'+c).textContent='CH'+c+' '+(S.ch[c].on?fmtV(vdiv(c))+' X'+S.ch[c].x+' '+S.ch[c].c:'vyp');
@@ -3343,7 +3343,7 @@ function tops(){
  $('osTTr').textContent=S.tm+' '+(S.te>0?'↑':'↓')+' CH'+S.ts;
  $('osRun').textContent=S.run?'▶ běží':'❚❚ STOP';
  $('osV1').textContent=fmtV(vdiv(1));$('osV2').textContent=fmtV(vdiv(2));
- $('osGAv').textContent=S.g.a.toFixed(1)+' Vpp';$('osVolv').textContent=S.vol+' %';
+ if(document.activeElement!==$('osGAn')){$('osGAn').value=S.g.a.toFixed(2);$('osGA').value=S.g.a}$('osVolv').textContent=S.vol+' %';
  [].forEach.call(document.querySelectorAll('#oscsim [data-p]'),function(b){b.classList.toggle('on',S.ch[+b.dataset.p].x==+b.dataset.x)});
  [].forEach.call(document.querySelectorAll('#oscsim [data-c]'),function(b){b.classList.toggle('on',S.ch[+b.dataset.c].c===b.dataset.k)});
  [].forEach.call(document.querySelectorAll('#oscsim [data-ts]'),function(b){b.classList.toggle('on',S.ts==+b.dataset.ts)});
@@ -3385,7 +3385,7 @@ bind('osP1','input',function(e){S.ch[1].p=+e.value});bind('osP2','input',functio
 bind('osTl','input',function(e){S.tl=+e.value});
 bind('osGOn','change',function(e){S.g.on=e.checked});bind('osGS','change',function(e){S.g.s=e.value});
 bind('osGF','change',function(e){var v=Math.max(1,Math.min(100000,+e.value||1000));S.g.f=v;e.value=v});
-bind('osGA','input',function(e){S.g.a=+e.value});bind('osDiv','change',function(e){S.div=e.checked});
+bind('osGA','input',function(e){S.g.a=+e.value;$('osGAn').value=S.g.a.toFixed(2)});bind('osGAn','change',function(e){var v=Math.max(0.1,Math.min(3,Math.round((+String(e.value).replace(',','.')||0.1)*100)/100));S.g.a=v;e.value=v.toFixed(2);$('osGA').value=v});bind('osDiv','change',function(e){S.div=e.checked});
 bind('osVol','input',function(e){S.vol=+e.value});bind('osFault','change',function(e){S.fault=e.value});
 bind('osCap','change',function(e){S.cap=e.value});bind('osLoad','change',function(e){S.load=+e.value});
 window.__osc={S:S,vdiv:vdiv,stats:stats,setScen:setScen,tops:tops,autoN:0,TASK:TASK,volGain:volGain};setScen('A');var tm=null;
@@ -3506,7 +3506,7 @@ function after(sel,k){var e=box.querySelector(sel);if(e)e.insertAdjacentHTML('af
 after('#osV1','vdiv');after('#osV2','vdiv');after('[data-p="1"][data-x="10"]','probe');after('[data-p="2"][data-x="10"]','probe');
 after('[data-c="1"][data-k="AC"]','coup');after('[data-c="2"][data-k="AC"]','coup');after('#osP1','pos');after('#osP2','pos');
 after('#osTp','tdiv');after('#osFTr legend','trig');after('[data-ts="2"]','tsrc');after('[data-te="-1"]','tedge');after('[data-tm="Normal"]','tmode');after('#osTl','tlvl');
-after('#osRunB','run');after('#osAuto','auto');after('#osSingle','single');after('#osGAv','gamp');after('#osGF','gf');
+after('#osRunB','run');after('#osAuto','auto');after('#osSingle','single');after('#osGAn','gamp');after('#osGF','gf');
 // lišta nad obrazovkou
 $('osT1').dataset.h='vdiv';$('osT2').dataset.h='vdiv';$('osTT').dataset.h='tdiv';$('osTTr').dataset.h='trig';box.querySelector('.os-top').insertAdjacentHTML('beforeend',ib('dilek'));
 // popisky měření (přepisují se pořád znovu)
@@ -3522,7 +3522,7 @@ function ctx(){var G=window.__oscG,c=['[Simulátor osciloskopu v aplikaci AZS 22
  else c.push('Úloha: '+$('osScen').options[$('osScen').selectedIndex].text);
  var n=['','CH1','CH2'];for(var i=1;i<=2;i++)c.push(n[i]+': '+(S.ch[i].on?fv(O.vdiv(i))+'/díl, sonda ×'+S.ch[i].x+', '+S.ch[i].c+', poloha '+S.ch[i].p:'vypnuto'));
  c.push('Čas/díl: '+$('osTv').textContent+'; trigger '+S.tm+' '+(S.te>0?'↑':'↓')+' CH'+S.ts+', úroveň '+S.tl+' dílku');
- c.push('Generátor: '+(S.g.on?{sin:'sinus',sq:'obdélník',tri:'trojúhelník'}[S.g.s]+' '+S.g.f+' Hz, '+S.g.a.toFixed(1)+' Vpp':'vypnutý'));
+ c.push('Generátor: '+(S.g.on?{sin:'sinus',sq:'obdélník',tri:'trojúhelník'}[S.g.s]+' '+S.g.f+' Hz, '+S.g.a.toFixed(2)+' Vpp':'vypnutý'));
  if(S.sc==='B')c.push('Zesilovač: dělič '+(S.div?'zapnutý':'vypnutý')+', hlasitost '+S.vol+' %, stav '+S.fault);
  if(S.sc==='C')c.push('Zdroj: kondenzátor '+S.cap+', zátěž '+S.load);
  if(S.last)for(i=1;i<=2;i++)if(S.ch[i].on){var s=O.stats(S.last.tr[i]);c.push('Měření '+n[i]+': Vpp '+fv(s.pp)+', Vrms '+fv(s.rms)+', Avg '+fv(s.avg))}
