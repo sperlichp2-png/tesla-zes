@@ -3311,7 +3311,7 @@ function draw(fr){
  cx.fillStyle='#06130f';cx.fillRect(0,0,W,H);
  cx.strokeStyle='#1f3a32';cx.lineWidth=1;cx.beginPath();
  for(var i=1;i<10;i++){cx.moveTo(i*dx,0);cx.lineTo(i*dx,H)}for(i=1;i<8;i++){cx.moveTo(0,i*dy);cx.lineTo(W,i*dy)}cx.stroke();
- cx.strokeStyle='#2f5a4e';cx.beginPath();cx.moveTo(W/2,0);cx.lineTo(W/2,H);cx.moveTo(0,H/2);cx.lineTo(W,H/2);cx.stroke();
+ cx.strokeStyle='#2f5a4e';cx.beginPath();cx.moveTo(W/2,0);cx.lineTo(W/2,H);cx.moveTo(0,H/2);cx.lineTo(W,H/2);cx.stroke();cx.strokeStyle='#4f8a7a';cx.beginPath();for(i=1;i<50;i++){var xx=i*dx/5;cx.moveTo(xx,H/2-4);cx.lineTo(xx,H/2+4)}for(i=1;i<40;i++){var yy=i*dy/5;cx.moveTo(W/2-4,yy);cx.lineTo(W/2+4,yy)}cx.stroke();
  if(!fr)return;
  var col=[null,'#f5d100','#00c8ff'];
  for(var c=1;c<=2;c++){if(!S.ch[c].on)continue;var vd=vdiv(c),q=8*vd/256;
