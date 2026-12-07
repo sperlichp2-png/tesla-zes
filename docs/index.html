@@ -3678,6 +3678,7 @@ var st=document.createElement('style');st.textContent='#osTrain .tled{display:in
 function mode(tr){tp.hidden=!tr;gd.hidden=tr;$('osModeT').classList.toggle('on',tr);$('osModeG').classList.toggle('on',!tr);
  var G=window.__oscG;if(G)G.on=!tr;[].forEach.call(box.querySelectorAll('.os-hl'),function(e){e.classList.remove('os-hl')});
  if(tr)startM(T.i);else{$('osDiv').closest('.os-row').hidden=false;$('osFault').closest('.os-row').hidden=false;var b=gd.querySelector('[data-gl]');if(b)b.click()}}
+function pickF(){var m=M[T.i],fs=m.F.map(function(x){return x[0]});T.fault=T.fmode==='rand'?(Math.random()<0.4?'ok':fs[1+Math.floor(Math.random()*(fs.length-1))]):T.fmode==='ok'?'ok':fs[1+Math.floor(Math.random()*(fs.length-1))];T.pick=null}
 function startM(i){T.i=i;T.ph=1;T.pick=null;W=[];sel=null;var m=M[i];
  var mode=$('osTF')?$('osTF').value:'rand';T.fmode=T.fmode||'rand';
  var fs=m.F.map(function(x){return x[0]});T.fault=T.fmode==='rand'?(Math.random()<0.4?'ok':fs[1+Math.floor(Math.random()*(fs.length-1))]):T.fmode==='ok'?'ok':fs[Math.min(fs.length-1,1)];
@@ -3718,9 +3719,9 @@ tp.addEventListener('click',function(e){var g=e.target.closest('[data-t]'),w=e.t
  else if(b.id==='osTSol'){solve();$('osTS').innerHTML=svg();showRes(check())}
  else if(b.id==='osTGo'){T.ph=2;render()}else if(b.id==='osTBack'){T.ph=1;render();$('osTS').innerHTML=svg()}
  else if(b.dataset.dg){T.pick=b.dataset.dg;render()}else if(b.dataset.tone){T.tone=b.dataset.tone;render()}
- else if(b.id==='osTNew'||b.id==='osTNew2'){var keep=W.slice(),ph=T.ph;startM(T.i);W=keep;T.ph=ph;render()}
+ else if(b.id==='osTNew'||b.id==='osTNew2'){pickF();render()}
  else if(b.id==='osTNext')startM(T.i+1)});
-tp.addEventListener('change',function(e){if(e.target.id==='osTM')startM(+e.target.value);if(e.target.id==='osTF'){T.fmode=e.target.value;var keep=W.slice(),ph=T.ph;startM(T.i);W=keep;T.ph=ph;render()}});
+tp.addEventListener('change',function(e){if(e.target.id==='osTM')startM(+e.target.value);if(e.target.id==='osTF'){T.fmode=e.target.value;pickF();render()}});
 sw.addEventListener('click',function(e){if(e.target.id==='osModeT')mode(true);if(e.target.id==='osModeG')mode(false)});
 setInterval(function(){var w=$('osTW');if(w)w.textContent=S.g.on?'⚠ Generátor běží – u Měření 1 ho vypni (odškrtni „běží“). Teď vidíš jeho tón, ne případné kmitání.':''},400);
 setInterval(function(){if(!tp.hidden&&T.ph===2&&M[T.i].id==='t4'&&box.offsetParent!==null){var d=$('osTB').querySelector('.tled');if(d){var p=d.parentNode,n=document.createElement('div');n.innerHTML=leds();p.replaceWith(n.firstChild);}}},400);
