@@ -3329,7 +3329,7 @@ function meas(fr){
  for(var c=1;c<=2;c++){if(!S.ch[c].on)continue;var st=stats(fr.tr[c]),vd=vdiv(c),over=st.mx>4*vd-S.ch[c].p*vd||st.mn<-4*vd-S.ch[c].p*vd;
   var per=f?span*f:0,fs=(f&&per>=1&&st.pp>vd*0.2)?fmtF(f):'--';
   h+='<div style="color:'+(c===1?'#b89a00':'#0090c0')+'"><b>CH'+c+'</b> <br>Vpp '+(over?'<span class="os-no">mimo obrazovku!</span>':fmtV(st.pp))+' <br>Vrms '+fmtV(st.rms)+' <br>Avg '+fmtV(st.avg)+' <br>Freq '+fs+'</div>'}
- if(S.sc==='B'&&S.ch[2].on){var o=stats(fr.tr[2]);h+='<div><b>Výkon do 4 Ω</b> <br>'+(o.rms*o.rms/4).toFixed(2)+' W <br><span class="note">P = U²/R</span></div>'}
+ if(S.sc==='B'){var gi=stats(fr.tr[1]),go=stats(fr.tr[2]);h+='<div style="grid-column:1/-1;flex-basis:100%"><b>Cesta signálu:</b> generátor '+(S.g.on?S.g.a.toFixed(1)+' Vpp':'vypnutý')+(S.div?' → dělič ÷11 → ':' → (bez děliče) → ')+'<span style="color:#b89a00">vstup '+fmtV(gi.pp)+' (CH1)</span> → zesilovač'+(gi.pp>0?' ×'+(go.pp/gi.pp).toFixed(1):'')+' → <span style="color:#0090c0">výstup '+fmtV(go.pp)+' (CH2)</span>'+(go.mx>16.9||go.mn<-10.9&&S.fault==="asym"?' <span class="os-no">– ořez! zesílení už neplatí</span>':'')+'</div>'}if(S.sc==='B'&&S.ch[2].on){var o=stats(fr.tr[2]);h+='<div><b>Výkon do 4 Ω</b> <br>'+(o.rms*o.rms/4).toFixed(2)+' W <br><span class="note">P = U²/R</span></div>'}
  $('osMeas').innerHTML=h;S.last=fr}
 function tops(){
  for(var c=1;c<=2;c++)$('osT'+c).textContent='CH'+c+' '+(S.ch[c].on?fmtV(vdiv(c))+' X'+S.ch[c].x+' '+S.ch[c].c:'vyp');
