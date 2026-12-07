@@ -278,6 +278,7 @@ window.azsWiki=function(k){if(location.hash!=='#wiki')location.hash='wiki';if(ty
 <details class="wk" id="zak-20"><summary><span class="wkk s">⎓</span>Multimetr – základní měření</summary><div class="wkb"><p class="zlead">Jak měřit napětí, odpor, diody a proud, aby se nic nezničilo.</p><h4 class="zh">🧩 Zásada č. 1: napětí paralelně, proud v sérii</h4><ul class="zul"><li><b>Napětí</b> měříš <b>paralelně</b> – hroty přiložíš na dva body, obvod se nic nerozpojuje. Multimetr má na napětí velký vnitřní odpor.</li><li><b>Proud</b> měříš <b>v sérii</b> – obvod se musí rozpojit a proud musí téct přes multimetr. Na proud má multimetr velmi malý odpor – kdybys ho takhle přiložil paralelně, udělal bys zkrat.</li><li><b>Odpor, diody, pípák</b> měř jen na obvodu <b>bez napájení</b>.</li></ul><h4 class="zh">⚙️ Postup podle druhu měření</h4><div class="scroll"><table class="stack mt"><thead><tr><th>Co</th><th>Kabely</th><th>Kam hroty</th></tr></thead><tbody><tr><td>Napětí DC (napájení, klidová napětí)</td><td>červený V Ω, černý COM</td><td>černý na zem (0 V), červený na měřený bod</td></tr><tr><td>Odpor</td><td>V Ω + COM</td><td>bez napětí, na oba vývody</td></tr><tr><td>Dioda / přechod tranzistoru</td><td>V Ω + COM</td><td>ukáže úbytek v mV, obráceně OL</td></tr><tr><td>Pípák (propojení)</td><td>V Ω + COM</td><td>u 2C53P pípne pod 50 Ω</td></tr><tr><td>Kapacita</td><td>V Ω + COM</td><td>kondenzátor vybitý, nejlépe vypájený</td></tr><tr><td>Proud</td><td>červený do mA nebo 10A</td><td>v sérii, po měření <b>vrátit kabel do V Ω</b></td></tr></tbody></table></div><h4 class="zh">🛠 Nejčastější chyby</h4><ul class="zul"><li>Červený kabel zůstal v zdířce mA/10A a měříš napětí → zkrat, přepálená pojistka multimetru.</li><li>Měření odporu na zapnutém zesilovači → nesmyslné hodnoty, riziko poškození.</li><li>Odpor v zapojené desce je často menší než skutečný – měříš i paralelní cesty.</li><li>Na kapacitu nabitý kondenzátor → může poškodit multimetr.</li></ul><h4 class="zh">🔊 V AZS 223</h4><p>Pro opravu skoro vždy stačí <b>napětí DC</b> (klidová napětí, ofset, napájení ±26 V) a <b>test diod</b> (tranzistory, diody). Viz karty Měření, Ofset a Měření tranzistorů v aplikaci.</p><p class="wsrc">📚 Zdroje: <a href="https://www.digikey.com/es/maker/tutorials/2023/how-to-use-a-multimeter" target="_blank" rel="noopener">How to Use a Multimeter – DigiKey Maker.io</a> · <a href="https://dur.ac.uk/departments/academic/physics/labs/skills/multimeters/" target="_blank" rel="noopener">Multimeters – Durham University Physics</a> · <a href="#navod" target="_blank" rel="noopener">Návod FNIRSI 2C53P (kapitola 4.7)</a></p></div></details>
 <details class="wk" id="zak-21"><summary><span class="wkk s">🔥</span>Pájení a odpájení</summary><div class="wkb"><p class="zlead">Jak vyměnit součástku tak, aby spoj vydržel dalších 30 let.</p><h4 class="zh">🧩 Co je dobrý spoj</h4><p>Cín se musí <b>roztéct po vývodu i po plošce</b> – dobrý spoj má hladký, mírně <b>prohnutý (konkávní)</b> povrch. Spoj, který vypadá jako kulička nebo je hrbolatý a matný, je <b>studený spoj</b> – časem přestane vést.</p><h4 class="zh">⚙️ Postup</h4><ul class="zul"><li>Mikropájka alespoň 25 W, nejlépe s regulací teploty; hrot čistý a pocínovaný.</li><li>Hrotem nahřej <b>zároveň plošku i vývod</b> a cín přidávej do spoje, ne na hrot.</li><li>Když cín jen tvoří kuličku na vývodu a nechytne plošku, je málo tepla nebo je deska špinavá – nahřej obojí a přidej cín.</li><li>Přebytečný cín odeber hrotem, odsávačkou nebo odsávací lanovkou.</li><li>Nikdy nepoužívej kyselinovou pájecí vodu ani cín s kyselinou – zničí desku.</li></ul><h4 class="zh">🔁 Odpájení</h4><p>Spoj roztav a cín odsaj <b>odsávačkou</b> (pístová pumpička) nebo nasaj <b>odsávací lanovkou</b> (měděné opletení). Na staré desce pomůže přidat trochu čerstvého cínu, pak teprve odsát. Plošky nepřehřívej – stará deska se může odlepit.</p><h4 class="zh">🛠 Při výměně kondenzátorů</h4><ul class="zul"><li>Před vypájením si vyfoť nebo poznač <b>polaritu</b> (proužek „−“).</li><li>Po zapájení zkontroluj spoj lupou a změř, že sousední cesty nejsou spojené cínem.</li><li>Výpary obsahují olovo – větrej, nejez u práce, umyj si ruce.</li></ul><p class="wsrc">📚 Zdroje: <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener">Adafruit Guide To Excellent Soldering</a> · <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering/common-problems" target="_blank" rel="noopener">Common Problems – Adafruit</a></p></div></details>
 <details class="wk" id="zak-22"><summary><span class="wkk s">⚠</span>Bezpečnost při práci na zesilovači</summary><div class="wkb"><p class="zlead">Co v AZS 223 může kousnout.</p><ul class="zul"><li><b>Síťové napětí 230 V</b> je na přívodu, vypínači S8 a primáru trafa. Při práci vždy <b>vytáhnout ze zásuvky</b> – vypnutý vypínač nestačí.</li><li><b>Filtrační kondenzátory C53/C54</b> (4700 µF) jsou nabité i po vypnutí – vybít přes rezistor (karta RC obvod: přes 1 kΩ zhruba 24 s).</li><li><b>Pouzdra koncových tranzistorů</b> jsou kolektory na ±26 V – při zapnutém přístroji na ně nesahat a nezkratovat je o chladič.</li><li>Nikdy nedávat <b>silnější pojistku</b> nebo drát.</li><li>První zapnutí po opravě raději se zátěžovými rezistory místo reproduktorů a podle Průvodce prvním oživením.</li><li>Pájka a výpary – viz karta Pájení.</li></ul><p class="wsrc">📚 Zdroje: <a href="https://en.wikipedia.org/wiki/Fuse_(electrical)" target="_blank" rel="noopener">Fuse (electrical) – Wikipedia</a> · <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener">Adafruit Guide To Excellent Soldering</a></p></div></details>
+<details class="wk" id="zak-23"><summary><span class="wkk s">📺</span>Osciloskop – základy práce</summary><div class="wkb"><p class="zlead">Voltmetr, který kreslí, jak se napětí mění v čase.</p><figure class="zfig"><svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" class="zsvg" font-family="Barlow,system-ui,sans-serif"><rect x="40" y="20" width="400" height="200" fill="#05080a" rx="4"/><line x1="80" y1="20" x2="80" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="120" y1="20" x2="120" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="160" y1="20" x2="160" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="200" y1="20" x2="200" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="240" y1="20" x2="240" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="280" y1="20" x2="280" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="320" y1="20" x2="320" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="360" y1="20" x2="360" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="400" y1="20" x2="400" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="45" x2="440" y2="45" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="70" x2="440" y2="70" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="95" x2="440" y2="95" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="120" x2="440" y2="120" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="145" x2="440" y2="145" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="170" x2="440" y2="170" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="195" x2="440" y2="195" stroke="#2a3a40" stroke-dasharray="2 3"/><path d="M40 120.0 L42 115.3 L44 110.6 L46 105.9 L48 101.3 L50 96.8 L52 92.4 L54 88.1 L56 83.9 L58 79.8 L60 75.9 L62 72.2 L64 68.7 L66 65.3 L68 62.2 L70 59.3 L72 56.7 L74 54.3 L76 52.1 L78 50.3 L80 48.7 L82 47.4 L84 46.3 L86 45.6 L88 45.1 L90 45.0 L92 45.1 L94 45.6 L96 46.3 L98 47.4 L100 48.7 L102 50.3 L104 52.1 L106 54.3 L108 56.7 L110 59.3 L112 62.2 L114 65.3 L116 68.7 L118 72.2 L120 75.9 L122 79.8 L124 83.9 L126 88.1 L128 92.4 L130 96.8 L132 101.3 L134 105.9 L136 110.6 L138 115.3 L140 120.0 L142 124.7 L144 129.4 L146 134.1 L148 138.7 L150 143.2 L152 147.6 L154 151.9 L156 156.1 L158 160.2 L160 164.1 L162 167.8 L164 171.3 L166 174.7 L168 177.8 L170 180.7 L172 183.3 L174 185.7 L176 187.9 L178 189.7 L180 191.3 L182 192.6 L184 193.7 L186 194.4 L188 194.9 L190 195.0 L192 194.9 L194 194.4 L196 193.7 L198 192.6 L200 191.3 L202 189.7 L204 187.9 L206 185.7 L208 183.3 L210 180.7 L212 177.8 L214 174.7 L216 171.3 L218 167.8 L220 164.1 L222 160.2 L224 156.1 L226 151.9 L228 147.6 L230 143.2 L232 138.7 L234 134.1 L236 129.4 L238 124.7 L240 120.0 L242 115.3 L244 110.6 L246 105.9 L248 101.3 L250 96.8 L252 92.4 L254 88.1 L256 83.9 L258 79.8 L260 75.9 L262 72.2 L264 68.7 L266 65.3 L268 62.2 L270 59.3 L272 56.7 L274 54.3 L276 52.1 L278 50.3 L280 48.7 L282 47.4 L284 46.3 L286 45.6 L288 45.1 L290 45.0 L292 45.1 L294 45.6 L296 46.3 L298 47.4 L300 48.7 L302 50.3 L304 52.1 L306 54.3 L308 56.7 L310 59.3 L312 62.2 L314 65.3 L316 68.7 L318 72.2 L320 75.9 L322 79.8 L324 83.9 L326 88.1 L328 92.4 L330 96.8 L332 101.3 L334 105.9 L336 110.6 L338 115.3 L340 120.0 L342 124.7 L344 129.4 L346 134.1 L348 138.7 L350 143.2 L352 147.6 L354 151.9 L356 156.1 L358 160.2 L360 164.1 L362 167.8 L364 171.3 L366 174.7 L368 177.8 L370 180.7 L372 183.3 L374 185.7 L376 187.9 L378 189.7 L380 191.3 L382 192.6 L384 193.7 L386 194.4 L388 194.9 L390 195.0 L392 194.9 L394 194.4 L396 193.7 L398 192.6 L400 191.3 L402 189.7 L404 187.9 L406 185.7 L408 183.3 L410 180.7 L412 177.8 L414 174.7 L416 171.3 L418 167.8 L420 164.1 L422 160.2 L424 156.1 L426 151.9 L428 147.6 L430 143.2 L432 138.7 L434 134.1 L436 129.4 L438 124.7 L440 120.0" stroke="#f2c200" stroke-width="2.5" fill="none"/><line x1="450" y1="45" x2="450" y2="195" stroke="currentColor"/><path d="M445 45h10M445 195h10" stroke="currentColor"/><text x="462" y="115" text-anchor="start" font-size="13" font-weight="400" fill="currentColor">6 dílků</text><text x="462" y="132" text-anchor="start" font-size="13" font-weight="400" fill="currentColor">= Vpp</text><line x1="40" y1="235" x2="240" y2="235" stroke="currentColor"/><path d="M40 230v10M240 230v10" stroke="currentColor"/><text x="140" y="250" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">5 dílků = 1 perioda (T)</text><text x="30" y="24" text-anchor="end" font-size="13" font-weight="400" fill="currentColor">↑</text><text x="30" y="124" text-anchor="end" font-size="13" font-weight="400" fill="currentColor">0</text></svg><figcaption>Obrazovka je mřížka. Svisle napětí, vodorovně čas. Měří se v dílcích (čtvercích).</figcaption></figure><h4 class="zh">🧩 Co to je</h4><p>Multimetr ukáže jedno číslo. <b>Osciloskop nakreslí graf</b>: vodorovně běží <b>čas</b>, svisle je <b>napětí</b>. Uvidíš tvar signálu – jestli je to čistá sinusovka, jestli je ořezaná, jestli v ní je brum nebo kmitání. To multimetr nepozná.</p><h4 class="zh">📐 Mřížka a dílky</h4><p>Obrazovka je rozdělená na <b>dílky</b> (čtverce). Dvěma knoflíky (v 2C53P klepnutím na údaj nahoře) určuješ, kolik znamená jeden dílek:</p><ul class="zul"><li><b>V/díl</b> (citlivost, svislý rozsah) – kolik voltů je jeden dílek nahoru. Menší číslo = signál je na obrazovce vyšší.</li><li><b>čas/díl</b> (časová základna) – kolik času je jeden dílek doprava. Menší číslo = signál se „roztáhne“.</li></ul><div class="wf">Vpp = počet dílků na výšku × V/díl &nbsp;|&nbsp; perioda T = dílky na šířku × čas/díl &nbsp;|&nbsp; f = 1 / T</div><div class="wex"><b>V AZS 223:</b> na obrázku je sinusovka vysoká 6 dílků. Při 5 V/díl je to 6 × 5 = <b>30 Vpp</b>. Jedna perioda má 5 dílků; při 0,2 ms/díl je T = 1 ms, tedy <b>f = 1 kHz</b>.</div><div class="zc" data-calc="scope"></div><h4 class="zh">⚡ Vazba DC a AC</h4><ul class="zul"><li><b>DC</b> – osciloskop ukazuje všechno, i stálé napětí. Čára se posune nahoru nebo dolů o stejnosměrnou složku. Použiješ, když tě zajímá <b>skutečné napětí</b> (ofset na výstupu, napájení).</li><li><b>AC</b> – ve vstupu je kondenzátor, který stejnosměrnou složku odřízne. Zůstane jen to, co se mění. Použiješ, když chceš vidět <b>malé kolísání na velkém napětí</b> – třeba zvlnění 0,1 V na napájení 26 V.</li><li>Na AC vazbě se velmi pomalé signály (pár Hz) zkreslí – tam použij DC.</li></ul><h4 class="zh">🎯 Spouštění (trigger) – aby obraz stál</h4><p>Osciloskop kreslí pořád dokola. Spouštění říká, <b>odkud má každé kreslení začít</b> – v okamžiku, kdy signál projde zvolenou <b>úrovní</b> (trigger level) na zvolené <b>hraně</b> (stoupající / klesající). Když je úroveň mimo signál, obraz „ujíždí“.</p><ul class="zul"><li><b>Auto</b> – kreslí, i když se spouštění nenajde (vždy něco vidíš). Pro začátek nejlepší.</li><li><b>Normal</b> – kreslí jen při splnění podmínky (obraz stojí, ale bez signálu nic neuvidíš).</li><li><b>Single</b> – zachytí jeden průběh a zastaví se (pro jednorázové jevy, např. při zapnutí).</li><li>V 2C53P: tlačítko <b>50 %</b> ve FUNCATION posune úroveň spouštění doprostřed signálu.</li></ul><h4 class="zh">🔌 Sonda ×1 a ×10, kompenzace</h4><ul class="zul"><li>Přepínač <b>×10</b> na sondě zmenší signál desetkrát. Osciloskop pak snese desetkrát větší napětí a méně ovlivní měřený obvod. Pro výstup zesilovače a napájení používej <b>×10</b>.</li><li><b>×1</b> jen pro malé signály (milivolty) – vstup gramofonu, šum.</li><li><b>V menu kanálu musí být nastaveno totéž</b> (X1/X10) co na sondě – jinak jsou všechna čísla 10× špatně.</li><li>Sondu ×10 je třeba <b>zkompenzovat</b>: na obdélníku z generátoru šroubkem na sondě dosáhneš rovných vršků (viz Přístroje → kompenzace sondy).</li></ul><h4 class="zh">⚠ Zem – krokosvorka sondy</h4><p>Krokosvorka (černý drátek) je spojená se <b>zemí osciloskopu</b>. U 2C53P mají <b>oba kanály zem společnou</b>. Krokosvorky dávej <b>vždy jen na zem</b> měřeného přístroje (u AZS 223 na kostru, bod G nebo svorku B zátěže) – nikdy na výstup zesilovače nebo jiné napětí, jinak uděláš zkrat přes osciloskop. 2C53P měř na baterii, ne zapojený v nabíječce.</p><h4 class="zh">🔢 Automatická měření</h4><ul class="zul"><li><b>Vpp</b> – od spodní špičky po horní.</li><li><b>Vrms</b> – efektivní hodnota (u sinusovky Vpp / 2,83). Podle ní se počítá výkon.</li><li><b>Freq</b> – kmitočet, <b>Peri</b> – perioda.</li><li><b>Avg</b> – průměr = stejnosměrná složka (ofset).</li><li>Zapínají se ve FUNCATION → Measure.</li></ul><h4 class="zh">🧭 Jak začít, když nic nevidíš</h4><ol><li>Zkontroluj, že je kanál zapnutý a sonda zasunutá.</li><li>Stiskni <b>AUTO</b> – osciloskop sám nastaví rozsahy.</li><li>Když je čára mimo obrazovku, přepni vazbu na <b>AC</b> nebo zvětši V/díl.</li><li>Když obraz ujíždí, posuň úroveň spouštění do signálu (tlačítko 50 %).</li><li>Teprve pak dolaď V/díl a čas/díl tak, aby signál zabíral asi polovinu až tři čtvrtiny výšky a byly vidět 2–3 periody.</li></ol><h4 class="zh">🔊 V AZS 223</h4><ul class="zul"><li><b>Ofset</b> na výstupu: vazba DC, malý rozsah – čára má být na nule.</li><li><b>Zvlnění</b> napájení: vazba AC (jinak by 26 V utekla z obrazovky).</li><li><b>Výstupní sinusovka</b> a ořez: vazba DC, 5 V/díl, ×10.</li><li><b>Kmitání</b>: krátký čas/díl (µs), hledáš hustou vlnu.</li></ul><p><a href="#pristroje/oskol">🧰 Školení osciloskopu krok za krokem</a> · <a href="#manualy/o2c53">📟 Návod k 2C53P</a></p><p class="wsrc">📚 Zdroje: <a href="https://www.tek.com/document/primer/xyzs-oscilloscopes-primer" target="_blank" rel="noopener">XYZs of Oscilloscopes – Tektronix</a> · <a href="https://en.wikipedia.org/wiki/Oscilloscope" target="_blank" rel="noopener">Oscilloscope – Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/Test_probe" target="_blank" rel="noopener">Test probe – Wikipedia</a></p></div></details>
 <script>(function(){
 var PI=Math.PI;
 function nf(x,d){if(!isFinite(x))return'∞';var a=Math.abs(x),s=a>=100?x.toFixed(0):a>=10?x.toFixed(1):a>=1?x.toFixed(2):x.toFixed(3);s=String(parseFloat(s));return s.replace('.',',')}
@@ -352,6 +353,36 @@ code:{t:'🧮 Co znamená nápis na součástce?',custom:function(box){
    '<ol style="margin:8px 0 0;padding-left:20px"><li>Písmeno <b style="color:#d7261e">'+L+'</b> stojí na místě čárky a znamená <b>'+U[2]+'</b>.</li><li>Čte se tedy <b>'+(m[1]||'0')+','+(m[3]||'0')+' '+U[2]+'</b>.</li><li>Hodnota: <b>'+si(num*U[0],U[1])+'</b>.</li></ol>';return}
   out.innerHTML=v?'Tenhle nápis neznám. Zkus tři číslice (např. 104) nebo číslo s písmenem (např. 4k7, 4n7, M1, 2R2). Elektrolyty mají hodnotu napsanou přímo, např. 220 µF 35 V.':''}
  inp.addEventListener('input',show);box.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){inp.value=b.dataset.c;show()}});show()}},
+scope:{t:'📺 Simulovaný osciloskop – zkus si nastavit',custom:function(box){
+ var VD=[0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10],TD=[0.00001,0.00002,0.00005,0.0001,0.0002,0.0005,0.001,0.002,0.005,0.01,0.02],S={sig:0,vd:6,td:6,ac:0,trg:0},
+ SIG=[['Sinus 1 kHz, 10 Vrms (výstup při jmenovitém výkonu)',function(t){return 14.14*Math.sin(2*Math.PI*1000*t)},0],['Napájení +26 V se zvlněním 0,5 Vpp (100 Hz)',function(t){var ph=(t*100)%1;return 26-0.5*ph+0.25},26],['Výstup v klidu: ofset 20 mV + šum',function(t){return 0.02+0.004*Math.sin(2*Math.PI*37123*t)+0.003*Math.sin(2*Math.PI*91000*t+1)},0.02],['Obdélník 10 kHz, 4 Vpp (zkouška stability)',function(t){return (Math.sin(2*Math.PI*10000*t)>=0?2:-2)},0]];
+ box.innerHTML='<p class="zhlp">Vyber signál a měň V/díl, čas/díl a vazbu. Sleduj, jak se obraz změní – přesně tak se chová skutečný osciloskop.</p><div class="zp">'+SIG.map(function(x,i){return'<button type="button" data-sg="'+i+'"'+(i?'':' class="on"')+'>'+x[0]+'</button>'}).join('')+'</div>'+
+  '<label>V/díl: <span class="zv" data-o="vd"></span></label><input type="range" min="0" max="'+(VD.length-1)+'" step="1" data-k="vd" aria-label="V na dílek">'+
+  '<label>Čas/díl: <span class="zv" data-o="td"></span></label><input type="range" min="0" max="'+(TD.length-1)+'" step="1" data-k="td" aria-label="Čas na dílek">'+
+  '<label>Úroveň spouštění: <span class="zv" data-o="trg"></span></label><input type="range" min="-4" max="4" step="0.5" data-k="trg" aria-label="Úroveň spouštění">'+
+  '<div class="zp"><button type="button" data-cp="0" class="on">Vazba DC</button><button type="button" data-cp="1">Vazba AC</button><button type="button" data-auto>AUTO</button></div><div class="zo"></div><div class="zg"></div>';
+ function tdf(x){return x>=0.001?nf(x*1000)+' ms':nf(x*1e6)+' µs'}function vdf(x){return x>=1?nf(x)+' V':nf(x*1000)+' mV'}
+ function draw(){var f=SIG[S.sig][1],dc=SIG[S.sig][2],vd=VD[S.vd],td=TD[S.td],N=400,W=10*td,off=S.ac?dc:0,lvl=S.trg*vd;
+  // najdi spouštění: první vzestupný průchod úrovní
+  var t0=null;for(var i=0;i<4000;i++){var a=f(i*td/200)-off,b=f((i+1)*td/200)-off;if(a<lvl&&b>=lvl){t0=i*td/200;break}}var stable=t0!==null;if(!stable)t0=Math.random()*td*3;
+  var pts=[],mn=1e9,mx=-1e9;for(var k=0;k<=N;k++){var t=t0+W*k/N,v=f(t)-off;mn=Math.min(mn,v);mx=Math.max(mx,v);pts.push([k/N*10,Math.max(-4.3,Math.min(4.3,v/vd))])}
+  var s='<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="600" height="300" fill="#05080a" rx="6"/>';
+  for(var x=1;x<10;x++)s+='<line x1="'+x*60+'" y1="0" x2="'+x*60+'" y2="300" stroke="#2a3a40" stroke-dasharray="2 3"/>';for(var y=1;y<8;y++)s+='<line x1="0" y1="'+y*37.5+'" x2="600" y2="'+y*37.5+'" stroke="#2a3a40" stroke-dasharray="2 3"/>';
+  s+='<line x1="0" y1="150" x2="600" y2="150" stroke="#3e5a62"/><path d="'+pts.map(function(p,i){return(i?'L':'M')+(p[0]*60).toFixed(1)+' '+(150-p[1]*37.5).toFixed(1)}).join('')+'" stroke="#f2c200" stroke-width="2.5" fill="none"/>';
+  s+='<polygon points="600,'+(150-S.trg*37.5-6)+' 588,'+(150-S.trg*37.5)+' 600,'+(150-S.trg*37.5+6)+'" fill="#ff9800"/><text x="8" y="18" fill="#f2c200" font-size="14" font-family="Barlow,sans-serif">CH1 '+vdf(vd)+' '+(S.ac?'AC':'DC')+'</text><text x="200" y="18" fill="#7cfc00" font-size="14" font-family="Barlow,sans-serif">'+tdf(td)+'</text></svg>';
+  var vpp=mx-mn,msg=[];msg.push('Vpp na obrazovce: <b>'+nf(vpp)+' V</b> = '+nf(vpp/vd)+' dílků × '+vdf(vd));
+  if(mx/vd>4.3||mn/vd<-4.3)msg.push('<span class="bad">Signál přesahuje obrazovku – zvětši V/díl nebo přepni na AC.</span>');
+  else if(vpp/vd<1)msg.push('<span class="warn2">Signál je malý – zmenši V/díl, ať zabírá víc dílků.</span>');
+  if(!stable)msg.push('<span class="warn2">Obraz ujíždí – úroveň spouštění je mimo signál.</span>');
+  var per=S.sig===1?0.01:S.sig===3?0.0001:S.sig===0?0.001:0;if(per){var n=10*td/per;var pw=n<1?'méně než 1 perioda':Math.abs(n-1)<0.05?'1 perioda':n<4.95?nf(n)+' periody':nf(n)+' period';msg.push('Na šířku je vidět '+pw+(n>8?' – zkrať čas/díl':n<1?' – prodluž čas/díl':''))}
+  box.querySelector('.zo').innerHTML=msg.join('<br>');box.querySelector('.zg').innerHTML=s;
+  box.querySelector('[data-o=vd]').textContent=vdf(vd);box.querySelector('[data-o=td]').textContent=tdf(td);box.querySelector('[data-o=trg]').textContent=nf(S.trg)+' dílku';
+  box.querySelector('[data-k=vd]').value=S.vd;box.querySelector('[data-k=td]').value=S.td;box.querySelector('[data-k=trg]').value=S.trg;
+  [].forEach.call(box.querySelectorAll('[data-cp]'),function(b){b.classList.toggle('on',+b.dataset.cp===S.ac)});[].forEach.call(box.querySelectorAll('[data-sg]'),function(b){b.classList.toggle('on',+b.dataset.sg===S.sig)})}
+ function auto(){var f=SIG[S.sig][1],dc=SIG[S.sig][2];S.ac=S.sig===1?1:0;var off=S.ac?dc:0,mx=0;for(var i=0;i<2000;i++)mx=Math.max(mx,Math.abs(f(i*1e-5)-off));for(var k=0;k<VD.length;k++){if(mx/VD[k]<=3.5){S.vd=k;break}}S.td=S.sig===1?8:S.sig===3?3:S.sig===0?5:2;S.trg=0;draw()}
+ box.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;S[k]=+e.target.value;draw()});
+ box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.sg!=null){S.sig=+b.dataset.sg;draw()}if(b.dataset.cp!=null){S.ac=+b.dataset.cp;draw()}if(b.hasAttribute('data-auto'))auto()});
+ draw()}},
 db:{t:'🧮 Převod poměru na decibely',i:[['K','Poměr (druhá / první)','×',0.01,100,2,1]],p:[['2×',{K:2}],['10×',{K:10}],['½',{K:0.5}]],
  r:function(v){return'Jako poměr <b>výkonů</b>: '+nf(10*Math.log10(v.K))+' dB · jako poměr <b>napětí</b>: '+nf(20*Math.log10(v.K))+' dB'}}
 };
@@ -423,6 +454,280 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div id="tovarni" style="margin:30px 0 0">
       <h2 style="font-size:28px;margin-bottom:6px">📕 Tesla AZS 223 – Návod k údržbě (tovární)</h2>
+      <div class="mtab" role="tablist" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px">
+        <button type="button" data-mt="z" class="on">📕 Zjednodušeně</button><button type="button" data-mt="p">📝 Přepis 1:1</button><button type="button" data-mt="o">🖼 Originál (sken)</button>
+      </div>
+      <style>.mtab button{min-height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--tr);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}.mtab button.on{background:var(--tr);color:#fff}
+      .mprep{font:15px/1.55 "Courier New",Courier,monospace;background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}.mprep h1,.mprep h2,.mprep h3{font-family:Arial,sans-serif;color:#111}.mprep h1{font-size:22px;text-align:center}.mprep h2{font-size:18px;text-align:center;margin-top:26px}.mprep h3{font-size:16px;text-decoration:underline}.mprep table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}.mprep th,.mprep td{border-bottom:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top;color:#111}.mprep .pg{color:#888;text-align:center;font-size:12px;margin:18px 0;border-top:1px dashed #bbb;padding-top:4px}.mprep .ed{background:#fff6d6;border:1px solid #e0c060;padding:8px;font:13px/1.45 Arial,sans-serif}.mprep .toc td:last-child{text-align:right}</style>
+      <div data-mp="p" hidden><div class="mprep">
+<div class="ed"><b>Poznámka k přepisu:</b> doslovný přepis originálu „Návod k údržbě – Stereofonní zesilovač AZS 223“ (Tesla) podle skenů stran 1–11.
+<ul style="margin:6px 0 0">
+<li>Pravopis, čísla a označení jsou ponechány tak, jak jsou vytištěné, včetně překlepů.</li>
+<li>Znak ohmu je v originále psán jako podtržená nula (k<u>0</u>). V přepisu je jako <b>kΩ / Ω</b>.</li>
+<li>Údaje doplněné z kontextu, protože jsou na skenu oříznuté nebo nečitelné, jsou v hranatých závorkách <b>[ ]</b>.</li>
+<li>Obrázky (Obr. 1, 2, 6, 7, 8) a přílohy (Obr. 3 Schéma zapojení, Obr. 4 a 5 Deska zesilovače) zde nejsou překresleny. Jsou ve skenu originálu.</li>
+</ul></div>
+
+<h1>NÁVOD K ÚDRŽBĚ<br>STEREOFONNÍ ZESILOVAČ<br>AZS 223</h1>
+<div class="pg">— obálka —</div>
+
+<h2>STEREOFONNÍ ZESILOVAČ AZS 223</h2>
+<p style="text-align:center">NÁVOD K ÚDRŽBĚ</p>
+<p style="text-align:center">OBSAH</p>
+<table class="toc"><tbody>
+<tr><td>01.00. Úvodní část</td><td>2</td></tr>
+<tr><td>02.00. Technický popis</td><td>3</td></tr>
+<tr><td>03.00. Nastavení a kontrola</td><td>4</td></tr>
+<tr><td>04.00. Údržba přístroje, mazání</td><td>5</td></tr>
+<tr><td>05.00. Zajištění servisu</td><td>6</td></tr>
+<tr><td>06.00. Metodika nálezu závady</td><td>6</td></tr>
+<tr><td>07.00. Kontrola výrobku po opravě</td><td>7</td></tr>
+<tr><td>08.00. Elektrické díly</td><td>7</td></tr>
+<tr><td>09.00. Mechanické díly</td><td>8</td></tr>
+<tr><td>10.00. Doplňky</td><td>9</td></tr>
+</tbody></table>
+<p style="text-align:center">SEZNAM OBRÁZKŮ</p>
+<table class="toc"><tbody>
+<tr><td>Obr. 1. Stereofonní zesilovač AZS 223</td><td>2</td></tr>
+<tr><td>Obr. 2. Ovládací prvky a přípojná místa</td><td>3</td></tr>
+<tr><td>Obr. 3. Schéma zapojení</td><td>příloha</td></tr>
+<tr><td>Obr. 4. Deska zesilovače – strana součástek</td><td>příloha</td></tr>
+<tr><td>Obr. 5. Deska zesilovače – strana spojů</td><td>příloha</td></tr>
+<tr><td>Obr. 6. Deska indikátoru – strana součástek</td><td>11</td></tr>
+<tr><td>Obr. 7. Deska indikátoru – strana spojů</td><td>11</td></tr>
+<tr><td>Obr. 8. Mechanické díly</td><td>12</td></tr>
+</tbody></table>
+<div class="pg">— strana 1 —</div>
+
+<p style="text-align:center">[Obr. 1. Zesilovač AZS 223 – fotografie]</p>
+<h2>01.00. ÚVODNÍ ČÁST</h2>
+<h3>01.01. Specifikace přístroje</h3>
+<p>Přístroj je určen ke kvalitní reprodukci zvuku v bytových podmínkách. Svou koncepcí i dosahovanými parametry vyhoví jako základní článek elektroakustického řetězce pro všechny běžné modulační zdroje, včetně přehrávání digitálního záznamu na deskách CD.</p>
+<p>Zesilovač umožňuje připojení čtyř zdrojů signálů:</p>
+<p>&nbsp;&nbsp;– gramofon s magnetodynamickou vložkou<br>&nbsp;&nbsp;– tuner<br>&nbsp;&nbsp;– magnetofon<br>&nbsp;&nbsp;– další zdroj signálu (např. CD – přehrávač)</p>
+<p>Na výstup zesilovače lze připojit jeden pár reproduktorových soustav o impedanci 4 ohmy a příkonu min. 25 VA a stereofonní sluchátka o impedanci 8 – 600 ohmů. Výstupní výkon zesilovače je indikován šesti světelnými diodami.</p>
+<p>Po stránce bezpečnosti zesilovač splňuje požadavky ČSN 36 7000. Elektrické vlastnosti odpovídají TPTE – 89 – 004/87 a ČSN 36 7420, I skupina.</p>
+<h3>01.02. Hlavní technické údaje</h3>
+<table><tbody>
+<tr><td>Jmenovité napájecí napětí</td><td>220 V / 50 Hz</td></tr>
+<tr><td>Příkon</td><td>max. 120 W</td></tr>
+<tr><td>Jmenovitý výstupní výkon</td><td>2 x 25 W</td></tr>
+<tr><td>Hudební výkon</td><td>2 x 40 W</td></tr>
+<tr><td>Harmonické zkreslení (1kHz)</td><td>max. 0,2 % (25 W)<br>max. 0,1 % (15 W)<br>max. 0,3 % (0,25 W)</td></tr>
+<tr><td>Kmitočtový rozsah</td><td>30 Hz – 30 kHz v pásmu 2 dB</td></tr>
+<tr><td>Souběh zesílení</td><td>3 dB v rozsahu regulace<br>0 – 40 dB, v pásmu 250 Hz – 6,3 kHz</td></tr>
+<tr><td>Rozsah stereováhy</td><td>+ 3 dB – 20 dB</td></tr>
+<tr><td>Vstupy: magnetodynamická přenoska</td><td>5 mV / 1 kHz (47 kΩ, 150 pF)</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tuner, tape AUX/CD</td><td>0,2 V (47 k ohmů)</td></tr>
+<tr><td>Výstupy: reproduktory</td><td>2 x 25 W (Rz = 4 Ω)</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sluchátka</td><td>cca 1 V ( Rz = 75 Ω)</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tape</td><td>min. 0,2 mV/10 kΩ</td></tr>
+</tbody></table>
+<div class="pg">— strana 2 —</div>
+
+<table><tbody>
+<tr><td>Korekce: hloubky</td><td>min. –+ 10 dB (f = 100 Hz)</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;výšky</td><td>min. –+ 10 dB (f = 10 kHz)</td></tr>
+<tr><td>Odstup rušivých napětí: gramofon</td><td>– 76 dB (Rz = 1 kΩ –+ 10 %)</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ostatní vstupy</td><td>– 86 dB (Rz = 1 kΩ –+ 10 %)</td></tr>
+<tr><td>Jištění: zdroj</td><td>2 x tavná pojistka T 4 A / 250 V</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;výstupy repro</td><td>2 x tavná pojistka F 2,5 A / 250 V</td></tr>
+</tbody></table>
+<h2>02.00. TECHNICKÝ POPIS</h2>
+<h3>02.01. Ovládací prvky a přípojná místa</h3>
+<p style="text-align:center">[Obr. 2. Ovládací prvky a přípojná místa – PŘEDNÍ PANEL, ZADNÍ PANEL]</p>
+<p>1 – síťový vypínač<br>2 – světelná indikace zapnutí<br>3 – zásuvka pro stereofonní sluchátka<br>4 – vypínač reproduktorových soustav<br>5 – regulátor hloubek<br>6 – regulátor výšek<br>7 – stereováha<br>8 – tlačítko pro připojení rezervního vstupu<br>9 – tlačítko pro připojení vstupu "TUNER"</p>
+<div class="pg">— strana 3 —</div>
+
+<p>10 – tlačítko pro připojení vstupu "PHONO MG"<br>11 – přepínač "MONITOR" – vstup "TAPE"<br>12 – spínač fyziologické regulace hlasitosti<br>13 – regulátor hlasitosti<br>14 – zásuvka pro gramofon s magnetodynamickou vložkou<br>15 – zásuvka pro magnetofon<br>16 – zásuvka pro tuner<br>17 – zásuvka DIN rezervního vstupu<br>18 – zásuvka CINCH rezervního vstupu – pravý kanál<br>19 – zásuvka CINCH rezervního vstupu – levý kanál<br>20 – zásuvky pro připojení reproduktorových soustav<br>21 – zásuvky pro připojení reproduktorových soustav<br>22 – síťový kabel<br>23 – indikátor výstupního výkonu</p>
+<h3>02.02. Popis zapojení</h3>
+<p>Elektrické obvody zesilovače vycházejí z perspektivní tuzemské součástkové základny a jsou řešeny s ohledem na požadované parametry co možná jednoduše a s minimální náročností na nastavování. To umožnilo vytvořit spolehlivý přístroj srovnatelný se světovým standardem v této kategorii.</p>
+<p>Předzesilovač pro magnetodynamickou vložku je třístupňový . Jeho koncepce zaručuje nízký šum na nízkých kmitočtech díky vstupnímu tranzistoru (T1, T2) typu PNP. Předzesilovač umožňuje zpracování modulačních špiček bez zkreslení (při úrovni 100 mV/1kHz je zkreslení předzesilovače menší než 0,1 %).</p>
+<p>Ostatní vstupy jsou lineární s úrovní 200 mV a impedancí 50 kΩ. Přepínají se tlačítky S 1 – S 4. Přímo na přepínač vstupů je umístěn regulátor hlasitosti P 1. Toto zapojení má za důsledek značnou odolnost zesilovače vůči přebuzení, neboť vysoká úroveň na vstupu se upraví regulátorem hlasitosti.</p>
+<p>Za regulátorem hlasitosti následuje dvoustupňový napěťový zesilovač se zesílením asi 10 a dále regulátor stereováhy P 2, jehož průběh je vhodně korigován odpory R 59, R 63 (resp. R 60, R 64).</p>
+<p>Zpětnovazební korekce výšek a hloubek P 3 a P 4 jsou umístěny ve větvi střídavé záporné zpětné vazby výkonového zesilovače moderní koncepce, který používá diferenciální vstup a Darlingtonovy výkonové zesilovače na výstupu.</p>
+<p>Indikátor výstupního výkonu využívá integrovaný obvod A177D. Střídavé nf napětí z výstupů obou kanálů se sčítá na odporové síti, je dále usměrněno a částečně logaritmováno diodami D14, D15. Další logaritmizace průběhu indikace je dosažena způsobem zapojení vývodů IO. Deska indikátoru má vlastní usměrňovač a stabilizovaný zdroj.</p>
+<p>Napájení zesilovače je symetrické, reproduktorové soustavy jsou tedy k výstupu připojeny přímo. Jejich ochrana je realizována rychlou tavnou pojistkou (provedení F) v každém kanále. Napájecí zdroj je jištěn pomalými tavnými pojistkami (provedení T).</p>
+<h2>03.00. NASTAVENÍ A KONTROLA ZESILOVAČE</h2>
+<h3>03.01. Podmínky při nastavování</h3>
+<p>Měřicí pracoviště musí být dobře stíněno proti rušivým polím a rušení ze sítě. Síťové napětí musí mít hodnotu 220 V s tolerancí +- 1 %, harmonické zkreslení síťového napětí smí být max. 5 %. Oba výkonové výstupy zesilovače jsou zakončeny odporovou zátěží 4 ohmy. Odpory musí trvale snést jmenovitý výstupní výkon zesilovače, přičemž jejich hodnota se musí udržovat v toleranci +- 1,5 %. Vstupy pro nahrávání na magnetofon jsou zakončeny odpory 10 kΩ +- 5 %.</p>
+<p>Náhradní zátěž každého vstupu tvoří odpor 1 kΩ +- 10 %. Vstupní a výstupní zemní svorky zesilovače musí být při měření odděleny.</p>
+<h3>03.02. Měřicí přístroje</h3>
+<p>K měření lze použít běžně dostupné měřicí přístroje, které splní tyto požadavky:<br>
+– všechny měřicí přístroje musí být alespoň 5 x přesnější než výsledky, které mají být obdrženy, aby</p>
+<div class="pg">— strana 4 —</div>
+
+<p>nedošlo k chybě větší než 20 %<br>
+– zkušební kmitočty musí být v toleranci max. +- 3 % dané hodnoty<br>
+– střídavé voltmetry pro měření vstupních a výstupních veličin musí udávat efektivní hodnotu měřeného napětí s přesností alespoň +- 4 % plné hodnoty stupnice na kterémkoliv měřicím kmitočtu<br>
+– měřič harmonického zkreslení musí být schopen měření složek zkreslení v pásmu do min. 50 kHz s přesností alespoň +- 4 % z plné hodnoty stupnice. Při měření od 1 kHz výše musí umožňovat potlačení složek nižších kmitočtů (zejména 50 Hz a 100 Hz)<br>
+– měřiče cizího a rušivého napětí musí mít kmitočtové a časové charakteristiky podle ČSN 367420, čl. 129 a 130<br>
+– vstupní a výstupní impedance měřicích přístrojů musí být součástí zakočení vstupů a výstupů zesilovače.</p>
+<h3>03.03. Nastavovací a kontrolní postupy</h3>
+<p><b>03.03.01.</b> <u>Kontrola souběhu zesílení a citlivosti:</u> na vstup "AUX/CD" přiveďte signál 90 mV/1kHz. Při regulátoru hlasitosti vytočeném na maximum nastavte regulátorem vyvážení stejné výstupní napětí v obou kanálech. Totéž výstupní napětí nastavte v jednom kanálu při kmitočtu 63 Hz regulátorem hloubek a při 16 kHz regulátorem výšek. Změřte výstupní napětí druhého kanálu, smí se lišit max. o 2 dB.</p>
+<p>Kmitočet vstupního signálu nastavte na 1 kHz a jeho úroveň takovou, aby výstupní napětí zesilovače bylo 10 V. Velikost vstupního signálu nesmí přesáhnout hodnotu 200 mV (lineární vstupy) a 3,5 mV (přenoska).</p>
+<p><b>03.03.02.</b> <u>Rozsah korekcí:</u> zesilovač je nastaven podle bodu 03.03.01, vstupní signál 30 mV. Na kmitočtech 63 Hz a 16 kHz kontrolujte zdvih a pokles korekcí, který musí být nejméně +- 13 dB.</p>
+<p><b>03.03.03.</b> <u>Kontrola fyziologické regulace hlasitosti:</u> na vstup "AUX/CD" přiveďte signál 200 mV/1kHz. Regulátory hlasitosti a vyvážení nastavte na obou výstupech napětí 0,316 V. Při kmitočtu 63 Hz musí být zdvih min. 6 dB (tj. 0,63 V na 4 ohmech) a při kmitočtu 16 kHz min. 4 dB (tj. 0,5 V na 4 ohmech).<br>Tlačítko "LOUDNESS" je stlačeno.</p>
+<p><b>03.03.04.</b> <u>Měření harmonického zkreslení:</u> při vstupním signálu 200 m V/1 kHz nastavte regulátory hlasitosti a vyvážení výstupní napětí 10 V v obou kanálech. Harmonické zkreslení nesmí přesáhnout 0,2 %. Kmitočet změňte na 63 Hz a zkontrolujte, případně dostavte výstupní napětí 10 V. Harmonické zkreslení smí být max. 3 %. Při kmitočtu 16 kHz smí být max. 1 %.</p>
+<p>Na vstupy pro gramofon přiveďte signál 100 mV/1kHz. Regulátory hlasitosti a vyvážení nastavte výstupní napětí 3 V v obou kanálech. Harmonické zkreslení nesmí přesáhnout 6,6 %.</p>
+<p><b>03.03.05.</b> <u>Měření odstupu:</u> zesilovač je nastaven podle bodu 03.03.01. Odpojte generátor a na vstupy připojte náhradní zátěž. Odstup rušivých napětí musí být min. -86 dB (tj. 0,5 mV na 4 ohmech). Měřte i na ostatních lineárních vstupech. Na vstup přenosky přiveďte signál 5 mV/1kHz. Regulátory hlasitosti a vyvážení nastavte v obou kanálech výstupní napětí 10 V. Generátor odpojte, připojte náhradní zátěž a změřte odstup. Musí být nejméně - 76 dB (tj. 1,58 mV na 4 ohmech).</p>
+<p><b>03.03.06.</b> <u>Kontrola výstupního napětí pro nahrávání na magnetofon:</u> zesilovač je nastaven podle bodu 03.03.01. Výstupní napětí pro magnetofon musí být větší než 2 mV, rozdíl mezi kanály nesmí přesáhnout 2 dB.</p>
+<p><b>03.03.07.</b> <u>Nastavení indikátoru výstupního výkonu:</u> kontrolujte napájecí napětí na C 302, které má být cca 15 Vss. Citlivost indikátoru nastavte po vybuzení zesilovače na jmenovitý výkon trimrem R 304. Dioda D 23 musí být právě rozsvícena plným jasem jako diody D 18 až D 22.</p>
+<h2>04.00. ÚDRŽBA PŘÍSTROJE, MAZÁNÍ</h2>
+<p>Zesilovač navyžaduje speciální údržbu kromě případného očištění vzhledových částí. Prach odstaňujte z přední masky a krytů hadříkem navlhčeným ve vlažné vodě se saponátem.</p>
+<p>Prodlužovací hřídele potenciometrů mažte v místě průchodu maskou silikonovou vazelínou LUKOSAN M 20 pouze</p>
+<div class="pg">— strana 5 —</div>
+
+<p>v případě potřeby. Při předávkování může dojít ke vzlínání mazadla na přední panel!</p>
+<h2>05.00. ZAJIŠTĚNÍ SERVISU</h2>
+<h3>05.01. Doporučené přístroje a pomůcky</h3>
+<p>Při opravě nejsou zapotřebí žádné speciální pomůcky ani nářadí. Požadavky na běžné měřicí přístroje jsou specifikovány v kapitole 03.02. tohoto návodu k údržbě.</p>
+<h3>05.02. Bezpečnost práce</h3>
+<p>Při opravách je nutno zachovávat pravidla bezpečnosti práce dle platných vyhlášek a předpisů.</p>
+<h2>06.00. METODIKA NÁLEZU ZÁVADY</h2>
+<h3>06.01. Demontáž</h3>
+<p>Horní plechový kryt sejměte směrem dozadu po přechozím vyšroubování čtyř šroubů přístupných zespodu. Knoflíky potenciometrů jsou na hřídele pouze nasazeny, lze je stáhnout.</p>
+<p>Desky tištěných spojů lze v případě potřeby vyjmout po vyšroubování upevňovacích šroubů a rozpojení zásuvek propojovacích kabelových svazků.</p>
+<h3>06.02. Charakteristické závady a jejich odstranění</h3>
+<p>Vzhledem k běžnému zapojení zesilovače jsou zde uvedeny pouze hlavní zásady pro identifikaci vady. Přesná identifikace místa vady se provádí běžným způsobem pomocí příslušných měřicích přístrojů.</p>
+<table><thead><tr><th>Závada</th><th>Možná příčina</th><th>Odstranění</th></tr></thead><tbody>
+<tr><td>nefunguje vůbec</td><td>– vadná síťová šňůra<br>– vadný síťový vypínač<br>– studený spoj</td><td>opravit, vyměnit</td></tr>
+<tr><td>nefunguje jeden kanál</td><td>– vadný propojovací kabel<br>– závada v signálové cestě (přerušení nebo zkraty vodičů, studený spoj, vadná tlačítková souprava, vadné aktivní nebo pasivní prvky)</td><td>prověřit připojení zdrojů signálu<br>opravit, vyměnit vadný díl</td></tr>
+<tr><td>nefunguje indikátor</td><td>-vadný integrovaný obvod,<br>- závada v napájení</td><td>opravit, vyměnit vadný díl</td></tr>
+</tbody></table>
+<h3>06.03. Pokyny k opravám</h3>
+<p>Z důvodů zvýšení spolehlivosti nemá zesilovač žádné nastavovací prvky, vyjma indikátor. Při výměně tranzistorů je nutno kontrolovat, zda se nezměnily pracovní body, dostavení lze provést výměnou příslušných odporů.</p>
+<p>Při výměně tranzistorů T1, T2, T3 kontrolujte nastavení pracovních bodů symetrickou limitací při přebuzení-ořezávání půlvln signálu v obou kanálech musí začínat současně. Symetrická limitace se nastaví změnou R19, R20 (malé rozdíly nejsou na závadu). Při výměně T5, T6 není nastavení nutné.</p>
+<p>Při výměně T7, T8, T9, T10 se symetrická limitace nastavuje změnou R57, R58. Popisované úpravy jsou nutné pouze při mimořádně odlišných parametrech (h<sub>21E</sub>) náhradních tranzistorů, ve většině případů po výměně tranzistorů</p>
+<div class="pg">— strana 6 —</div>
+
+<p>zesilovač další nastavení nevyžaduje.</p>
+<p>Při výměně tavných pojistek ve zdroji nebo v koncovém stupni nesmí dojít k záměně druhu pojistky. Ve zdroji musí být zásadně používány pomalé pojistky – T –, jinak dochází k jejich přepalování, naopak na výstupu musí být rychlé pojistky – F –, jinak ochrana neplní svoji funkci a hrozí poškození zesilovače i reproduktorových soustav.</p>
+<p>Při výměně síťového izostatu je nutné připojovací vodiče před připájením zaháknout do pájecích oček a spoj převléci bužírkou.</p>
+<h2>07.00. KONTROLA VÝROBKU PO OPRAVĚ</h2>
+<p>Po každé opravě je nutno provést kontrolu správné funkce přístroje dle kapitoly 03.03.</p>
+<p>Přístroj musí po opravě splňovat technické parametry dle bodu 01.02 tohoto návodu včetně požadavků ČSN 36 7000.</p>
+<h2>08.00. ELEKTRICKÉ DÍLY</h2>
+<table><thead><tr><th>Pozice</th><th>Název</th><th>Číselný znak</th><th>Pozice</th><th>Název</th><th>Číselný znak</th></tr></thead><tbody>
+<tr><td>R1,2</td><td>odpor</td><td>TR 191 100KK</td><td>R3, 4</td><td>odpor</td><td>TR 212 1K0K</td></tr>
+<tr><td>R5,6</td><td>odpor</td><td>TR 191 220KK</td><td>R7,8</td><td>odpor</td><td>TR 212 560 RJ</td></tr>
+<tr><td>R9,10</td><td>odpor</td><td>TR 191 220KK</td><td>R11,12</td><td>odpor</td><td>TR 212 17KJ</td></tr>
+<tr><td>R15,16</td><td>odpor</td><td>TR 212 33KJ</td><td>R17,18</td><td>odpor</td><td>TR 212 33KK</td></tr>
+<tr><td>R19,20</td><td>odpor</td><td>TR 212 2K2K</td><td>R21,22</td><td>odpor</td><td>TR 191 390KJ</td></tr>
+<tr><td>R23,24</td><td>odpor</td><td>TR 212 3K3K</td><td>R25,26</td><td>odpor</td><td>TR 212 5K6K</td></tr>
+<tr><td>R27,28</td><td>odpor</td><td>TR 191 100KK</td><td>R29,30</td><td>odpor</td><td>TR 212 560RK</td></tr>
+<tr><td>R37,38</td><td>odpor</td><td>TR 191 820KK</td><td>R41,42</td><td>odpor</td><td>TR 212 33KK</td></tr>
+<tr><td>R43,44</td><td>odpor</td><td>TR 212 3K9K</td><td>R45,46</td><td>odpor</td><td>TR 212 1K0K</td></tr>
+<tr><td>R47,48</td><td>odpor</td><td>TR 212 220KK</td><td>R49,50</td><td>odpor</td><td>TR 212 22KK</td></tr>
+<tr><td>R51,52</td><td>odpor</td><td>TR 212 820RJ</td><td>R53,54</td><td>odpor</td><td>TR 212 15KK</td></tr>
+<tr><td>R55,56</td><td>odpor</td><td>TR 212 10KJ</td><td>R57,58</td><td>odpor</td><td>TR 212 5K6K</td></tr>
+<tr><td>R59,60</td><td>odpor</td><td>TR 212 120RK</td><td>R61,62</td><td>odpor</td><td>TR 212 150RK</td></tr>
+<tr><td>R63,64</td><td>odpor</td><td>TR 212 2K7K</td><td>R65,66</td><td>odpor</td><td>TR 212 1K0K</td></tr>
+<tr><td>R67,68</td><td>odpor</td><td>TR 212 5K6K</td><td>R69,70</td><td>odpor</td><td>TR 212 10KK</td></tr>
+<tr><td>R71,72</td><td>odpor</td><td>TR 212 2K2K</td><td>R73,74</td><td>odpor</td><td>TR 212 5K6K</td></tr>
+<tr><td>R75,76</td><td>odpor</td><td>TR 212 1K2J</td><td>R77,78</td><td>odpor</td><td>TR 212 10KJ</td></tr>
+<tr><td>R79,80</td><td>odpor</td><td>TR 212 22KK</td><td>R81,82</td><td>odpor</td><td>TR 212 22KK</td></tr>
+<tr><td>R83,84</td><td>odpor</td><td>TR 212 27KK</td><td>R85,86</td><td>odpor</td><td>TR 212 2K2K</td></tr>
+<tr><td>R87,88</td><td>odpor</td><td>TR 212 1K0K</td><td>R97,98</td><td>odpor</td><td>TR 214 1K0K</td></tr>
+<tr><td>R99,100</td><td>odpor</td><td>TR 214 560RK</td><td>R101,102</td><td>odpor</td><td>TR 212 22RK</td></tr>
+<tr><td></td><td></td><td></td><td>R107,108</td><td>odpor</td><td>TR 521 10RK</td></tr>
+<tr><td>R109,110</td><td>odpor</td><td>TR 214 390RK</td><td>R111,112</td><td>odpor</td><td>TR 212 120RK</td></tr>
+<tr><td></td><td></td><td></td><td>R201</td><td>odpor</td><td>TR 521 4K7K</td></tr>
+<tr><td>P1</td><td>potenciometr</td><td>TP 289 D60B<br>100K/Y + 100K/Y</td><td>P2</td><td>potenciometr</td><td>TP 169 A 25B 10K/N + 10K/N</td></tr>
+<tr><td>P3,4</td><td>potenciometr</td><td>TP 169A 25B<br>50K/N + 50K/Y</td><td>R301</td><td>odpor</td><td>TR 212 10RK</td></tr>
+<tr><td>R302</td><td>odpor</td><td>TR 191 1K5K</td><td>R303</td><td>odpor</td><td>TR 212 15KK</td></tr>
+<tr><td>R304</td><td>odpor</td><td>TP 042 10K</td><td>R305,306</td><td>potenciometr</td><td>TR 212 10KK</td></tr>
+<tr><td>R307</td><td>odpor</td><td>TR 212 1K5K</td><td>R308</td><td>potenciometr</td><td>TR 212 10KK</td></tr>
+</tbody></table>
+<div class="pg">— strana 7 —</div>
+
+<table><thead><tr><th>Pozice</th><th>Název</th><th>Číselný znak</th><th>Pozice</th><th>Název</th><th>Číselný znak</th></tr></thead><tbody>
+<tr><td>[C3],4</td><td>kondenzátor</td><td>TE 981 20µ PVC</td><td>C5,6</td><td>kondenzátor</td><td>TE 981 20µ PVC</td></tr>
+<tr><td>[C7],8</td><td>kondenzátor</td><td>TK 754 100p</td><td>C9,10</td><td>kondenzátor</td><td>TK 754 47p</td></tr>
+<tr><td>[C1]1,12</td><td>kondenzátor</td><td>TGL 5155 1u2</td><td>C13,14</td><td>kondenzátor</td><td>TC 217 10nJ</td></tr>
+<tr><td>[C1]5,16</td><td>kondenzátor</td><td>TE 981 20µ PVC</td><td>C17,18</td><td>kondenzátor</td><td>TC 215 100n</td></tr>
+<tr><td>[C1]9,20</td><td>kondenzátor</td><td>TF 009 220µ</td><td>C21,22</td><td>kondenzátor</td><td>TK 774 470p</td></tr>
+<tr><td>[C2]3,24</td><td>kondenzátor</td><td>TK 783 100n</td><td>C25,26</td><td>kondenzátor</td><td>TC 215 220n</td></tr>
+<tr><td>[C2]7,28</td><td>kondenzátor</td><td>TK 774 470p</td><td>C29,30</td><td>kondenzátor</td><td>TK 754 10p</td></tr>
+<tr><td>[C3]1,32</td><td>kondenzátor</td><td>TE 988 2µ PVC</td><td>C33.34</td><td>kondenzátor</td><td>TF 010 470µ</td></tr>
+<tr><td>[C3]5,36</td><td>kondenzátor</td><td>TC 216 47n</td><td>C37,38</td><td>kondenzátor</td><td>TGL 5155 2n2</td></tr>
+<tr><td>[C3]9,40</td><td>kondenzátor</td><td>TE 986 10µ PVC</td><td>C41,42</td><td>kondenzátor</td><td>TF 008 220µ</td></tr>
+<tr><td>[C4]3,44</td><td>kondenzátor</td><td>TF 010 470µ</td><td>C45,46</td><td>kondenzátor</td><td>TK 754 22p</td></tr>
+<tr><td>[C4]7,48</td><td>kondenzátor</td><td>TK 754 22p</td><td>C49,50</td><td>kondenzátor</td><td>TF 009 100µ</td></tr>
+<tr><td>[C5]1,52</td><td>kondenzátor</td><td>TK 783 150n</td><td>C53,54</td><td>kondenzátor</td><td>TC 937a 2000µ PVC</td></tr>
+<tr><td>[C5]5,56</td><td>kondenzátor</td><td>TC 216 47n</td><td>C57,58</td><td>kondenzátor</td><td>TC 216 47n</td></tr>
+<tr><td></td><td></td><td></td><td>C101</td><td>kondenzátor</td><td>TF 010 470µ</td></tr>
+<tr><td>[C3]01</td><td>kondenzátor</td><td>TF 010 22 µ</td><td>C302</td><td>kondenzátor</td><td>TF 009 47µ</td></tr>
+<tr><td>[C3]03</td><td>kondenzátor</td><td>TC 205 220nK</td><td>C304</td><td>kondenzátor</td><td>TE 988 1µ</td></tr>
+<tr><td>[T1],2</td><td>tranzistor</td><td>KC 309F</td><td>T3,4</td><td>tranzistor</td><td>KC 238B</td></tr>
+<tr><td>[T5],6</td><td>tranzistor</td><td>KC 237B</td><td>T7,8</td><td>tranzistor</td><td>KC 238C</td></tr>
+<tr><td>[T9],10</td><td>tranzistor</td><td>KC 308B</td><td>T11,12</td><td>tranzistor</td><td>KC 810</td></tr>
+<tr><td>[T1]3,14</td><td>tranzistor</td><td>KD 138</td><td>T15,16</td><td>tranzistor</td><td>KD 135</td></tr>
+<tr><td>[T1]7,18</td><td>tranzistor</td><td>KD 376 A</td><td>T19,20</td><td>tranzistor</td><td>KD 366A</td></tr>
+<tr><td>[D1] – 4</td><td>dioda</td><td>1N 5403</td><td>D5</td><td>dioda</td><td>LQ 1802</td></tr>
+<tr><td>[D6] – 11</td><td>dioda</td><td>1N 4002</td><td>D12</td><td>dioda</td><td>1N 4002</td></tr>
+<tr><td>[D1]3</td><td>dioda</td><td>KZ 260/15</td><td>D14,15</td><td>dioda</td><td>GA 206</td></tr>
+<tr><td>[D1]6,17</td><td>dioda</td><td>KA 206</td><td>D 18 – 23</td><td>dioda</td><td>LQ 1802</td></tr>
+<tr><td>[IO]1</td><td>integr. obvod</td><td>A 277D</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<h2>09.00 MECHANICKÉ DÍLY</h2>
+<table><thead><tr><th>Pozice</th><th>Č. obr.</th><th>Název dílu</th><th>Objednací znak</th><th>Ceníkové číslo</th><th>Poznámky</th></tr></thead><tbody>
+<tr><td>[1]</td><td>8</td><td>Zesilovač</td><td>S 10360</td><td>–</td><td>–</td></tr>
+<tr><td>[2]</td><td>8</td><td>dno s potiskem</td><td>8AA 693 020</td><td>4916 0940</td><td>ND</td></tr>
+<tr><td>[3]</td><td>8</td><td>kryt s potiskem (prov. 30)</td><td>8AA 693 018.01</td><td>49160870</td><td>ND</td></tr>
+<tr><td>[3]</td><td>8</td><td>kryt s potiskem (prov. 31)</td><td>8AA 693 018.02</td><td>4916 0880</td><td>ND</td></tr>
+<tr><td>[4]</td><td>8</td><td>maska (prov. 30)</td><td>8AA 251 065.01</td><td>4916 0910</td><td>ND</td></tr>
+<tr><td>[4]</td><td>8</td><td>maska (prov. 31)</td><td>8AA 251 065.02</td><td>4916 0920</td><td>ND</td></tr>
+<tr><td>[5]</td><td>8</td><td>knoflík úplný</td><td>8AF 243 017</td><td>4426 0350</td><td>ND</td></tr>
+<tr><td>[6]</td><td>8</td><td>konflík úplný</td><td>8AF 243 019</td><td>4916 0860</td><td>ND</td></tr>
+<tr><td>[7]</td><td>8</td><td>vložka knoflíku</td><td>8AA 242 008</td><td>4425 0330</td><td>ND</td></tr>
+<tr><td>[8]</td><td>8</td><td>prodlužovací hřídel</td><td>8AA 261 043</td><td>4916 0840</td><td>ND</td></tr>
+<tr><td>[9]</td><td>8</td><td>kroužek</td><td>89A 023 00</td><td>315 811 708 794</td><td>ND</td></tr>
+<tr><td>[12]</td><td>8</td><td>vzpěra</td><td>8AA 251 058</td><td>–</td><td>ND</td></tr>
+<tr><td>[13]</td><td>8</td><td>síťové tlačítko</td><td>8AA 242 024</td><td>4916 0800</td><td>ND</td></tr>
+<tr><td>[14]</td><td>8</td><td>tlačítko sestavené</td><td>8AF 242 002</td><td>4916 0850</td><td>ND</td></tr>
+<tr><td>[17]</td><td>8</td><td>deska diody nýtovaná</td><td>8AF 196 101</td><td>–</td><td>–</td></tr>
+<tr><td>[18]</td><td>8</td><td>opěrka tlačítka</td><td>8AA 260 056</td><td>4916 0830</td><td>ND</td></tr>
+</tbody></table>
+<div class="pg">— strana 8 —</div>
+
+<table><tbody>
+<tr><td>19</td><td>8</td><td>tlačítková souprava S8</td><td>89K 573 01</td><td>4424 0650</td><td>ND</td></tr>
+<tr><td>20</td><td>8</td><td>pohyblivá zásuvka</td><td>WK 180 26</td><td>374 512 622 026</td><td>ND</td></tr>
+<tr><td>21</td><td>8</td><td>pohyblivá zásuvka</td><td>WK 180 22</td><td>374512 622 022</td><td>ND</td></tr>
+<tr><td>22</td><td>8</td><td>třecí špalík</td><td>7AF 390 00</td><td>4420 0330</td><td>ND</td></tr>
+<tr><td>23</td><td>8</td><td>konekt. zásuvka JACK</td><td>G SMJ – 1</td><td>–</td><td>ND</td></tr>
+<tr><td>24</td><td>8</td><td>zásuvka CINCH</td><td>GW – 2</td><td>–</td><td>ND</td></tr>
+<tr><td>25</td><td>8,4</td><td>transformátor</td><td>9WN 668 78</td><td>374 211 888 078</td><td>ND</td></tr>
+<tr><td>26</td><td>8</td><td>podložka</td><td>7AA 064 449</td><td>4423 1560</td><td>ND</td></tr>
+<tr><td>27</td><td>8</td><td>tlačítková souprava 57</td><td>89K 573 11</td><td>374 428 990 004</td><td>ND</td></tr>
+<tr><td>28</td><td>8</td><td>tlačítková souprava</td><td>89K 573 10</td><td>374 428 990 045</td><td>ND</td></tr>
+<tr><td>29</td><td>4</td><td>konkt. zásuvka DIN</td><td>GM 545-4</td><td>373 513 990 025</td><td>ND</td></tr>
+<tr><td>30</td><td>4</td><td>konekt. zásuvka repro</td><td>G-G 2-3</td><td>374 512 990 023</td><td>ND</td></tr>
+<tr><td>31</td><td>4</td><td>držák pojistky</td><td>8AA 654 008</td><td>4425 0460</td><td>ND</td></tr>
+<tr><td>32</td><td>8</td><td>proužek</td><td>89A 40801</td><td>–</td><td>ND</td></tr>
+<tr><td>36</td><td>8</td><td>indikátor sestavený</td><td>S10 406</td><td>–</td><td>–</td></tr>
+<tr><td>–</td><td>–</td><td>podložka pod tranzistor</td><td>2NT 4312</td><td>4531 1480</td><td>ND</td></tr>
+<tr><td>–</td><td>–</td><td>držák diody</td><td>8AA 653 054</td><td>4916 0930</td><td>ND</td></tr>
+<tr><td>–</td><td>–</td><td>okénko indikátoru</td><td>8AA 108 004</td><td>4916 0900</td><td>ND</td></tr>
+<tr><td>–</td><td>–</td><td>sloupek</td><td>8AA 903 019</td><td>4916 0950</td><td>ND</td></tr>
+</tbody></table>
+<p>ND – náhradní díl<br>Ostatní díly lze objednat po předchozí dohodě s výrobcem.</p>
+<h2>10.00. DOPLŇKY</h2>
+<div class="pg">— strana 9 —</div>
+
+<p style="text-align:center">[Obr. 6. Deska indikátoru – strana součástek]<br>[Obr. 7. Deska indikátoru – strana spojů]</p>
+<div class="pg">— strana 10 —</div>
+<p style="text-align:center">[Obr. 8. Mechanické díly]</p>
+<div class="pg">— strana 11 —</div>
+
+<h2>Přílohy (popisky z výkresů)</h2>
+<p><b>Obr. 3. Schéma zapojení</b>, poznámka na výkresu:<br>NAPĚTÍ JSOU MĚŘENA VOLTMETREM S VNITŘNÍM ODPOREM MIN 100kΩ/V PROTI KOSTŘE V NEVYBUZENÉM STAVU<br>SKUTEČNÉ HODNOTY NAPĚTÍ SE MOHOU LIŠIT O ± 20%</p>
+<p>Legenda přepínačů na schématu: S1 PHONO ON · S2 TUNER OFF · S3 CD/AUX OFF · S4 TAPE SOURCE · S6 LOUDNES OFF · S7 SPEAKERS ON · S8 POWER OFF<br>P1 VOLUME · P2 BALANCE · P3 TREBLE · P4 BASS<br>D18 ÷ 23 LQ 1502 (VQA 34) – indikace D23 30W, D22 10W, D21 3W, D20 1W, D19 0,3W, D18 0,1W</p>
+<p><b>Obr. 4. Deska zesilovače – strana součástek</b> · <b>Obr. 5. Deska zesilovače – strana spojů</b> (výkresy, viz sken).</p>
+</div></div>
+      <div data-mp="o" hidden><p><a class="btn" style="width:auto;display:inline-flex" href="manual/AZS223_Navod_k_udrzbe_original.pdf" target="_blank" rel="noopener">⬇ Celý originál jako PDF (18 stran)</a></p><p class="note">Klepnutím na stranu ji zvětšíš.</p><figure style="margin:0 0 14px"><img src="manual/s01.jpg" alt="Návod k údržbě AZS 223 – Obálka" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">1/18 · Obálka</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s02.jpg" alt="Návod k údržbě AZS 223 – Obsah (str. 1)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">2/18 · Obsah (str. 1)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s03.jpg" alt="Návod k údržbě AZS 223 – 01 Úvodní část (str. 2)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">3/18 · 01 Úvodní část (str. 2)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s04.jpg" alt="Návod k údržbě AZS 223 – 02 Technický popis (str. 3)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">4/18 · 02 Technický popis (str. 3)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s05.jpg" alt="Návod k údržbě AZS 223 – 02.02 / 03 Nastavení (str. 4)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">5/18 · 02.02 / 03 Nastavení (str. 4)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s06.jpg" alt="Návod k údržbě AZS 223 – 03.03 Postupy, 04 Údržba (str. 5)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">6/18 · 03.03 Postupy, 04 Údržba (str. 5)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s07.jpg" alt="Návod k údržbě AZS 223 – 05–06 Servis, závady (str. 6)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">7/18 · 05–06 Servis, závady (str. 6)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s08.jpg" alt="Návod k údržbě AZS 223 – 07–08 Elektrické díly (str. 7)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">8/18 · 07–08 Elektrické díly (str. 7)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s09.jpg" alt="Návod k údržbě AZS 223 – 08 / 09 Díly (str. 8)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">9/18 · 08 / 09 Díly (str. 8)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s10.jpg" alt="Návod k údržbě AZS 223 – 09 / 10 Díly, doplňky (str. 9)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">10/18 · 09 / 10 Díly, doplňky (str. 9)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s11.jpg" alt="Návod k údržbě AZS 223 – Obr. 6, 7 Deska indikátoru (str. 10)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">11/18 · Obr. 6, 7 Deska indikátoru (str. 10)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s12.jpg" alt="Návod k údržbě AZS 223 – Obr. 8 Mechanické díly (str. 11)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">12/18 · Obr. 8 Mechanické díly (str. 11)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s13.jpg" alt="Návod k údržbě AZS 223 – Obr. 3 Schéma – levá část" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">13/18 · Obr. 3 Schéma – levá část</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s14.jpg" alt="Návod k údržbě AZS 223 – Obr. 3 Schéma – pravá část" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">14/18 · Obr. 3 Schéma – pravá část</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s15.jpg" alt="Návod k údržbě AZS 223 – Obr. 4 Deska – součástky (levá)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">15/18 · Obr. 4 Deska – součástky (levá)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s16.jpg" alt="Návod k údržbě AZS 223 – Obr. 4 Deska – součástky (pravá)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">16/18 · Obr. 4 Deska – součástky (pravá)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s17.jpg" alt="Návod k údržbě AZS 223 – Obr. 5 Deska – spoje (levá)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">17/18 · Obr. 5 Deska – spoje (levá)</figcaption></figure><figure style="margin:0 0 14px"><img src="manual/s18.jpg" alt="Návod k údržbě AZS 223 – Obr. 5 Deska – spoje (pravá)" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff" onclick="window.azsLB&&azsLB(this.src)"><figcaption style="font-size:13px;color:var(--mute)">18/18 · Obr. 5 Deska – spoje (pravá)</figcaption></figure></div>
+      <div data-mp="z">
       <p class="note" style="margin:0 0 10px">Podle originálního <b>Návodu k údržbě – Stereofonní zesilovač AZS 223</b> (Tesla). Hodnoty jsou přepsané z návodu; tam, kde návod a schéma nesouhlasí, je to napsané. Kde postup potřebuje přístroje, které nemáš, je uvedeno, jak to udělat s FNIRSI 2C53P.</p>
 
       <h3>1. Nejdůležitější: zesilovač se nenastavuje</h3>
@@ -490,6 +795,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <tr><td>IO indikátoru</td><td>A277D</td><td>text uvádí A177D, kusovník A277D</td><td>Osazen je A277D.</td></tr>
       </tbody></table></div>
       <p class="note">Ostatní hodnoty kondenzátorů v kusovníku (C19/20 220 µF, C31/32 2 µF, C33/34 470 µF, C39/40 10 µF, C41/42 220 µF, C49/50 100 µF, C101 470 µF, indikátor 22 µF / 47 µF / 1 µF) souhlasí s tím, co je v seznamu výměny.</p>
+      </div>
     </div>
     <div id="tmgrp" style="margin:30px 0 0">
       <style>.tmd{border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;margin:10px 0;background:var(--card)}.tmd>summary{font:700 18px Barlow,sans-serif;cursor:pointer;padding:6px 0}.tmd ol li{margin:6px 0}</style><h2 id="tm" style="font-size:28px;margin-bottom:6px">📏 Měření podle Tesly – krok za krokem</h2><p class="note">Postupy z kapitoly 03.03 továrního návodu (záložka 📚 Manuály) upravené pro FNIRSI 2C53P. U každého měření je tabulka na zápis a fotky.</p>
@@ -2486,6 +2792,7 @@ setTimeout(render,600);
 </script>
 <!--/PROF2-->
 
+<script>(function(){var t=document.getElementById('tovarni');if(!t)return;t.addEventListener('click',function(e){var b=e.target.closest('[data-mt]');if(!b)return;[].forEach.call(t.querySelectorAll('[data-mt]'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(t.querySelectorAll(':scope [data-mp]'),function(p){p.hidden=p.dataset.mp!==b.dataset.mt})})})();</script>
 <!--MFORM-->
 <style>
 .mf{border:2px solid var(--tr);border-radius:14px;padding:12px;margin:16px 0;background:var(--card)}
@@ -2812,16 +3119,16 @@ function enc(p){return p.split('/').map(encodeURIComponent).join('/')}
 function model(){var p=window.azsGetProf?azsGetProf():null;return p&&p.m&&p.m!=='azs223'?(p.m==='vlastni'?'vlastni':p.m):'azs223'}
 // ---- Seznam dokumentů (pevný) ----
 function lbImg(src){if(window.azsLB)azsLB(src);else open(src)}
-window.azsLibImg=lbImg;
+window.azsLibImg=lbImg;window.azsManTab=function(k){var b=document.querySelector('#tovarni [data-mt="'+k+'"]');if(b)b.click();if(window.azsGo)azsGo('tovarni')};
 function render(files){var m=model(),az=m==='azs223';
  var h='<div class="libx"><h3>📋 Seznam dokumentů</h3><table><thead><tr><th>Dokument</th><th>Originál</th><th>Přepis / zpracování</th></tr></thead><tbody>';
  if(az){
   h+='<tr><td><b>Schéma zapojení</b> (Obr. 3)</td><td><button class="b" onclick="azsLibImg(\'schema.png\')">🖼 Originál</button><button class="b" onclick="azsLibImg(\'schema2.png\')">🖼 S napětími</button></td><td><a class="b" href="#schema">🗺 Interaktivní schéma (Deska)</a></td></tr>';
   h+='<tr><td><b>Deska zesilovače</b> (Obr. 4 a 5)</td><td><button class="b" onclick="azsLibImg(\'dps_soucastky.png\')">🖼 Strana součástek</button><button class="b" onclick="azsLibImg(\'dps_spoje.png\')">🖼 Strana spojů</button></td><td><a class="b" href="#fotka">📷 Fotka desky se značkami</a></td></tr>';
-  h+='<tr><td><b>Návod k údržbě Tesla</b> (servisní manuál)</td><td>'+priv(files,'servisni-navod-original')+'</td><td>'+priv(files,'servisni-navod-prepis')+'<a class="b" href="#manualy/tovarni">📕 Výtah (níže)</a></td></tr>';
+  h+='<tr><td><b>Návod k údržbě Tesla</b> (servisní manuál)</td><td><button class="b" onclick="azsManTab(\'o\')">🖼 Sken (18 stran)</button><a class="b" href="manual/AZS223_Navod_k_udrzbe_original.pdf" target="_blank" rel="noopener">📄 PDF</a></td><td><button class="b" onclick="azsManTab(\'p\')">📝 Přepis 1:1</button><button class="b" onclick="azsManTab(\'z\')">📕 Zjednodušeně</button></td></tr>';
  }
  h+='<tr><td><b>FNIRSI 2C53P</b> – návod k osciloskopu</td><td><span class="lock">originál PDF od výrobce je v projektu Claude „Oprava AZS223“</span></td><td><a class="b" href="#manualy/o2c53">📟 Český překlad s obrázky (níže)</a></td></tr>';
- h+='</tbody></table><p class="lock" style="margin:8px 0 0">🔒 = soubor je jen ve tvém soukromém repozitáři na GitHubu, ne ve veřejné aplikaci. Otevře se jen tam, kde je nastavený klíč pro odesílání.</p></div>';
+ h+='</tbody></table><p class="lock" style="margin:8px 0 0">Do 🔒 Moje dokumenty můžeš nahrát další soubory – ty zůstanou jen ve tvém soukromém repozitáři.</p></div>';
  // ---- Moje dokumenty ----
  h+='<div class="libx"><h3>🔒 Moje dokumenty (soukromé)</h3>';
  if(!tok()||!repo()){h+='<p>Pro zobrazení a nahrávání dokumentů nastav klíč a soukromý repozitář (stejné jako pro odesílání podkladů).</p><button class="b pri" data-libset>⚙ Nastavit</button>'}
