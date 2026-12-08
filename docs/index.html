@@ -275,7 +275,7 @@ window.azsWiki=function(k){if(location.hash!=='#wiki')location.hash='wiki';if(ty
 <details class="wk" id="zak-17"><summary><span class="wkk s">dB</span>Decibel</summary><div class="wkb"><p class="zlead">Jak se počítá s poměry, které vnímá ucho.</p><h4 class="zh">🧩 Co to je</h4><p>Decibel není jednotka množství, ale <b>poměru</b> dvou hodnot v logaritmickém měřítku – tak, jak je vnímá ucho.</p><div class="wf">výkon: 10 · log<sub>10</sub>(P2/P1) &nbsp;|&nbsp; napětí: 20 · log<sub>10</sub>(U2/U1)</div><p>Dvojnásobný výkon ≈ +3 dB, dvojnásobné napětí ≈ +6 dB, desetinásobné napětí = +20 dB. Polovina = −3 dB (výkon) / −6 dB (napětí).</p><h4 class="zh">🔊 Význam v zesilovači</h4><div class="wex"><b>V AZS 223:</b> 25 W proti 12,5 W je jen +3 dB – ucho to slyší jako mírně hlasitější, ne „dvakrát tak“. Filtr na mezním kmitočtu = −3 dB.</div><div class="zc" data-calc="db"></div><p class="wsrc">📚 Zdroje: <a href="https://en.wikipedia.org/wiki/Decibel" target="_blank" rel="noopener">Decibel – Wikipedia</a></p></div></details>
 <details class="wk" id="zak-18"><summary><span class="wkk s">📐</span>Jak číst schéma</summary><div class="wkb"><p class="zlead">Mapa zesilovače: značky, čísla a spoje.</p><figure class="zfig"><svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" class="zsvg" font-family="Barlow,system-ui,sans-serif"><g transform="translate(10,10)"><line x1="0" y1="30" x2="18" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="18" y="21" width="44" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="62" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><text x="50" y="88" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">rezistor R</text><g transform="translate(150,10)"><line x1="0" y1="30" x2="34" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="34" y1="12" x2="34" y2="48" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="46" y1="12" x2="46" y2="48" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="46" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><text x="190" y="88" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">kondenzátor C</text><g transform="translate(290,10)"><line x1="0" y1="30" x2="34" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="34" y1="12" x2="34" y2="48" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M50 12 q-8 18 0 36" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="46" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="24" y="14" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">+</text></g><text x="330" y="88" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">elektrolyt (+)</text><g transform="translate(430,10)"><line x1="0" y1="30" x2="28" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><polygon points="28,14 28,46 52,30" fill="currentColor"/><line x1="54" y1="12" x2="54" y2="48" stroke="currentColor" stroke-width="4"/><line x1="54" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><text x="470" y="88" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">dioda D</text><g transform="translate(10,120)"><circle cx="40" cy="30" r="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="28" y1="16" x2="28" y2="44" stroke="currentColor" stroke-width="4"/><line x1="4" y1="30" x2="28" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="28" y1="24" x2="50" y2="8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="28" y1="36" x2="50" y2="52" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><polygon points="50,52 38,50 44,42" fill="currentColor"/></g><text x="50" y="198" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">NPN – šipka ven</text><g transform="translate(150,120)"><circle cx="40" cy="30" r="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="28" y1="16" x2="28" y2="44" stroke="currentColor" stroke-width="4"/><line x1="4" y1="30" x2="28" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="28" y1="24" x2="50" y2="8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="28" y1="36" x2="50" y2="52" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><polygon points="30,38 40,38 36,46" fill="currentColor"/></g><text x="190" y="198" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">PNP – šipka dovnitř</text><g transform="translate(290,120)"><line x1="0" y1="40" x2="18" y2="40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="18" y="31" width="44" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="62" y1="40" x2="80" y2="40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="40" y1="0" x2="40" y2="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><polygon points="34,20 46,20 40,30" fill="currentColor"/></g><text x="330" y="198" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">potenciometr P</text><g transform="translate(430,120)"><line x1="40" y1="0" x2="40" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="22" y1="30" x2="58" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="28" y1="38" x2="52" y2="38" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="35" y1="46" x2="45" y2="46" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><text x="470" y="198" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">zem (0 V)</text><g transform="translate(80,225)"><line x1="0" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="40" y1="0" x2="40" y2="60" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="30" r="5" fill="currentColor"/></g><text x="120" y="303" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">tečka = spojeno</text><g transform="translate(360,225)"><line x1="0" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="40" y1="0" x2="40" y2="60" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><text x="400" y="303" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">bez tečky = jen křížení</text></svg><figcaption>Nejčastější značky ve schématu AZS 223.</figcaption></figure><h4 class="zh">🧩 Co to je</h4><p>Schéma ukazuje, <b>co je s čím elektricky spojené</b> – ne kde to fyzicky leží. Na to je výkres desky (plošný spoj) a fotka se značkami.</p><h4 class="zh">⚙️ Jak to číst</h4><ul class="zul"><li>Každá součástka má <b>písmeno a číslo</b>: R rezistor, C kondenzátor, T tranzistor, D dioda, P potenciometr, S přepínač, F pojistka.</li><li><b>Tečka</b> na křížení čar = vodiče jsou spojené. Křížení <b>bez tečky</b> = jen se kříží, spojené nejsou.</li><li><b>Zem</b> je společný bod 0 V – všechny značky země jsou propojené.</li><li>U tranzistoru <b>šipka na emitoru</b> ukazuje směr proudu: ven = NPN, dovnitř = PNP.</li><li>Elektrolyt má označený <b>+</b> pól.</li><li>Signál se obvykle kreslí <b>zleva doprava</b> (vstup → výstup), kladné napájení nahoře, záporné dole.</li></ul><h4 class="zh">🔊 V AZS 223</h4><p>Schéma kreslí podrobně jen levý kanál, čísla pravého kanálu jsou <b>v závorce</b> – např. C39 (C40). Červené rámečky jsou klidová napětí, podle nich se měří. Pozor: jméno R15 je ve schématu dvakrát (gramo 33 kΩ a budič 2,2 kΩ).</p><p class="wsrc">📚 Zdroje: <a href="https://en.wikipedia.org/wiki/Circuit_diagram" target="_blank" rel="noopener">Circuit diagram – Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/Electronic_symbol" target="_blank" rel="noopener">Electronic symbol – Wikipedia</a></p></div></details>
 <details class="wk" id="zak-19"><summary><span class="wkk s">4k7</span>Jak číst hodnoty na součástkách</summary><div class="wkb"><p class="zlead">4k7, M1, 104, 4n7 – co to znamená.</p><h4 class="zh">🧩 Písmeno místo desetinné čárky (norma IEC 60062)</h4><p>Ve schématech Tesly a na součástkách se často píše písmeno <b>místo desetinné čárky</b>. Čárka se při tisku a kopírování může ztratit, písmeno ne.</p><div class="scroll"><table class="stack mt"><thead><tr><th>Zápis</th><th>Znamená</th></tr></thead><tbody><tr><td>2R2</td><td>2,2 Ω</td></tr><tr><td>4k7</td><td>4,7 kΩ = 4 700 Ω</td></tr><tr><td>47k</td><td>47 kΩ</td></tr><tr><td>M1</td><td>0,1 MΩ = 100 kΩ</td></tr><tr><td>1M5</td><td>1,5 MΩ</td></tr><tr><td>4n7</td><td>4,7 nF</td></tr><tr><td>47p</td><td>47 pF</td></tr></tbody></table></div><h4 class="zh">🔢 Tříčíselný kód na malých kondenzátorech</h4><p>První dvě číslice jsou hodnota, třetí <b>počet nul</b>, výsledek je v <b>pikofaradech</b>:</p><div class="wf">104 = 10 + 0000 pF = 100 000 pF = 100 nF = 0,1 µF</div><div class="scroll"><table class="stack mt"><thead><tr><th>Kód</th><th>Hodnota</th></tr></thead><tbody><tr><td>101</td><td>100 pF</td></tr><tr><td>102</td><td>1 nF</td></tr><tr><td>103</td><td>10 nF</td></tr><tr><td>104</td><td>100 nF</td></tr><tr><td>474</td><td>470 nF</td></tr><tr><td>105</td><td>1 µF</td></tr></tbody></table></div><h4 class="zh">🔋 Elektrolyty</h4><p>Hodnota je napsaná přímo (např. 220 µF 35 V). Proužek se znaménkem „−“ označuje záporný vývod. Při náhradě: stejná kapacita, napětí stejné nebo vyšší.</p><div class="zc" data-calc="code"></div><p class="wsrc">📚 Zdroje: <a href="https://en.wikipedia.org/wiki/RKM_code" target="_blank" rel="noopener">RKM code (IEC 60062) – Wikipedia</a> · <a href="https://learn.sparkfun.com/tutorials/capacitor-kit-identification-guide/capacitor-identification" target="_blank" rel="noopener">Capacitor Identification – SparkFun</a></p></div></details>
-<details class="wk" id="zak-20"><summary><span class="wkk s">⎓</span>Multimetr – základní měření</summary><div class="wkb"><p class="zlead">Jak měřit napětí, odpor, diody a proud, aby se nic nezničilo.</p><h4 class="zh">🧩 Zásada č. 1: napětí paralelně, proud v sérii</h4><ul class="zul"><li><b>Napětí</b> měříš <b>paralelně</b> – hroty přiložíš na dva body, obvod se nic nerozpojuje. Multimetr má na napětí velký vnitřní odpor.</li><li><b>Proud</b> měříš <b>v sérii</b> – obvod se musí rozpojit a proud musí téct přes multimetr. Na proud má multimetr velmi malý odpor – kdybys ho takhle přiložil paralelně, udělal bys zkrat.</li><li><b>Odpor, diody, pípák</b> měř jen na obvodu <b>bez napájení</b>.</li></ul><h4 class="zh">⚙️ Postup podle druhu měření</h4><div class="scroll"><table class="stack mt"><thead><tr><th>Co</th><th>Kabely</th><th>Kam hroty</th></tr></thead><tbody><tr><td>Napětí DC (napájení, klidová napětí)</td><td>červený V Ω, černý COM</td><td>černý na zem (0 V), červený na měřený bod</td></tr><tr><td>Odpor</td><td>V Ω + COM</td><td>bez napětí, na oba vývody</td></tr><tr><td>Dioda / přechod tranzistoru</td><td>V Ω + COM</td><td>ukáže úbytek v mV, obráceně OL</td></tr><tr><td>Pípák (propojení)</td><td>V Ω + COM</td><td>u 2C53P pípne pod 50 Ω</td></tr><tr><td>Kapacita</td><td>V Ω + COM</td><td>kondenzátor vybitý, nejlépe vypájený</td></tr><tr><td>Proud</td><td>červený do mA nebo 10A</td><td>v sérii, po měření <b>vrátit kabel do V Ω</b></td></tr></tbody></table></div><h4 class="zh">🛠 Nejčastější chyby</h4><ul class="zul"><li>Červený kabel zůstal v zdířce mA/10A a měříš napětí → zkrat, přepálená pojistka multimetru.</li><li>Měření odporu na zapnutém zesilovači → nesmyslné hodnoty, riziko poškození.</li><li>Odpor v zapojené desce je často menší než skutečný – měříš i paralelní cesty.</li><li>Na kapacitu nabitý kondenzátor → může poškodit multimetr.</li></ul><h4 class="zh">🔊 V AZS 223</h4><p>Pro opravu skoro vždy stačí <b>napětí DC</b> (klidová napětí, ofset, napájení ±26 V) a <b>test diod</b> (tranzistory, diody). Viz karty Měření, Ofset a Měření tranzistorů v aplikaci.</p><p class="wsrc">📚 Zdroje: <a href="https://www.digikey.com/es/maker/tutorials/2023/how-to-use-a-multimeter" target="_blank" rel="noopener">How to Use a Multimeter – DigiKey Maker.io</a> · <a href="https://dur.ac.uk/departments/academic/physics/labs/skills/multimeters/" target="_blank" rel="noopener">Multimeters – Durham University Physics</a> · <a href="#navod" target="_blank" rel="noopener">Návod FNIRSI 2C53P (kapitola 4.7)</a></p></div></details>
+<details class="wk" id="zak-20"><summary><span class="wkk s">⎓</span>Multimetr – základní měření</summary><div class="wkb"><p class="zlead">Jak měřit napětí, odpor, diody a proud, aby se nic nezničilo.</p><h4 class="zh">🧩 Zásada č. 1: napětí paralelně, proud v sérii</h4><ul class="zul"><li><b>Napětí</b> měříš <b>paralelně</b> – hroty přiložíš na dva body, obvod se nic nerozpojuje. Multimetr má na napětí velký vnitřní odpor.</li><li><b>Proud</b> měříš <b>v sérii</b> – obvod se musí rozpojit a proud musí téct přes multimetr. Na proud má multimetr velmi malý odpor – kdybys ho takhle přiložil paralelně, udělal bys zkrat.</li><li><b>Odpor, diody, pípák</b> měř jen na obvodu <b>bez napájení</b>.</li></ul><h4 class="zh">⚙️ Postup podle druhu měření</h4><div class="scroll"><table class="stack mt"><thead><tr><th>Co</th><th>Kabely</th><th>Kam hroty</th></tr></thead><tbody><tr><td>Napětí DC (napájení, klidová napětí)</td><td>červený V Ω, černý COM</td><td>černý na zem (0 V), červený na měřený bod</td></tr><tr><td>Odpor</td><td>V Ω + COM</td><td>bez napětí, na oba vývody</td></tr><tr><td>Dioda / přechod tranzistoru</td><td>V Ω + COM</td><td>ukáže úbytek v mV, obráceně OL</td></tr><tr><td>Pípák (propojení)</td><td>V Ω + COM</td><td>u 2C53P pípne pod 50 Ω</td></tr><tr><td>Kapacita</td><td>V Ω + COM</td><td>kondenzátor vybitý, nejlépe vypájený</td></tr><tr><td>Proud</td><td>červený do mA nebo 10A</td><td>v sérii, po měření <b>vrátit kabel do V Ω</b></td></tr></tbody></table></div><h4 class="zh">🛠 Nejčastější chyby</h4><ul class="zul"><li>Červený kabel zůstal v zdířce mA/10A a měříš napětí → zkrat, přepálená pojistka multimetru.</li><li>Měření odporu na zapnutém zesilovači → nesmyslné hodnoty, riziko poškození.</li><li>Odpor v zapojené desce je často menší než skutečný – měříš i paralelní cesty.</li><li>Na kapacitu nabitý kondenzátor → může poškodit multimetr.</li></ul><h4 class="zh">🔊 V AZS 223</h4><p>Pro opravu skoro vždy stačí <b>napětí DC</b> (klidová napětí, ofset, napájení ±26 V) a <b>test diod</b> (tranzistory, diody). Viz karty Měření, Ofset a Měření tranzistorů v aplikaci.</p><p class="wsrc">📚 Zdroje: <a href="https://www.digikey.com/es/maker/tutorials/2023/how-to-use-a-multimeter" target="_blank" rel="noopener">How to Use a Multimeter – DigiKey Maker.io</a> · <a href="https://dur.ac.uk/departments/academic/physics/labs/skills/multimeters/" target="_blank" rel="noopener">Multimeters – Durham University Physics</a> · <a href="#navod" target="_blank" rel="noopener">Návod OWON HDS25S (bod 7)</a></p></div></details>
 <details class="wk" id="zak-21"><summary><span class="wkk s">🔥</span>Pájení a odpájení</summary><div class="wkb"><p class="zlead">Jak vyměnit součástku tak, aby spoj vydržel dalších 30 let.</p><h4 class="zh">🧩 Co je dobrý spoj</h4><p>Cín se musí <b>roztéct po vývodu i po plošce</b> – dobrý spoj má hladký, mírně <b>prohnutý (konkávní)</b> povrch. Spoj, který vypadá jako kulička nebo je hrbolatý a matný, je <b>studený spoj</b> – časem přestane vést.</p><h4 class="zh">⚙️ Postup</h4><ul class="zul"><li>Mikropájka alespoň 25 W, nejlépe s regulací teploty; hrot čistý a pocínovaný.</li><li>Hrotem nahřej <b>zároveň plošku i vývod</b> a cín přidávej do spoje, ne na hrot.</li><li>Když cín jen tvoří kuličku na vývodu a nechytne plošku, je málo tepla nebo je deska špinavá – nahřej obojí a přidej cín.</li><li>Přebytečný cín odeber hrotem, odsávačkou nebo odsávací lanovkou.</li><li>Nikdy nepoužívej kyselinovou pájecí vodu ani cín s kyselinou – zničí desku.</li></ul><h4 class="zh">🔁 Odpájení</h4><p>Spoj roztav a cín odsaj <b>odsávačkou</b> (pístová pumpička) nebo nasaj <b>odsávací lanovkou</b> (měděné opletení). Na staré desce pomůže přidat trochu čerstvého cínu, pak teprve odsát. Plošky nepřehřívej – stará deska se může odlepit.</p><h4 class="zh">🛠 Při výměně kondenzátorů</h4><ul class="zul"><li>Před vypájením si vyfoť nebo poznač <b>polaritu</b> (proužek „−“).</li><li>Po zapájení zkontroluj spoj lupou a změř, že sousední cesty nejsou spojené cínem.</li><li>Výpary obsahují olovo – větrej, nejez u práce, umyj si ruce.</li></ul><p class="wsrc">📚 Zdroje: <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener">Adafruit Guide To Excellent Soldering</a> · <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering/common-problems" target="_blank" rel="noopener">Common Problems – Adafruit</a></p></div></details>
 <details class="wk" id="zak-22"><summary><span class="wkk s">⚠</span>Bezpečnost při práci na zesilovači</summary><div class="wkb"><p class="zlead">Co v AZS 223 může kousnout.</p><ul class="zul"><li><b>Síťové napětí 230 V</b> je na přívodu, vypínači S8 a primáru trafa. Při práci vždy <b>vytáhnout ze zásuvky</b> – vypnutý vypínač nestačí.</li><li><b>Filtrační kondenzátory C53/C54</b> (4700 µF) jsou nabité i po vypnutí – vybít přes rezistor (karta RC obvod: přes 1 kΩ zhruba 24 s).</li><li><b>Pouzdra koncových tranzistorů</b> jsou kolektory na ±26 V – při zapnutém přístroji na ně nesahat a nezkratovat je o chladič.</li><li>Nikdy nedávat <b>silnější pojistku</b> nebo drát.</li><li>První zapnutí po opravě raději se zátěžovými rezistory místo reproduktorů a podle Průvodce prvním oživením.</li><li>Pájka a výpary – viz karta Pájení.</li></ul><p class="wsrc">📚 Zdroje: <a href="https://en.wikipedia.org/wiki/Fuse_(electrical)" target="_blank" rel="noopener">Fuse (electrical) – Wikipedia</a> · <a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering" target="_blank" rel="noopener">Adafruit Guide To Excellent Soldering</a></p></div></details>
 <details class="wk" id="zak-23"><summary><span class="wkk s">📺</span>Osciloskop – základy práce</summary><div class="wkb"><p class="zlead">Voltmetr, který kreslí, jak se napětí mění v čase.</p><figure class="zfig"><svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" class="zsvg" font-family="Barlow,system-ui,sans-serif"><rect x="40" y="20" width="400" height="200" fill="#05080a" rx="4"/><line x1="80" y1="20" x2="80" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="120" y1="20" x2="120" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="160" y1="20" x2="160" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="200" y1="20" x2="200" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="240" y1="20" x2="240" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="280" y1="20" x2="280" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="320" y1="20" x2="320" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="360" y1="20" x2="360" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="400" y1="20" x2="400" y2="220" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="45" x2="440" y2="45" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="70" x2="440" y2="70" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="95" x2="440" y2="95" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="120" x2="440" y2="120" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="145" x2="440" y2="145" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="170" x2="440" y2="170" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="40" y1="195" x2="440" y2="195" stroke="#2a3a40" stroke-dasharray="2 3"/><path d="M40 120.0 L42 115.3 L44 110.6 L46 105.9 L48 101.3 L50 96.8 L52 92.4 L54 88.1 L56 83.9 L58 79.8 L60 75.9 L62 72.2 L64 68.7 L66 65.3 L68 62.2 L70 59.3 L72 56.7 L74 54.3 L76 52.1 L78 50.3 L80 48.7 L82 47.4 L84 46.3 L86 45.6 L88 45.1 L90 45.0 L92 45.1 L94 45.6 L96 46.3 L98 47.4 L100 48.7 L102 50.3 L104 52.1 L106 54.3 L108 56.7 L110 59.3 L112 62.2 L114 65.3 L116 68.7 L118 72.2 L120 75.9 L122 79.8 L124 83.9 L126 88.1 L128 92.4 L130 96.8 L132 101.3 L134 105.9 L136 110.6 L138 115.3 L140 120.0 L142 124.7 L144 129.4 L146 134.1 L148 138.7 L150 143.2 L152 147.6 L154 151.9 L156 156.1 L158 160.2 L160 164.1 L162 167.8 L164 171.3 L166 174.7 L168 177.8 L170 180.7 L172 183.3 L174 185.7 L176 187.9 L178 189.7 L180 191.3 L182 192.6 L184 193.7 L186 194.4 L188 194.9 L190 195.0 L192 194.9 L194 194.4 L196 193.7 L198 192.6 L200 191.3 L202 189.7 L204 187.9 L206 185.7 L208 183.3 L210 180.7 L212 177.8 L214 174.7 L216 171.3 L218 167.8 L220 164.1 L222 160.2 L224 156.1 L226 151.9 L228 147.6 L230 143.2 L232 138.7 L234 134.1 L236 129.4 L238 124.7 L240 120.0 L242 115.3 L244 110.6 L246 105.9 L248 101.3 L250 96.8 L252 92.4 L254 88.1 L256 83.9 L258 79.8 L260 75.9 L262 72.2 L264 68.7 L266 65.3 L268 62.2 L270 59.3 L272 56.7 L274 54.3 L276 52.1 L278 50.3 L280 48.7 L282 47.4 L284 46.3 L286 45.6 L288 45.1 L290 45.0 L292 45.1 L294 45.6 L296 46.3 L298 47.4 L300 48.7 L302 50.3 L304 52.1 L306 54.3 L308 56.7 L310 59.3 L312 62.2 L314 65.3 L316 68.7 L318 72.2 L320 75.9 L322 79.8 L324 83.9 L326 88.1 L328 92.4 L330 96.8 L332 101.3 L334 105.9 L336 110.6 L338 115.3 L340 120.0 L342 124.7 L344 129.4 L346 134.1 L348 138.7 L350 143.2 L352 147.6 L354 151.9 L356 156.1 L358 160.2 L360 164.1 L362 167.8 L364 171.3 L366 174.7 L368 177.8 L370 180.7 L372 183.3 L374 185.7 L376 187.9 L378 189.7 L380 191.3 L382 192.6 L384 193.7 L386 194.4 L388 194.9 L390 195.0 L392 194.9 L394 194.4 L396 193.7 L398 192.6 L400 191.3 L402 189.7 L404 187.9 L406 185.7 L408 183.3 L410 180.7 L412 177.8 L414 174.7 L416 171.3 L418 167.8 L420 164.1 L422 160.2 L424 156.1 L426 151.9 L428 147.6 L430 143.2 L432 138.7 L434 134.1 L436 129.4 L438 124.7 L440 120.0" stroke="#f2c200" stroke-width="2.5" fill="none"/><line x1="450" y1="45" x2="450" y2="195" stroke="currentColor"/><path d="M445 45h10M445 195h10" stroke="currentColor"/><text x="462" y="115" text-anchor="start" font-size="13" font-weight="400" fill="currentColor">6 dílků</text><text x="462" y="132" text-anchor="start" font-size="13" font-weight="400" fill="currentColor">= Vpp</text><line x1="40" y1="235" x2="240" y2="235" stroke="currentColor"/><path d="M40 230v10M240 230v10" stroke="currentColor"/><text x="140" y="250" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor">5 dílků = 1 perioda (T)</text><text x="30" y="24" text-anchor="end" font-size="13" font-weight="400" fill="currentColor">↑</text><text x="30" y="124" text-anchor="end" font-size="13" font-weight="400" fill="currentColor">0</text></svg><figcaption>Obrazovka je mřížka. Svisle napětí, vodorovně čas. Měří se v dílcích (čtvercích).</figcaption></figure><h4 class="zh">🧩 Co to je</h4><p>Multimetr ukáže jedno číslo. <b>Osciloskop nakreslí graf</b>: vodorovně běží <b>čas</b>, svisle je <b>napětí</b>. Uvidíš tvar signálu – jestli je to čistá sinusovka, jestli je ořezaná, jestli v ní je brum nebo kmitání. To multimetr nepozná.</p><h4 class="zh">📐 Mřížka a dílky</h4><p>Obrazovka je rozdělená na <b>dílky</b> (čtverce). Dvěma knoflíky (v 2C53P klepnutím na údaj nahoře) určuješ, kolik znamená jeden dílek:</p><ul class="zul"><li><b>V/díl</b> (citlivost, svislý rozsah) – kolik voltů je jeden dílek nahoru. Menší číslo = signál je na obrazovce vyšší.</li><li><b>čas/díl</b> (časová základna) – kolik času je jeden dílek doprava. Menší číslo = signál se „roztáhne“.</li></ul><div class="wf">Vpp = počet dílků na výšku × V/díl &nbsp;|&nbsp; perioda T = dílky na šířku × čas/díl &nbsp;|&nbsp; f = 1 / T</div><div class="wex"><b>V AZS 223:</b> na obrázku je sinusovka vysoká 6 dílků. Při 5 V/díl je to 6 × 5 = <b>30 Vpp</b>. Jedna perioda má 5 dílků; při 0,2 ms/díl je T = 1 ms, tedy <b>f = 1 kHz</b>.</div><p style="margin:8px 0"><button class="btn" style="width:auto" data-go="oscsim">🎮 Plný simulátor osciloskopu s úlohami (Přístroje) →</button></p><div class="zc" data-calc="scope"></div><h4 class="zh">⚡ Vazba DC a AC</h4><ul class="zul"><li><b>DC</b> – osciloskop ukazuje všechno, i stálé napětí. Čára se posune nahoru nebo dolů o stejnosměrnou složku. Použiješ, když tě zajímá <b>skutečné napětí</b> (ofset na výstupu, napájení).</li><li><b>AC</b> – ve vstupu je kondenzátor, který stejnosměrnou složku odřízne. Zůstane jen to, co se mění. Použiješ, když chceš vidět <b>malé kolísání na velkém napětí</b> – třeba zvlnění 0,1 V na napájení 26 V.</li><li>Na AC vazbě se velmi pomalé signály (pár Hz) zkreslí – tam použij DC.</li></ul><h4 class="zh">🎯 Spouštění (trigger) – aby obraz stál</h4><p>Osciloskop kreslí pořád dokola. Spouštění říká, <b>odkud má každé kreslení začít</b> – v okamžiku, kdy signál projde zvolenou <b>úrovní</b> (trigger level) na zvolené <b>hraně</b> (stoupající / klesající). Když je úroveň mimo signál, obraz „ujíždí“.</p><ul class="zul"><li><b>Auto</b> – kreslí, i když se spouštění nenajde (vždy něco vidíš). Pro začátek nejlepší.</li><li><b>Normal</b> – kreslí jen při splnění podmínky (obraz stojí, ale bez signálu nic neuvidíš).</li><li><b>Single</b> – zachytí jeden průběh a zastaví se (pro jednorázové jevy, např. při zapnutí).</li><li>V 2C53P: tlačítko <b>50 %</b> ve FUNCATION posune úroveň spouštění doprostřed signálu.</li></ul><h4 class="zh">🔌 Sonda ×1 a ×10, kompenzace</h4><ul class="zul"><li>Přepínač <b>×10</b> na sondě zmenší signál desetkrát. Osciloskop pak snese desetkrát větší napětí a méně ovlivní měřený obvod. Pro výstup zesilovače a napájení používej <b>×10</b>.</li><li><b>×1</b> jen pro malé signály (milivolty) – vstup gramofonu, šum.</li><li><b>V menu kanálu musí být nastaveno totéž</b> (X1/X10) co na sondě – jinak jsou všechna čísla 10× špatně.</li><li>Sondu ×10 je třeba <b>zkompenzovat</b>: na obdélníku z generátoru šroubkem na sondě dosáhneš rovných vršků (viz Přístroje → kompenzace sondy).</li></ul><h4 class="zh">⚠ Zem – krokosvorka sondy</h4><p>Krokosvorka (černý drátek) je spojená se <b>zemí osciloskopu</b>. U 2C53P mají <b>oba kanály zem společnou</b>. Krokosvorky dávej <b>vždy jen na zem</b> měřeného přístroje (u AZS 223 na kostru, bod G nebo svorku B zátěže) – nikdy na výstup zesilovače nebo jiné napětí, jinak uděláš zkrat přes osciloskop. 2C53P měř na baterii, ne zapojený v nabíječce.</p><h4 class="zh">🔢 Automatická měření</h4><ul class="zul"><li><b>Vpp</b> – od spodní špičky po horní.</li><li><b>Vrms</b> – efektivní hodnota (u sinusovky Vpp / 2,83). Podle ní se počítá výkon.</li><li><b>Freq</b> – kmitočet, <b>Peri</b> – perioda.</li><li><b>Avg</b> – průměr = stejnosměrná složka (ofset).</li><li>Zapínají se ve FUNCATION → Measure.</li></ul><h4 class="zh">🧭 Jak začít, když nic nevidíš</h4><ol><li>Zkontroluj, že je kanál zapnutý a sonda zasunutá.</li><li>Stiskni <b>AUTO</b> – osciloskop sám nastaví rozsahy.</li><li>Když je čára mimo obrazovku, přepni vazbu na <b>AC</b> nebo zvětši V/díl.</li><li>Když obraz ujíždí, posuň úroveň spouštění do signálu (tlačítko 50 %).</li><li>Teprve pak dolaď V/díl a čas/díl tak, aby signál zabíral asi polovinu až tři čtvrtiny výšky a byly vidět 2–3 periody.</li></ol><h4 class="zh">🔊 V AZS 223</h4><ul class="zul"><li><b>Ofset</b> na výstupu: vazba DC, malý rozsah – čára má být na nule.</li><li><b>Zvlnění</b> napájení: vazba AC (jinak by 26 V utekla z obrazovky).</li><li><b>Výstupní sinusovka</b> a ořez: vazba DC, 5 V/díl, ×10.</li><li><b>Kmitání</b>: krátký čas/díl (µs), hledáš hustou vlnu.</li></ul><p><a href="#pristroje/oskol">🧰 Školení osciloskopu krok za krokem</a> · <a href="#manualy/o2c53">📟 Návod k 2C53P</a></p><p class="wsrc">📚 Zdroje: <a href="https://www.tek.com/document/primer/xyzs-oscilloscopes-primer" target="_blank" rel="noopener">XYZs of Oscilloscopes – Tektronix</a> · <a href="https://en.wikipedia.org/wiki/Oscilloscope" target="_blank" rel="noopener">Oscilloscope – Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/Test_probe" target="_blank" rel="noopener">Test probe – Wikipedia</a></p></div></details>
@@ -428,7 +428,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <figure style="margin:0 0 14px"><a href="#dps_soucastky.png" class="zoom"><img src="dps_soucastky.png" alt="Deska – strana součástek (Obr. 4) s ručně doplněnými B, E, C koncových tranzistorů" width="1363" height="841" style="width:100%;max-width:900px;height:auto;border-radius:8px;border:2px solid var(--tr);background:#fff" loading="lazy"></a><figcaption class="note">Deska – strana součástek (Obr. 4). Ručně doplněno: T15 (na výkresu T17) B vlevo / E vpravo, T17 (T19) E vlevo / B vpravo, T16 (T18) E vlevo / B vpravo, T18 (T20) B vlevo / E vpravo. Ze strany spojů je to zrcadlově.</figcaption></figure>
       <figure style="margin:0 0 14px"><a href="#dps_spoje.png" class="zoom"><img src="dps_spoje.png" alt="Deska – strana spojů (Obr. 5)" width="1402" height="848" style="width:100%;max-width:900px;height:auto;border-radius:8px;border:2px solid var(--tr);background:#fff" loading="lazy"></a><figcaption class="note">Deska – strana spojů (Obr. 5) – zrcadlový pohled. Čísla tranzistorů na výkresu jsou o 2 vyšší (T17 = T15 ve schématu atd.).</figcaption></figure>
       <figure style="margin:0 0 14px"><a href="#schema" class="zoom"><img src="schema.png" alt="Původní schéma Tesla AZS 223" width="1733" height="1284" style="width:100%;max-width:900px;height:auto;border-radius:8px;border:2px solid var(--tr);background:#fff"></a><figcaption class="note">Původní schéma Tesla AZS 223 – klepni pro zvětšení. Napájení: +26 V → R101 22R → +25 V (C43) → R61 150R → +22 V (C33) → R29 680R → +16 V (C19); záporná strana totéž přes R102, R62, R30. Indikátor má vlastní usměrňovač D12 z trafa.</figcaption></figure>
-      <p style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="width:auto" data-jump="pol">Kontrola polarity po výměně ↓</button><button class="btn" style="width:auto" data-jump="zvl">Zvlnění C53/C54 – měnit? ↓</button><button class="btn" style="width:auto" data-jump="kpo">Průvodce: ofset a klidový proud ↓</button><button class="btn" style="width:auto" data-jump="poj">Pojistky ↓</button><button class="btn" style="width:auto" data-jump="ofset">Návod: měření ofsetu ↓</button><button class="btn" style="width:auto" data-jump="tdiag">Měření tranzistorů krok za krokem ↓</button><button class="btn" style="width:auto" data-jump="to3">Návod: koncové tranzistory ↓</button><button class="btn" style="width:auto" data-jump="trz">Tranzistory T1–T14 ↓</button><button class="btn" style="width:auto" data-jump="osc">Osciloskop ↓</button><button class="btn" style="width:auto" data-jump="o2c53">Návod 2C53P česky ↓</button><button class="btn" style="width:auto" data-jump="oskol">Školení osciloskopu ↓</button><button class="btn" style="width:auto" data-jump="atlas">Atlas průběhů ↓</button><button class="btn" style="width:auto" data-jump="diagL">Diagnostika L kanálu ↓</button><button class="btn" style="width:auto;border-color:var(--tr);color:var(--ink)" onclick="azsWiki()">📖 Wiki a základy</button></p>
+      <p style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="width:auto" data-jump="pol">Kontrola polarity po výměně ↓</button><button class="btn" style="width:auto" data-jump="zvl">Zvlnění C53/C54 – měnit? ↓</button><button class="btn" style="width:auto" data-jump="kpo">Průvodce: ofset a klidový proud ↓</button><button class="btn" style="width:auto" data-jump="poj">Pojistky ↓</button><button class="btn" style="width:auto" data-jump="ofset">Návod: měření ofsetu ↓</button><button class="btn" style="width:auto" data-jump="tdiag">Měření tranzistorů krok za krokem ↓</button><button class="btn" style="width:auto" data-jump="to3">Návod: koncové tranzistory ↓</button><button class="btn" style="width:auto" data-jump="trz">Tranzistory T1–T14 ↓</button><button class="btn" style="width:auto" data-jump="osc">Osciloskop ↓</button><button class="btn" style="width:auto" data-jump="o2c53">Návod OWON HDS25S česky ↓</button><button class="btn" style="width:auto" data-jump="oskol">Školení osciloskopu ↓</button><button class="btn" style="width:auto" data-jump="atlas">Atlas průběhů ↓</button><button class="btn" style="width:auto" data-jump="diagL">Diagnostika L kanálu ↓</button><button class="btn" style="width:auto;border-color:var(--tr);color:var(--ink)" onclick="azsWiki()">📖 Wiki a základy</button></p>
       <ol class="steps">
         <li><b>Bezpečně:</b> první zapnutí přes žárovku 60–100 W v sérii se sítí, <b>bez reproduktorů</b>, hlasitost na minimum, žádný signál na vstupu.</li>
         <li><b>Multimetr:</b> stejnosměrné napětí (V DC), rozsah 200 V (nebo auto). <b>Černý hrot na zem</b> – bod G na desce (vedle R201 / „G“ u výstupů), <b>červený</b> na měřený bod.</li>
@@ -1275,483 +1275,98 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 
 <div class="oc" id="o2c53" style="border:2px solid var(--tr)">
-<h3>Návod FNIRSI 2C53P česky (překlad) + firmware</h3>
-<p>Tablet se třemi přístroji v jednom: dvoukanálový osciloskop 50 MHz, digitální multimetr a generátor signálu. Přeloženo z anglického návodu dovozce Rotorama, s.r.o. Kapitoly o záruce a likvidaci jsou na konci jen shrnuté.</p>
-<blockquote>
-<p><strong>Pozor:</strong> multimetr měří až 1000 V DC / 750 V AC. Při nesprávném použití hrozí úraz elektrickým proudem. Nepoužívej přístroj v hořlavém nebo výbušném prostředí.</p>
-</blockquote>
-<h4>1. Popis přístroje</h4><style>.ofg{margin:12px 0;text-align:center}.ofg svg{width:100%;height:auto;max-width:760px;color:var(--ink)}.ofg figcaption{font-size:13px;color:var(--mute);margin-top:4px}</style><figure class="ofg"><svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" class="ofig" font-family="Barlow,system-ui,sans-serif"><rect x="170" y="70" width="420" height="300" rx="26" fill="#1d2326"/><rect x="180" y="80" width="400" height="280" rx="20" fill="none" stroke="#3a8fd0" stroke-width="5"/><rect x="200" y="98" width="360" height="210" fill="#05080a" stroke="#333"/><line x1="245" y1="118" x2="245" y2="308" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="290" y1="118" x2="290" y2="308" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="335" y1="118" x2="335" y2="308" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="380" y1="118" x2="380" y2="308" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="425" y1="118" x2="425" y2="308" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="470" y1="118" x2="470" y2="308" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="515" y1="118" x2="515" y2="308" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="200" y1="150" x2="560" y2="150" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="200" y1="181" x2="560" y2="181" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="200" y1="213" x2="560" y2="213" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="200" y1="245" x2="560" y2="245" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="200" y1="276" x2="560" y2="276" stroke="#2a3a40" stroke-dasharray="2 3"/><path d="M200.0 200.0L203.0 192.7L206.0 185.7L209.0 179.1L212.0 173.2L215.0 168.3L218.0 164.4L221.0 161.6L224.0 160.2L227.0 160.1L230.0 161.4L233.0 163.9L236.0 167.6L239.0 172.5L242.0 178.2L245.0 184.7L248.0 191.7L251.0 199.0L254.0 206.3L257.0 213.4L260.0 220.0L263.0 226.0L266.0 231.1L269.0 235.2L272.0 238.0L275.0 239.7L278.0 239.9L281.0 238.9L284.0 236.5L287.0 233.0L290.0 228.3L293.0 222.7L296.0 216.3L299.0 209.3L302.0 202.1L305.0 194.8L308.0 187.6L311.0 180.9L314.0 174.8L317.0 169.6L320.0 165.4L323.0 162.3L326.0 160.5L329.0 160.0L332.0 160.9L335.0 163.0L338.0 166.5L341.0 171.0L344.0 176.5L347.0 182.8L350.0 189.6L353.0 196.9L356.0 204.2L359.0 211.4L362.0 218.2L365.0 224.4L368.0 229.7L371.0 234.1L374.0 237.3L377.0 239.3L380.0 240.0L383.0 239.3L386.0 237.3L389.0 234.1L392.0 229.7L395.0 224.4L398.0 218.2L401.0 211.4L404.0 204.2L407.0 196.9L410.0 189.6L413.0 182.8L416.0 176.5L419.0 171.0L422.0 166.5L425.0 163.0L428.0 160.9L431.0 160.0L434.0 160.5L437.0 162.3L440.0 165.4L443.0 169.6L446.0 174.8L449.0 180.9L452.0 187.6L455.0 194.8L458.0 202.1L461.0 209.3L464.0 216.3L467.0 222.7L470.0 228.3L473.0 233.0L476.0 236.5L479.0 238.9L482.0 239.9L485.0 239.7L488.0 238.0L491.0 235.2L494.0 231.1L497.0 226.0L500.0 220.0L503.0 213.4L506.0 206.3L509.0 199.0L512.0 191.7L515.0 184.7L518.0 178.2L521.0 172.5L524.0 167.6L527.0 163.9L530.0 161.4L533.0 160.1L536.0 160.2L539.0 161.6L542.0 164.4L545.0 168.3L548.0 173.2L551.0 179.1L554.0 185.7L557.0 192.7L560.0 200.0" stroke="#f2c200" stroke-width="2.5" fill="none"/><text x="237.5" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">⌂ MENU</text><text x="332.5" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▷❚❚ RUN</text><text x="427.5" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">Ⓐ AUTO</text><text x="522.5" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▦ FUNCATION</text><rect x="274" y="48" width="32" height="24" rx="4" fill="#9aa4a8"/><rect x="384" y="48" width="32" height="24" rx="4" fill="#9aa4a8"/><rect x="480" y="56" width="44" height="16" rx="3" fill="#9aa4a8"/><text x="290" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">CH1 – kanál 1</text><text x="400" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">CH2 – kanál 2</text><text x="502" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">výstup generátoru</text><line x1="400" y1="24" x2="400" y2="46" stroke="currentColor"/><rect x="162" y="130" width="10" height="20" fill="#9aa4a8"/><line x1="160" y1="140" x2="130" y2="140" stroke="currentColor"/><text x="124" y="145" text-anchor="end" font-size="14" font-weight="600" fill="currentColor">vypínač</text><rect x="162" y="200" width="10" height="20" fill="#9aa4a8"/><line x1="160" y1="210" x2="130" y2="210" stroke="currentColor"/><text x="124" y="215" text-anchor="end" font-size="14" font-weight="600" fill="currentColor">nabíjení USB-C</text><rect x="162" y="270" width="10" height="20" fill="#9aa4a8"/><line x1="160" y1="280" x2="130" y2="280" stroke="currentColor"/><text x="124" y="285" text-anchor="end" font-size="14" font-weight="600" fill="currentColor">Reset (restart)</text><circle cx="594" cy="150" r="9" fill="#444" stroke="#9aa4a8" stroke-width="2"/><circle cx="594" cy="194" r="9" fill="#444" stroke="#9aa4a8" stroke-width="2"/><circle cx="594" cy="238" r="9" fill="#444" stroke="#9aa4a8" stroke-width="2"/><circle cx="594" cy="282" r="9" fill="#444" stroke="#9aa4a8" stroke-width="2"/><path d="M612 140 h12 v152 h-12" fill="none" stroke="currentColor"/><text x="632" y="220" text-anchor="start" font-size="14" font-weight="600" fill="currentColor">zdířky</text><text x="632" y="238" text-anchor="start" font-size="14" font-weight="600" fill="currentColor">multimetru</text><text x="380.0" y="400" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">dotyková tlačítka pod displejem</text><text x="380.0" y="458" text-anchor="middle" font-size="12" font-weight="400" fill="var(--mute)">Pořadí zdířek multimetru zkontroluj podle potisku na přístroji.</text></svg><figcaption>🖼 Přístroj zvenku – kde jsou konektory, vypínač a zdířky. Ilustrace nakreslená podle obrázků v originálním návodu výrobce.</figcaption></figure>
-<ul>
-<li><strong>Osciloskop:</strong> hardware FPGA + MCU + ADC, vzorkování 250 MS/s, šířka pásma 50 MHz. Vestavěná ochrana proti vysokému napětí, měří špičky do ±400 V. Průběhy umí zachytit, uložit a prohlížet.</li>
-<li><strong>Multimetr:</strong> 4½ místa (19 999 dílků), skutečná efektivní hodnota (True RMS). Měří napětí a proud AC/DC, kapacitu, odpor, diody, propojení (pípák) a teplotu.</li>
-<li><strong>Generátor (DDS):</strong> 12 tvarů signálu, až 10 MHz. Frekvence, amplituda a střída jdou nastavit po 1 Hz.</li>
-<li><strong>Displej a baterie:</strong> dotykový displej 4,3" (480×272), baterie 4000 mAh, výdrž až 4 hodiny.</li>
-</ul>
-<h4>3. Celkové parametry</h4>
-<div class="scroll"><table class="stack mt">
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Displej</td>
-<td>tvrzené sklo, dotykový, IPS barevný</td>
-</tr>
-<tr>
-<td>Podsvícení</td>
-<td>jas nastavitelný</td>
-</tr>
-<tr>
-<td>Napájení</td>
-<td>USB-C (5 V / 2 A)</td>
-</tr>
-<tr>
-<td>Baterie</td>
-<td>Li-ion 4000 mAh</td>
-</tr>
-<tr>
-<td>Jazyky</td>
-<td>čínština, angličtina, ruština, japonština, španělština, portugalština, němčina, korejština (<strong>čeština není</strong>)</td>
-</tr>
-<tr>
-<td>Rozměry / hmotnost</td>
-<td>asi 145 × 98 × 35 mm / 360 g</td>
-</tr>
-</tbody>
-</table></div>
-<h4>4.1 Obrazovka osciloskopu</h4><figure class="ofg"><svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" class="ofig" font-family="Barlow,system-ui,sans-serif"><rect x="60" y="30" width="640" height="400" rx="26" fill="#1d2326"/><rect x="70" y="40" width="620" height="380" rx="20" fill="none" stroke="#3a8fd0" stroke-width="5"/><rect x="100" y="70" width="560" height="290" fill="#05080a" stroke="#333"/><text x="110" y="88" text-anchor="start" font-size="13" font-weight="600" fill="#f2c200">CH1 2V X1 AC</text><text x="230" y="88" text-anchor="start" font-size="13" font-weight="600" fill="#4fc3f7">CH2 2V X1 AC</text><text x="360" y="88" text-anchor="start" font-size="13" font-weight="600" fill="#7cfc00">500nS</text><text x="440" y="88" text-anchor="start" font-size="13" font-weight="600" fill="#cfd8dc">Auto ⚡ CH1</text><text x="540" y="88" text-anchor="start" font-size="13" font-weight="600" fill="#7cfc00">∿</text><circle cx="622" cy="83" r="9" fill="#cfd8dc"/><text x="622" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#000">❚❚</text><rect x="638" y="75" width="10" height="17" fill="#2e8b57"/><line x1="170" y1="100" x2="170" y2="295" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="240" y1="100" x2="240" y2="295" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="310" y1="100" x2="310" y2="295" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="380" y1="100" x2="380" y2="295" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="450" y1="100" x2="450" y2="295" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="520" y1="100" x2="520" y2="295" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="590" y1="100" x2="590" y2="295" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="100" y1="132" x2="660" y2="132" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="100" y1="165" x2="660" y2="165" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="100" y1="198" x2="660" y2="198" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="100" y1="230" x2="660" y2="230" stroke="#2a3a40" stroke-dasharray="2 3"/><line x1="100" y1="262" x2="660" y2="262" stroke="#2a3a40" stroke-dasharray="2 3"/><path d="M100.0 187.8L104.7 180.9L109.3 174.2L114.0 167.9L118.7 162.3L123.3 157.3L128.0 153.3L132.7 150.3L137.3 148.5L142.0 147.8L146.7 148.2L151.3 149.9L156.0 152.7L160.7 156.5L165.3 161.3L170.0 166.9L174.7 173.0L179.3 179.6L184.0 186.5L188.7 193.4L193.3 200.1L198.0 206.5L202.7 212.3L207.3 217.3L212.0 221.5L216.7 224.7L221.3 226.8L226.0 227.7L230.7 227.4L235.3 226.0L240.0 223.4L244.7 219.7L249.3 215.1L254.0 209.7L258.7 203.6L263.3 197.1L268.0 190.3L272.7 183.4L277.3 176.6L282.0 170.2L286.7 164.2L291.3 159.0L296.0 154.7L300.7 151.3L305.3 149.0L310.0 147.9L314.7 147.9L319.3 149.2L324.0 151.6L328.7 155.0L333.3 159.5L338.0 164.7L342.7 170.7L347.3 177.2L352.0 184.0L356.7 190.9L361.3 197.7L366.0 204.2L370.7 210.2L375.3 215.6L380.0 220.1L384.7 223.7L389.3 226.2L394.0 227.5L398.7 227.7L403.3 226.6L408.0 224.5L412.7 221.2L417.3 216.9L422.0 211.8L426.7 205.9L431.3 199.5L436.0 192.8L440.7 185.9L445.3 179.0L450.0 172.4L454.7 166.3L459.3 160.8L464.0 156.1L468.7 152.4L473.3 149.7L478.0 148.1L482.7 147.8L487.3 148.6L492.0 150.6L496.7 153.6L501.3 157.7L506.0 162.7L510.7 168.5L515.3 174.8L520.0 181.5L524.7 188.4L529.3 195.2L534.0 201.9L538.7 208.1L543.3 213.7L548.0 218.6L552.7 222.5L557.3 225.4L562.0 227.2L566.7 227.8L571.3 227.2L576.0 225.4L580.7 222.5L585.3 218.6L590.0 213.7L594.7 208.1L599.3 201.9L604.0 195.2L608.7 188.4L613.3 181.5L618.0 174.8L622.7 168.5L627.3 162.7L632.0 157.7L636.7 153.6L641.3 150.6L646.0 148.6L650.7 147.8L655.3 148.1L660.0 149.7" stroke="#f2c200" stroke-width="2.5" fill="none"/><line x1="100" y1="246.25" x2="660" y2="246.25" stroke="#4fc3f7" stroke-width="2"/><line x1="160" y1="158.5" x2="600" y2="158.5" stroke="#b388ff" stroke-dasharray="6 4"/><polygon points="100,181.75 110,187.75 100,193.75" fill="#f2c200"/><polygon points="100,240.25 110,246.25 100,252.25" fill="#4fc3f7"/><polygon points="660,172.0 650,178.0 660,184.0" fill="#ff9800"/><polygon points="373.0,100 387.0,100 380.0,110" fill="#ff9800"/><text x="110.0" y="330" text-anchor="start" font-size="12" font-weight="600" fill="#f2c200">Freq 1,00kHz</text><text x="245.0" y="330" text-anchor="start" font-size="12" font-weight="600" fill="#f2c200">Vp-p 5,03V</text><text x="380.0" y="330" text-anchor="start" font-size="12" font-weight="600" fill="#f2c200">Duty+ 50%</text><text x="515.0" y="330" text-anchor="start" font-size="12" font-weight="600" fill="#f2c200">Vrms 1,77V</text><text x="110" y="348" text-anchor="start" font-size="11" font-weight="400" fill="#8fa3aa">… další naměřené hodnoty (nabídka Measure)</text><text x="155.0" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">⌂ MENU</text><text x="305.0" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▷❚❚ RUN</text><text x="455.0" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">Ⓐ AUTO</text><text x="605.0" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▦ FUNCATION</text><circle cx="140" cy="56" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="140" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text><circle cx="260" cy="56" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="260" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text><circle cx="385" cy="56" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="385" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><circle cx="470" cy="56" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="470" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text><circle cx="550" cy="56" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="550" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text><circle cx="622" cy="56" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="622" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">6</text><circle cx="684" cy="83" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="684" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">7</text><circle cx="78" cy="187.75" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="78" y="192.75" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">8</text><circle cx="404.0" cy="114" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="404.0" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">9</text><circle cx="78" cy="246.25" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="78" y="251.25" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">10</text><circle cx="682" cy="178.0" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="682" y="183.0" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">11</text><circle cx="620" cy="142.5" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="620" y="147.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">12</text><circle cx="211.0" cy="396" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="211.0" y="401" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">13</text><circle cx="361.0" cy="396" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="361.0" y="401" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">14</text><circle cx="511.0" cy="396" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="511.0" y="401" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">15</text><circle cx="661.0" cy="396" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="661.0" y="401" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">16</text><text x="380.0" y="462" text-anchor="middle" font-size="12.5" font-weight="400" fill="var(--ink)">1 kanál 1 · 2 kanál 2 · 3 časová základna · 4 spouštění · 5 generátor · 6 běh/pauza · 7 baterie · </text><text x="380.0" y="482" text-anchor="middle" font-size="12.5" font-weight="400" fill="var(--ink)">8 průběh CH1 · 9 poloha spouštění · 10 průběh CH2 · 11 úroveň spouštění · 12 kurzory · 13–16 tlačítka</text></svg><figcaption>🖼 Obrazovka osciloskopu – čísla odpovídají seznamu v kapitole 4.1. Ilustrace nakreslená podle obrázků v originálním návodu výrobce.</figcaption></figure>
-<ol>
-<li><strong>Nastavení kanálu 1:</strong> zapnutí/vypnutí, citlivost (V/díl), útlum sondy, vazba AC/DC a omezení pásma na 20 MHz.</li>
-<li><strong>Nastavení kanálu 2:</strong> totéž co kanál 1.</li>
-<li><strong>Časová základna:</strong> kolik času představuje jeden velký čtverec na šířku. Podle ní se řídí vzorkovací rychlost.</li>
-<li><strong>Nastavení spouštění (trigger):</strong> režim, hrana a kanál.</li>
-<li><strong>Ukazatel generátoru:</strong> když svítí, generátor běží; když je šedý, generátor je vypnutý.</li>
-<li><strong>Run/Pause:</strong> klepnutím pustíš nebo zastavíš obraz.</li>
-<li><strong>Ukazatel baterie.</strong></li>
-<li><strong>Průběh kanálu 1.</strong></li>
-<li><strong>Šipka polohy spouštění (X):</strong> místo, kde přístroj začíná kreslit.</li>
-<li><strong>Průběh kanálu 2.</strong></li>
-<li><strong>Značka úrovně spouštění:</strong> napěťový práh, při kterém se začíná kreslit.</li>
-<li><strong>Kurzory.</strong></li>
-<li><strong>MENU:</strong> dotykové/fyzické tlačítko „domů“.</li>
-<li><strong>RUN:</strong> tlačítko běh/stop.</li>
-<li><strong>AUTO:</strong> automatické nastavení obrazu.</li>
-<li><strong>FUNCTION:</strong> nabídka funkcí (na přístroji je napsáno „FUNCATION“).</li>
+<h3>Návod OWON HDS25S česky (překlad)</h3>
+<p>Ruční přístroj 3 v 1: dvoukanálový osciloskop 25 MHz, multimetr True RMS (20 000 dílků) a generátor signálu. Přeloženo a zkráceno z anglického návodu výrobce (HDS20 series, verze V1.0.0, listopad 2024). Originál: <a href="https://www.owon.com.hk/download" target="_blank" rel="noopener">owon.com.hk/download</a>.</p>
+
+<details open><summary><b>1. Bezpečnost – přečti jako první</b></summary><ul>
+<li><b>Oba kanály nejsou izolované – mají společnou zem.</b> Krokosvorky obou sond musí být na stejném místě (zemi). Na dvou místech s různým napětím by udělaly zkrat přes osciloskop.</li>
+<li>Když je přístroj na nabíječce nebo připojený k PC v zásuvce, <b>neměř síťové napětí</b> (230 V).</li>
+<li>Nad 42 V špičky (30 V rms) používej jen sondy a kabely s pořádnou izolací a nesahej na kovové části BNC a banánků. Na vstupy nikdy víc než 400 V.</li>
+<li>Prsty drž za ochranným límcem sondy.</li>
+<li><b>Do výstupu GEN Out nikdy nic nepouštěj</b> (napětí, proud, signál) – shoří.</li>
+<li>Nepoužívej ve vlhku ani v hořlavém prostředí; přístroj s poškozením nech zkontrolovat.</li>
+</ul></details>
+
+<details><summary><b>2. Po vybalení</b></summary><p>Zkontroluj obal a přístroj (poškození dopravou), příslušenství: USB kabel, 1 sonda, kabel BNC–krokosvorky (pro generátor), kabely multimetru (červený a černý), návod, šroubováček na kompenzaci sondy. Baterie nemusí být nabitá – nabij před prvním použitím (≥ 4,5 h).</p></details>
+
+<details><summary><b>3. Ovládání a obrazovka</b></summary>
+<p><b>Nahoře:</b> CH1, CH2 (vstupy osciloskopu), <b>GEN Out</b> (výstup generátoru). <b>Bok:</b> kompenzace sondy (obdélník 3,3 Vpp / 1 kHz), USB-C (nabíjení / PC), stojánek.</p>
+<table class="mt"><tr><th>Tlačítko</th><th>Funkce</th></tr>
+<tr><td>F1–F4</td><td>volby menu na spodku obrazovky</td></tr>
+<tr><td>Mode</td><td>přepíná osciloskop / multimetr / generátor</td></tr>
+<tr><td>CH1/2</td><td>vybere kanál (pak šipky ▲▼ = V/díl, ◀▶ = poloha)</td></tr>
+<tr><td>HOR</td><td>čas/díl (◀▶) a vodorovná poloha</td></tr>
+<tr><td>Trig/△</td><td>menu triggeru; ▲▼ = úroveň triggeru (v multimetru = relativní měření)</td></tr>
+<tr><td>Measure/Range</td><td>měření (osciloskop) / rozsah (multimetr)</td></tr>
+<tr><td>Auto</td><td>automatické nastavení (osciloskop) / automatický rozsah (multimetr)</td></tr>
+<tr><td>▶/❚❚</td><td>Run/Stop (osciloskop) / Hold (multimetr) / <b>zapnout–vypnout výstup generátoru</b></td></tr>
+<tr><td>Save</td><td>ukládání nastavení, průběhů, snímků</td></tr>
+<tr><td>System</td><td>nastavení přístroje</td></tr>
+<tr><td>↩</td><td>o úroveň zpět / zavřít menu</td></tr>
+<tr><td>⏻</td><td>zapnutí / vypnutí</td></tr></table>
+<p><b>Obrazovka osciloskopu:</b> vlevo nahoře stav (Auto / Trig / Ready / Scan / Stop), čas/díl, pozice triggeru; vpravo baterie; dole V/díl kanálů a vazba (<b>—</b> DC, <b>～</b> AC, ⏚ GND), vzorkování a údaj triggeru (hrana, kanál, vazba, úroveň). Šipky vlevo u průběhu = nula daného kanálu.</p></details>
+
+<details><summary><b>4. První zapnutí a kontrola</b></summary><ol>
+<li>Zapni ⏻ (cvakne relé, proběhne autotest).</li>
+<li><b>Pozor: z výroby je sonda v menu nastavená na 10X.</b> Přepínač na sondě dej taky na 10X (musí se shodovat!).</li>
+<li>Sondu nasaď na CH1 (zarovnej, zasuň, otoč doprava). Hrot na <b>čtvercový</b> kontakt kompenzace (signál), krokosvorku na <b>kulatý</b> (zem).</li>
+<li>Zmáčkni <b>Auto</b> → uvidíš obdélník 1 kHz / 3,3 Vpp. Totéž zopakuj na CH2.</li>
 </ol>
-<h4>4.2 Nabídka osciloskopu (FUNCTION)</h4>
-<div class="scroll"><table class="stack mt">
-<thead>
-<tr>
-<th>Položka</th>
-<th>Význam</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Measure</td>
-<td>měření – vybereš, které hodnoty se zobrazují</td>
-</tr>
-<tr>
-<td>Save</td>
-<td>uloží snímek obrazovky jako BMP do složky „Screenshot file“; po uložení se ukáže jeho název</td>
-</tr>
-<tr>
-<td>Cursor</td>
-<td>kurzory X1–X2 (čas) a Y1–Y2 (napětí)</td>
-</tr>
-<tr>
-<td>Calculation</td>
-<td>matematika: 1+2, 1−2, 1×2, 1/2, FFT, −1, −2, |1|, |2|</td>
-</tr>
-<tr>
-<td>Afterglow</td>
-<td>dosvit stopy: 1 s nebo trvale</td>
-</tr>
-<tr>
-<td>X-Y</td>
-<td>režim X-Y; měření, kurzory, matematika ani dosvit v něm nefungují</td>
-</tr>
-<tr>
-<td>Correction</td>
-<td>kalibrace: <strong>odpoj všechny sondy</strong>, pak ji spusť</td>
-</tr>
-<tr>
-<td>Image</td>
-<td>prohlížení uložených snímků</td>
-</tr>
-<tr>
-<td>50%</td>
-<td>automaticky nastaví posun a úroveň spouštění na správné místo</td>
-</tr>
-<tr>
-<td>Micro</td>
-<td>přepíná jemné a hrubé posouvání průběhů</td>
-</tr>
-</tbody>
-</table></div>
-<h4>4.3 Parametry osciloskopu</h4>
-<div class="scroll"><table class="stack mt">
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Kanály</td>
-<td>2</td>
-</tr>
-<tr>
-<td>Šířka pásma</td>
-<td>50 MHz (omezení na 20 MHz jde zapnout)</td>
-</tr>
-<tr>
-<td>Vzorkování</td>
-<td>250 MS/s v reálném čase</td>
-</tr>
-<tr>
-<td>Paměť</td>
-<td>až 64 kB</td>
-</tr>
-<tr>
-<td>Časová základna</td>
-<td>10 ns/díl – 10 s/díl</td>
-</tr>
-<tr>
-<td>Citlivost</td>
-<td>10 mV/díl – 10 V/díl</td>
-</tr>
-<tr>
-<td>Režimy zobrazení</td>
-<td>YT, XY, rolování (scroll)</td>
-</tr>
-<tr>
-<td>Rozlišení</td>
-<td>8 bitů</td>
-</tr>
-<tr>
-<td>Vstupní impedance</td>
-<td>1 MΩ</td>
-</tr>
-<tr>
-<td>Útlum sondy</td>
-<td>1× / 10×</td>
-</tr>
-<tr>
-<td>Vazba</td>
-<td>AC / DC</td>
-</tr>
-<tr>
-<td>Spouštění</td>
-<td>vzestupná / sestupná hrana; režim Auto / Normal / Single; úroveň ±8 dílků</td>
-</tr>
-<tr>
-<td>Maximální špičkové napětí</td>
-<td>±400 V</td>
-</tr>
-<tr>
-<td>Úložiště</td>
-<td>13 MB</td>
-</tr>
-<tr>
-<td>Měřené veličiny</td>
-<td>perioda, frekvence, špička–špička (Vpp), maximum, minimum, průměr, efektivní hodnota (RMS), amplituda, střída, šířka impulzu</td>
-</tr>
-</tbody>
-</table></div>
-<h4>4.4 Generátor signálu</h4><figure class="ofg"><svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" class="ofig" font-family="Barlow,system-ui,sans-serif"><rect x="60" y="20" width="640" height="390" rx="26" fill="#1d2326"/><rect x="70" y="30" width="620" height="370" rx="20" fill="none" stroke="#3a8fd0" stroke-width="5"/><rect x="100" y="60" width="560" height="280" fill="#05080a" stroke="#333"/><text x="340.0" y="82" text-anchor="middle" font-size="16" font-weight="600" fill="#4fc3f7">Signal Source</text><rect x="112" y="96" width="122" height="88" fill="#0d47a1" stroke="#4fc3f7"/><path d="M120.0 134.0L120.9 132.8L121.8 131.7L122.7 130.6L123.5 129.4L124.4 128.3L125.3 127.2L126.2 126.1L127.1 125.1L128.0 124.0L128.8 123.0L129.7 122.0L130.6 121.1L131.5 120.2L132.4 119.3L133.2 118.4L134.1 117.7L135.0 116.9L135.9 116.2L136.8 115.5L137.7 114.9L138.6 114.4L139.4 113.9L140.3 113.5L141.2 113.1L142.1 112.7L143.0 112.5L143.8 112.3L144.7 112.1L145.6 112.0L146.5 112.0L147.4 112.0L148.3 112.1L149.2 112.3L150.0 112.5L150.9 112.7L151.8 113.1L152.7 113.5L153.6 113.9L154.4 114.4L155.3 114.9L156.2 115.5L157.1 116.2L158.0 116.9L158.9 117.7L159.8 118.4L160.6 119.3L161.5 120.2L162.4 121.1L163.3 122.0L164.2 123.0L165.1 124.0L165.9 125.1L166.8 126.1L167.7 127.2L168.6 128.3L169.5 129.4L170.3 130.6L171.2 131.7L172.1 132.8L173.0 134.0L173.9 135.2L174.8 136.3L175.7 137.4L176.5 138.6L177.4 139.7L178.3 140.8L179.2 141.9L180.1 142.9L180.9 144.0L181.8 145.0L182.7 146.0L183.6 146.9L184.5 147.8L185.4 148.7L186.2 149.6L187.1 150.3L188.0 151.1L188.9 151.8L189.8 152.5L190.7 153.1L191.6 153.6L192.4 154.1L193.3 154.5L194.2 154.9L195.1 155.3L196.0 155.5L196.8 155.7L197.7 155.9L198.6 156.0L199.5 156.0L200.4 156.0L201.3 155.9L202.2 155.7L203.0 155.5L203.9 155.3L204.8 154.9L205.7 154.5L206.6 154.1L207.4 153.6L208.3 153.1L209.2 152.5L210.1 151.8L211.0 151.1L211.9 150.3L212.8 149.6L213.6 148.7L214.5 147.8L215.4 146.9L216.3 146.0L217.2 145.0L218.1 144.0L218.9 142.9L219.8 141.9L220.7 140.8L221.6 139.7L222.5 138.6L223.3 137.4L224.2 136.3L225.1 135.2L226.0 134.0" stroke="#7cfc00" stroke-width="2.5" fill="none"/><text x="173" y="178" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">Sine Wave</text><rect x="242" y="96" width="122" height="88" fill="#0b1418" stroke="#4fc3f7"/><path d="M250 154 h20 v-40 h30 v40 h30 v-40 h26" stroke="#7cfc00" stroke-width="2.5" fill="none"/><text x="303" y="178" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">Square Wave</text><rect x="112" y="196" width="122" height="88" fill="#0b1418" stroke="#4fc3f7"/><path d="M120 254 l25 -40 l0 0 l25 40 l25 -40 l25 40" stroke="#7cfc00" stroke-width="2.5" fill="none"/><text x="173" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">Sawtooth wave</text><rect x="242" y="196" width="122" height="88" fill="#0b1418" stroke="#4fc3f7"/><path d="M250 254 q25 -70 50 0 q25 -70 50 0" stroke="#7cfc00" stroke-width="2.5" fill="none"/><text x="303" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">Half-wave</text><text x="180" y="326" text-anchor="middle" font-size="16" font-weight="400" fill="#cfd8dc">‹  • • •  ›</text><rect x="385" y="100" width="250" height="26" fill="#0b1418" stroke="#4fc3f7"/><text x="391" y="118" text-anchor="start" font-size="12" font-weight="400" fill="#8fa3aa">Frequency</text><text x="629" y="119" text-anchor="end" font-size="15" font-weight="700" fill="#4fc3f7">1 000 Hz</text><rect x="385" y="134" width="250" height="26" fill="#0b1418" stroke="#4fc3f7"/><text x="391" y="152" text-anchor="start" font-size="12" font-weight="400" fill="#8fa3aa">Amplitude</text><text x="629" y="153" text-anchor="end" font-size="15" font-weight="700" fill="#4fc3f7">1.0 V</text><rect x="385" y="168" width="250" height="26" fill="#0b1418" stroke="#4fc3f7"/><text x="391" y="186" text-anchor="start" font-size="12" font-weight="400" fill="#8fa3aa">Duty Cycle</text><text x="629" y="187" text-anchor="end" font-size="15" font-weight="700" fill="#4fc3f7">50 %</text><rect x="385" y="210" width="78" height="25" rx="3" fill="#1c2a30"/><text x="424" y="228" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">1</text><rect x="469" y="210" width="78" height="25" rx="3" fill="#1c2a30"/><text x="508" y="228" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">2</text><rect x="553" y="210" width="78" height="25" rx="3" fill="#1c2a30"/><text x="592" y="228" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">3</text><rect x="385" y="240" width="78" height="25" rx="3" fill="#1c2a30"/><text x="424" y="258" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">4</text><rect x="469" y="240" width="78" height="25" rx="3" fill="#1c2a30"/><text x="508" y="258" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">5</text><rect x="553" y="240" width="78" height="25" rx="3" fill="#1c2a30"/><text x="592" y="258" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">6</text><rect x="385" y="270" width="78" height="25" rx="3" fill="#1c2a30"/><text x="424" y="288" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">7</text><rect x="469" y="270" width="78" height="25" rx="3" fill="#1c2a30"/><text x="508" y="288" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">8</text><rect x="553" y="270" width="78" height="25" rx="3" fill="#1c2a30"/><text x="592" y="288" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">9</text><rect x="385" y="300" width="78" height="25" rx="3" fill="#1c2a30"/><text x="424" y="318" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">⌫</text><rect x="469" y="300" width="78" height="25" rx="3" fill="#1c2a30"/><text x="508" y="318" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">0</text><rect x="553" y="300" width="78" height="25" rx="3" fill="#1c2a30"/><text x="592" y="318" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">OK</text><circle cx="640" cy="76" r="9" fill="#cfd8dc"/><text x="640" y="81" text-anchor="middle" font-size="10" font-weight="400" fill="#000">▶</text><text x="155.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">⌂ MENU</text><text x="305.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▷❚❚ RUN</text><text x="455.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">Ⓐ AUTO</text><text x="605.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▦ FUNCATION</text><circle cx="130" cy="90" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="130" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text><circle cx="140" cy="320" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="140" y="325" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text><circle cx="640" cy="46" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="640" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><circle cx="369" cy="113" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="369" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text><circle cx="369" cy="147" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="369" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text><circle cx="369" cy="181" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="369" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">6</text><circle cx="369" cy="260" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="369" y="265" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">7</text><text x="380.0" y="436" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor">1 tvar signálu (12 druhů) · 2 další stránka tvarů · 3 zapnout/vypnout výstup · 4 frekvence</text><text x="380.0" y="456" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor">5 amplituda (0,1–3,0 V) · 6 střída · 7 klávesnice – hodnotu potvrď OK</text></svg><figcaption>🖼 Obrazovka generátoru signálu. Ilustrace nakreslená podle obrázků v originálním návodu výrobce.</figcaption></figure>
-<ol>
-<li><strong>Volba tvaru:</strong> 12 tvarů – sinus, obdélník, pila, půlvlna, dvoucestná vlna, kladný schod, záporný schod, stejnosměrné napětí, exponenciální náběh, exponenciální doběh, vícetónový signál a synchronizační impulz.</li>
-<li><strong>Stránkování:</strong> tlačítky [Previous] a [Next] listuješ mezi dalšími tvary.</li>
-<li><strong>Run/Pause:</strong> zapne nebo zastaví výstup signálu.</li>
-<li><strong>Frequency (frekvence):</strong> zadáš ji číslem, nejvýš 10 000 000 Hz. Platit začne až po klepnutí na <strong>[Confirm]</strong>.</li>
-<li><strong>Amplitude (amplituda):</strong> zadáš ji číslem, nejvýš 3,0 V, a potvrdíš <strong>[Confirm]</strong>. Jde nastavit i posuvníkem vpravo.</li>
-<li><strong>Duty cycle (střída):</strong> 0–100 %, potvrzuje se <strong>[Confirm]</strong>. Jde nastavit i posuvníkem.</li>
-<li><strong>Oblast pro zadání čísla:</strong> klepni na Frequency, Amplitude nebo Duty cycle, napiš hodnotu a potvrď [Confirm].</li>
-</ol>
-<h4>4.5 Parametry generátoru</h4>
-<div class="scroll"><table class="stack mt">
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximální frekvence</td>
-<td>sinus 10 MHz, ostatní tvary 5 MHz</td>
-</tr>
-<tr>
-<td>Rozsah frekvence</td>
-<td>0–10 MHz</td>
-</tr>
-<tr>
-<td>Amplituda</td>
-<td>0,1–3,0 V</td>
-</tr>
-<tr>
-<td>Střída obdélníku</td>
-<td>0–100 %</td>
-</tr>
-</tbody>
-</table></div>
-<h4>4.6 Obrazovka multimetru</h4><figure class="ofg"><svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" class="ofig" font-family="Barlow,system-ui,sans-serif"><rect x="60" y="20" width="640" height="390" rx="26" fill="#1d2326"/><rect x="70" y="30" width="620" height="370" rx="20" fill="none" stroke="#3a8fd0" stroke-width="5"/><rect x="100" y="60" width="560" height="280" fill="#05080a" stroke="#333"/><rect x="112" y="70" width="60" height="24" fill="#1c2a30"/><text x="142" y="87" text-anchor="middle" font-size="13" font-weight="400" fill="#fff">Gear</text><rect x="112" y="104" width="40" height="24" fill="#1c2a30"/><text x="132" y="121" text-anchor="middle" font-size="13" font-weight="400" fill="#fff">DC</text><path d="M250 180 A130 110 0 0 1 510 180" stroke="#cfd8dc" fill="none"/><text x="380" y="150" text-anchor="middle" font-size="22" font-weight="600" fill="#4fc3f7">V ⎓</text><text x="380" y="210" text-anchor="middle" font-size="56" font-weight="300" fill="#4fc3f7">12.345</text><text x="505" y="210" text-anchor="middle" font-size="20" font-weight="400" fill="#4fc3f7">V</text><rect x="112" y="180" width="30" height="22" fill="#1c2a30"/><text x="127" y="196" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor">💾</text><rect x="112" y="225" width="100" height="20" fill="#1c2a30"/><text x="162" y="240" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">12.34V</text><rect x="220" y="225" width="100" height="20" fill="#1c2a30"/><text x="270" y="240" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">12.34V</text><rect x="328" y="225" width="100" height="20" fill="#1c2a30"/><text x="378" y="240" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">12.34V</text><rect x="436" y="225" width="100" height="20" fill="#1c2a30"/><text x="486" y="240" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">12.34V</text><rect x="544" y="225" width="100" height="20" fill="#1c2a30"/><text x="594" y="240" text-anchor="middle" font-size="12" font-weight="400" fill="#cfd8dc">12.34V</text><rect x="112" y="252" width="80" height="64" fill="#1c2a30"/><text x="152" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#ff9800">MAX</text><text x="152" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#4fc3f7">MIN</text><path d="M200 300 h40 v-30 h50 v30 h40 v-30 h60 v30 h50 v-30 h60 v30 h80" stroke="#4fc3f7" fill="none"/><circle cx="610" cy="80" r="9" fill="#cfd8dc"/><text x="610" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#000">❚❚</text><circle cx="636" cy="108" r="9" fill="#d7261e" stroke="#8fa3aa"/><circle cx="636" cy="136" r="9" fill="#777" stroke="#8fa3aa"/><circle cx="636" cy="164" r="9" fill="#111" stroke="#8fa3aa"/><circle cx="636" cy="192" r="9" fill="#111" stroke="#8fa3aa"/><text x="155.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">⌂ MENU</text><text x="305.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▷❚❚ RUN</text><text x="455.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">Ⓐ AUTO</text><text x="605.0" y="382" text-anchor="middle" font-size="13" font-weight="600" fill="#cfd8dc">▦ FUNCATION</text><circle cx="190" cy="82" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="190" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text><circle cx="170" cy="116" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="170" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text><circle cx="570" cy="150" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="570" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><circle cx="158" cy="191" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="158" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text><circle cx="208" cy="264" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="208" y="269" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text><circle cx="610" cy="46" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="610" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">6</text><circle cx="678" cy="150" r="12" fill="#1497aa" stroke="#fff" stroke-width="2"/><text x="678" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">7</text><text x="380.0" y="436" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor">1 volba veličiny · 2 DC/AC · 3 naměřená hodnota · 4 uložení (max. 5 hodnot)</text><text x="380.0" y="456" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor">5 tabulka MAX/MIN a graf v čase · 6 měření běží/pauza · 7 nápověda, kam zapojit kabely</text></svg><figcaption>🖼 Obrazovka multimetru – čísla odpovídají seznamu v kapitole 4.6. Ilustrace nakreslená podle obrázků v originálním návodu výrobce.</figcaption></figure>
-<ol>
-<li><strong>Přepnutí režimu:</strong> volba toho, co měříš.</li>
-<li><strong>DC/AC:</strong> u napětí (V) a proudu (mA, A) přepíná stejnosměrné a střídavé.</li>
-<li><strong>Hodnota:</strong> zobrazí aktuální režim a naměřené hodnoty.</li>
-<li><strong>Uložení hodnoty:</strong> uloží až 5 hodnot. Šestá přepíše nejstarší.</li>
-<li><strong>Max/Min:</strong> tabulka s maximem a minimem a graf, jak se hodnota měnila v čase.</li>
-<li><strong>Run/Pause:</strong> zastaví nebo znovu pustí měření.</li>
-<li><strong>Nápověda zapojení:</strong> po výběru režimu ukáže, do kterých zdířek dát kabely.</li>
-</ol>
-<h4>4.7 Zapojení měřicích kabelů</h4><figure class="ofg"><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" class="ofig" font-family="Barlow,system-ui,sans-serif"><circle cx="80" cy="50" r="20" fill="#d7261e" stroke="#8fa3aa" stroke-width="3"/><circle cx="80" cy="50" r="7" fill="#000"/><text x="120" y="46" text-anchor="start" font-size="17" font-weight="700" fill="currentColor">10A</text><text x="120" y="66" text-anchor="start" font-size="13" font-weight="400" fill="var(--mute)">červený kabel</text><line x1="320" y1="50" x2="350" y2="50" stroke="currentColor" stroke-dasharray="4 3"/><text x="358" y="55" text-anchor="start" font-size="15" font-weight="400" fill="currentColor">velký proud (do 10 A)</text><circle cx="80" cy="108" r="20" fill="#d7261e" stroke="#8fa3aa" stroke-width="3"/><circle cx="80" cy="108" r="7" fill="#000"/><text x="120" y="104" text-anchor="start" font-size="17" font-weight="700" fill="currentColor">mA</text><text x="120" y="124" text-anchor="start" font-size="13" font-weight="400" fill="var(--mute)">červený kabel</text><line x1="320" y1="108" x2="350" y2="108" stroke="currentColor" stroke-dasharray="4 3"/><text x="358" y="113" text-anchor="start" font-size="15" font-weight="400" fill="currentColor">malý proud (do 1 A)</text><circle cx="80" cy="166" r="20" fill="#d7261e" stroke="#8fa3aa" stroke-width="3"/><circle cx="80" cy="166" r="7" fill="#000"/><text x="120" y="162" text-anchor="start" font-size="17" font-weight="700" fill="currentColor">V Ω ▷|</text><text x="120" y="182" text-anchor="start" font-size="13" font-weight="400" fill="var(--mute)">červený kabel – nejčastější</text><line x1="320" y1="166" x2="350" y2="166" stroke="currentColor" stroke-dasharray="4 3"/><text x="358" y="171" text-anchor="start" font-size="15" font-weight="400" fill="currentColor">napětí, odpor, kapacita, diody, pípák, teplota</text><circle cx="80" cy="224" r="20" fill="#111" stroke="#8fa3aa" stroke-width="3"/><circle cx="80" cy="224" r="7" fill="#000"/><text x="120" y="220" text-anchor="start" font-size="17" font-weight="700" fill="currentColor">COM</text><text x="120" y="240" text-anchor="start" font-size="13" font-weight="400" fill="var(--mute)">černý kabel</text><line x1="320" y1="224" x2="350" y2="224" stroke="currentColor" stroke-dasharray="4 3"/><text x="358" y="229" text-anchor="start" font-size="15" font-weight="400" fill="currentColor">společná zem – vždy</text><text x="380.0" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#d7261e">Pro opravu zesilovače: červený do V Ω, černý do COM. Proud přes 1 A v mA zdířce přepálí pojistku.</text></svg><figcaption>🖼 Kam zapojit měřicí kabely. Ilustrace nakreslená podle obrázků v originálním návodu výrobce.</figcaption></figure>
-<ul>
-<li><strong>Velký proud:</strong> červený kabel do zdířky <strong>10A</strong>, černý do <strong>COM</strong>. Proud nad 10 A přepálí pojistku, proto ho předem odhadni.</li>
-<li><strong>Malý proud:</strong> červený kabel do <strong>mA</strong>, černý do <strong>COM</strong>. Proud nad 1 A přepálí pojistku. Když si nejsi jistý, měř nejdřív na rozsahu 10 A.</li>
-<li><strong>Napětí, odpor, kapacita, teplota, diody a pípák:</strong> červený kabel do <strong>první zdířky</strong>, černý do <strong>COM</strong>. Pak vyber režim podle toho, co měříš.</li>
-<li><strong>Automatický rozsah (Auto):</strong> sám rozpozná jen napětí a odpor. U napětí pozná i AC/DC.</li>
-<li><strong>Diody a pípák:</strong></li>
-<li>Pípák zapípá, když je odpor pod 50 Ω.</li>
-<li>U diody ukáže napětí v propustném směru.</li>
-<li>Když jsou kabely obráceně nebo je dioda vadná, ukáže „OL“.</li>
-</ul>
-<h4>4.8 Parametry multimetru</h4>
-<div class="scroll"><table class="stack mt">
-<thead>
-<tr>
-<th>Funkce</th>
-<th>Rozsahy</th>
-<th>Přesnost</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Napětí DC</td>
-<td>2 / 20 / 200 / 1000 V</td>
-<td>±(0,5 % + 3)</td>
-</tr>
-<tr>
-<td>Napětí AC</td>
-<td>2 / 20 / 200 / 750 V</td>
-<td>±(1 % + 3)</td>
-</tr>
-<tr>
-<td>Proud DC</td>
-<td>20 mA / 200 mA / 2 A / 10 A</td>
-<td>±(1,2 % + 3)</td>
-</tr>
-<tr>
-<td>Proud AC</td>
-<td>20 mA / 200 mA / 2 A / 10 A</td>
-<td>±(1,5 % + 3)</td>
-</tr>
-<tr>
-<td>Odpor</td>
-<td>200 Ω – 2 kΩ</td>
-<td>±(0,5 % + 3)</td>
-</tr>
-<tr>
-<td>Odpor</td>
-<td>20 kΩ – 20 MΩ</td>
-<td>±(1,5 % + 3)</td>
-</tr>
-<tr>
-<td>Kapacita</td>
-<td>10 nF – 1000 µF</td>
-<td>±(2 % + 5)</td>
-</tr>
-<tr>
-<td>Kapacita</td>
-<td>10 mF – 100 mF</td>
-<td>±(5 % + 20)</td>
-</tr>
-<tr>
-<td>Teplota</td>
-<td>−55 až 1300 °C</td>
-<td>±(2,5 % + 5)</td>
-</tr>
-<tr>
-<td>Dioda / pípák</td>
-<td>ano</td>
-<td>–</td>
-</tr>
-</tbody>
-</table></div>
-<h4>4.9 Nastavení (Settings)</h4>
-<ul>
-<li><strong>Jazyk:</strong> 8 jazyků, čeština mezi nimi není. Nech angličtinu.</li>
-<li><strong>Jas:</strong> posuvníkem vlevo/vpravo.</li>
-<li><strong>Zvuk:</strong> hlasitost přístroje posuvníkem.</li>
-<li><strong>Motiv:</strong> žlutý nebo modrý.</li>
-<li><strong>Po zapnutí:</strong> do které funkce se přístroj rovnou zapne. [None] = hlavní menu.</li>
-<li><strong>Automatické vypnutí:</strong> přístroj se sám vypne po nastavené době nečinnosti. [OFF] = nevypíná se.</li>
-<li><strong>USB sdílení:</strong> po připojení k počítači se přístroj ukáže jako USB disk. Snímky jsou ve složce „Screenshot file“.</li>
-<li><strong>About:</strong> značka a verze firmwaru.</li>
-<li><strong>Tovární nastavení:</strong> vrátí všechna nastavení na výchozí.</li>
-</ul>
-<h4>5. Aktualizace firmwaru</h4>
-<ol>
-<li>V nastavení připoj přístroj k počítači, objeví se USB disk.</li>
-<li>Firmware nakopíruj do složky „Upgrade file“.</li>
-<li>Odpoj USB, přístroj vypni a znovu zapni. Sám spustí aktualizaci a po jejím dokončení se vypne.</li>
-</ol>
-<h4>6. Bezpečnostní upozornění</h4>
-<ul>
-<li><strong>Dvě sondy zároveň:</strong> krokosvorky obou sond musí být na stejném místě (zemi). Oba kanály mají společnou zem uvnitř přístroje. Krokosvorky na různých potenciálech (hlavně u výkonových zařízení nebo 230 V) zkratují zem a zničí základní desku. Tak to mají všechny osciloskopy.</li>
-<li><strong>Maximální napětí:</strong> vstup BNC snese nejvýš 400 V. Se sondou na ×1 nikdy nepouštěj víc.</li>
-<li><strong>Nabíjení:</strong></li>
-<li>Nabíjej jen samostatnou nabíječkou.</li>
-<li>Nikdy nenabíjej z měřeného zařízení ani z jeho USB. Hrozí zkrat země a zničení desky.</li>
-<li><strong>Před měřením:</strong></li>
-<li>Zkontroluj izolaci krytu a konektorů.</li>
-<li>Sondu drž za ochranným límcem.</li>
-<li>Při měření se nedotýkej vstupních konektorů.</li>
-<li>Před změnou rozsahu odpoj kabely od obvodu.</li>
-<li><strong>Úraz proudem:</strong> nad 36 V DC nebo 25 V AC dávej pozor.</li>
-<li><strong>Slabá baterie:</strong> přístroj tě upozorní, včas ho nabij.</li>
-</ul>
-<h4>7.–9. Výrobce, dovozce, záruka (shrnutí)</h4>
-<ul>
-<li><strong>Výrobce:</strong> Shenzhen FNIRSI Technology Co., Ltd.</li>
-<li><strong>Dovozce do EU:</strong> Rotorama, s.r.o., Okrajová 1351, Třebíč, info@rotorama.cz, +420 252 252 098.</li>
-<li><strong>Reklamace:</strong> uplatňuje se u prodejce, kde jsi přístroj koupil.</li>
-<li>Na vadu máš 2 roky od převzetí.</li>
-<li>Při nákupu přes internet můžeš do 14 dnů odstoupit od smlouvy bez udání důvodu.</li>
-<li><strong>Likvidace:</strong> přístroj má vestavěnou baterii. Nepatří do směsného odpadu, odevzdej ho ve sběrném dvoře nebo u prodejce.</li>
-</ul>
-<h4>Doplňky z originálního návodu výrobce (obrázky)</h4>
-<p><strong>Rozmístění na přístroji</strong></p>
-<ul>
-<li><strong>Horní hrana:</strong> konektor <strong>CH1</strong> (vlevo), <strong>CH2</strong> (uprostřed) a <strong>výstup generátoru</strong> (vpravo).</li>
-<li><strong>Levý bok:</strong> <strong>vypínač</strong>, <strong>nabíjecí USB-C</strong> a <strong>Reset</strong> (tlačítko pro restart, když přístroj zamrzne).</li>
-<li><strong>Pravý bok:</strong> <strong>zdířky multimetru</strong> (10A, mA, první zdířka pro V/Ω, COM).</li>
-<li><strong>Pod displejem:</strong> dotyková tlačítka zleva <strong>MENU</strong> (domeček), <strong>RUN</strong> (▶❚❚), <strong>AUTO</strong> (Ⓐ) a <strong>FUNCATION</strong> (čtyři čtverečky).</li>
-</ul>
-<p><strong>Horní lišta obrazovky osciloskopu (zleva doprava)</strong></p>
-<ol>
-<li><strong>CH1:</strong> například „2V X1 AC“ = 2 V/díl, sonda ×1, vazba AC. Klepnutím otevřeš nastavení kanálu 1.</li>
-<li><strong>CH2:</strong> totéž pro kanál 2.</li>
-<li><strong>Časová základna:</strong> zelený údaj, například „500nS“.</li>
-<li><strong>Spouštění:</strong> například „Auto ⚡ CH1“.</li>
-<li><strong>Ikona generátoru:</strong> svítí = běží.</li>
-<li><strong>Run/Pause:</strong> ❚❚ = běží, klepnutím zastavíš.</li>
-<li><strong>Baterie.</strong></li>
-</ol>
-<p>Naměřené hodnoty (Freq, Vp-p, Vrms…) se ukazují v políčkách ve spodní části obrazovky.</p>
-<p><strong>Nabídka Measure – názvy hodnot</strong></p>
-<div class="scroll"><table class="stack mt">
-<thead>
-<tr>
-<th>Zkratka</th>
-<th>Význam</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Freq</td>
-<td>frekvence</td>
-</tr>
-<tr>
-<td>Peri</td>
-<td>perioda</td>
-</tr>
-<tr>
-<td>Duty+ / Duty−</td>
-<td>střída kladná / záporná</td>
-</tr>
-<tr>
-<td>Wid+ / Wid−</td>
-<td>šířka kladného / záporného impulzu</td>
-</tr>
-<tr>
-<td>Vmax / Vmin</td>
-<td>nejvyšší / nejnižší napětí</td>
-</tr>
-<tr>
-<td><strong>Vp-p</strong></td>
-<td><strong>špička–špička</strong> (to hlavní pro nás)</td>
-</tr>
-<tr>
-<td>Amp</td>
-<td>amplituda</td>
-</tr>
-<tr>
-<td>Vrms</td>
-<td>efektivní hodnota</td>
-</tr>
-<tr>
-<td>Avg</td>
-<td>průměr (stejnosměrná složka)</td>
-</tr>
-<tr>
-<td>A-on / A-off</td>
-<td>zapnout / vypnout všechny hodnoty</td>
-</tr>
-</tbody>
-</table></div>
-<p>Nahoře v nabídce Measure vybereš kanál (CH1/CH2).</p>
-<p><strong>Nabídka FUNCATION má dvě stránky.</strong> Šipkou <strong>›</strong> se přepneš na druhou stránku (X-Y, Correction, Image, 50%, Coarse/Micro). Při kalibraci (Correction) přístroj napíše „Calibrating, please remove all probes“ (kalibruji, odpoj všechny sondy).</p>
-<p><strong>Generátor („Signal Source“)</strong></p>
-<ul>
-<li>Vlevo jsou dlaždice s tvary signálu (Sine Wave, Square Wave, Sawtooth wave, Half-wave…), mezi stránkami listuješ šipkami ‹ ›.</li>
-<li>Vpravo jsou pole Frequency, Amplitude a Duty Cycle a číselná klávesnice. Hodnotu napíšeš a potvrdíš klávesou <strong>OK</strong>.</li>
-<li>Výstup zapneš a vypneš tlačítkem ▶/❚❚ vpravo nahoře.</li>
-</ul>
-<p><strong>Multimetr</strong></p>
-<ul>
-<li>Vlevo nahoře je tlačítko <strong>Gear</strong> (volba veličiny) a pod ním <strong>DC/AC</strong>.</li>
-<li>Od firmwaru V1.8 se po stisku <strong>FUNCATION</strong> na obrazovce multimetru otevře okno, kde vybereš veličinu i rozsah.</li>
-</ul>
-<h4>Firmware – poslední verze V1.14 (26. 9. 2025)</h4>
-<p>Balíček obsahuje dva soubory: <strong>APP_V1.14</strong> (program) a <strong>FPGA_V2.2</strong> (obvod pro měření).</p>
-<p><strong>Co se v jednotlivých verzích změnilo:</strong></p>
-<div class="scroll"><table class="stack mt">
-<thead>
-<tr>
-<th>Verze</th>
-<th>Změny</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>V1.8</strong></td>
-<td>lepší automatické měření a spouštění; v multimetru se po FUNCATION otevře okno s volbou veličiny a rozsahu, které se po výběru samo zavře</td>
-</tr>
-<tr>
-<td><strong>V1.10</strong></td>
-<td>přepnutí AC/DC v multimetru smaže graf</td>
-</tr>
-<tr>
-<td><strong>V1.11</strong></td>
-<td>opraveno přerušované pípání pípáku</td>
-</tr>
-<tr>
-<td><strong>V1.14</strong></td>
-<td>opraveno chybné zobrazení periody a šířky impulzu, když byla hodnota mimo rozsah</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Mám aktualizovat?</strong></p>
-<p>Nejdřív se podívej na verzi v <strong>MENU → Settings → About</strong>.</p>
-<ul>
-<li><strong>V1.14:</strong> nic nedělej, máš poslední verzi.</li>
-<li><strong>Starší než V1.8:</strong> vyplatí se aktualizovat, protože V1.8 zlepšila automatické měření a spouštění.</li>
-<li><strong>V1.8 až V1.11:</strong> pro opravu zesilovače aktualizace potřeba není.</li>
-</ul>
-<p><strong>Postup aktualizace (podle návodu výrobce):</strong></p>
-<ol>
-<li>Přístroj nabij. Během aktualizace ho nevypínej.</li>
-<li><strong>Settings → USB sharing</strong> zapni a připoj přístroj k počítači. Objeví se jako USB disk.</li>
-<li>Soubor <strong>2C53P_APP_V1.14_250925.bin</strong> nakopíruj do složky <strong>„Upgrade file“</strong>.</li>
-<li>FPGA soubor (<strong>2C53P_FPGA_V2.2_240625.bin</strong>) přidej jen tehdy, když About ukazuje i verzi FPGA a je starší než V2.2. Když si nejsi jistý, pošli mi fotku obrazovky About.</li>
-<li>Odpoj USB, přístroj vypni a znovu zapni. Sám spustí aktualizaci a po jejím dokončení se vypne.</li>
-</ol>
+<p><b>Kompenzace sondy</b> (při prvním připojení sondy): stejné zapojení, Auto, a šroubováčkem na sondě dolaď, až má obdélník <b>rovné vršky</b> (ne překmit = překompenzováno, ne zaoblené = podkompenzováno).</p>
+<p><b>Sonda 1X / 10X:</b> CH1/2 → F3 vybere útlum v menu; vždy stejně jako přepínač na sondě. Na 1X má sonda šířku pásma jen 5 MHz (pro audio nevadí). Když čteš 10× víc nebo míň, nesedí právě tohle.</p></details>
+
+<details><summary><b>5. Osciloskop – nastavení</b></summary>
+<p><b>Svisle (CH1/2):</b> ▲▼ mění V/díl: 10 mV–10 V/díl (sonda 1X), 100 mV–100 V/díl (10X). ▲+▼ současně = vystředit. Menu: zapnout/vypnout kanál, vazba <b>DC / AC / GND</b>, sonda 1X–10000X.</p>
+<p><b>Vodorovně (HOR):</b> ◀▶ čas/díl (5 ns–1000 s/díl), pozice triggeru; menu: Sample / Peak Detect (zachytí rušivé špičky), délka záznamu 4K/8K, XY režim, obnovování High/Low, čítač kmitočtu.</p>
+<p><b>Trigger (Trig/△):</b> zdroj CH1/CH2, vazba AC/DC, režim <b>Auto</b> (kreslí vždy) / <b>Normal</b> (jen při splnění) / <b>Single</b> (jednou a stop), hrana ↑/↓, Force (vynucené spuštění). ▲▼ = úroveň.</p>
+<p><b>Měření:</b> Measure → F1: zapne automatická měření (až 9 najednou): kmitočet, perioda, amplituda, min, max, <b>Vpp</b>, průměr, <b>RMS</b>. Measure → F2: kurzory (napětí CH1/CH2 nebo čas, A, B, AB spolu).</p>
+<p><b>Auto:</b> sám nastaví měřítka a trigger pro neznámý signál.</p>
+<p><b>Save:</b> 4 nastavení (S1–S4), 4 referenční průběhy (R1–R4), soubory průběhů (CSV) a snímků (BMP) – do PC přes USB v režimu MSC.</p></details>
+
+<details><summary><b>6. Nastavení (System)</b></summary><ul>
+<li>Display: jas, doba podsvícení, doba zobrazení menu.</li>
+<li>System: jazyk, <b>automatické vypnutí</b> (na baterii pozor), About (model, sériové číslo, verze), Upgrade firmwaru.</li>
+<li>F3 Default setting = výchozí nastavení měření; další strana F4 → F2 <b>Factory setting</b> = tovární nastavení.</li>
+<li>USB: <b>MSC</b> = přístroj jako disk (soubory), <b>HID</b> = ovládání z PC.</li>
+<li><b>Auto calibration</b> (další strana, F3): odpoj všechny sondy a spusť – při změně teploty o 5 °C a víc nutné.</li>
+<li><b>Zátěž generátoru</b> (další strana, F3): High Z / 50 Ω – viz bod 8.</li></ul></details>
+
+<details><summary><b>7. Multimetr</b></summary>
+<p>Mode → multimetr. Zdířky: <b>A</b> (do 10 A), <b>mA</b> (do 200 mA), <b>COM</b> (černý), <b>VΩ→|C</b> (červený pro napětí, odpor, kapacitu, diodu, pípák).</p>
+<p>Měří: DCV, ACV (40–1000 Hz), DCA, ACA, odpor (do 100 MΩ), diodu, propojení (pípne pod 50 Ω), kapacitu (do 2 mF). Max. 1000 V DC / 750 V AC, 10 A. Auto/ruční rozsah, Hold (podrží údaj), relativní měření (DCV, DCA, odpor). Když se ukáže „E“, zmáčkni F4 (zvol typ měření), případně restartuj.</p></details>
+
+<details open><summary><b>8. Generátor (HDS25S) – důležité pro měření zesilovače</b></summary><ol>
+<li><b>Mode</b> → generátor. Vlevo nahoře musí být <b>ON</b>; když je OFF, zmáčkni ▶/❚❚.</li>
+<li>Kabel BNC–krokosvorky do <b>GEN Out</b>: červená = signál, černá = zem.</li>
+<li><b>F1</b> vybere tvar: sinus, obdélník, pila (ramp), puls, 8 zvláštních (arbitrary).</li>
+<li><b>F3/F4</b> vybere parametr (zezelená), <b>F2</b> přepne dvojici (Freq/Period, Amplitude/High level, Offset/Low level), šipky ▲▼ mění číslici, ◀▶ posouvají kurzor po číslicích (podržení = rychle).</li>
+<li><b>Nastav zátěž High Z</b> (System → F4 → F3). Výchozí je 50 Ω – pak by skutečné napětí na vstupu zesilovače (50 kΩ) bylo <b>dvakrát vyšší</b>, než ukazuje displej.</li>
+<li>Generátor běží dál i v režimu osciloskopu – přepni Mode na osciloskop a signál měř sondou.</li></ol>
+<p><b>Parametry:</b> sinus 0,1 Hz–10 MHz, obdélník do 2 MHz, pila do 1 MHz, puls do 5 MHz; amplituda <b>0,01–2,5 Vpp do 50 Ω</b> (do vysoké impedance až asi dvojnásobek); offset ±(2,5 V − amplituda/2); výstupní odpor 50 Ω; 14 bitů.</p>
+<p><b>Pro AZS 223:</b> 90 mV rms = asi 0,25 Vpp, 200 mV rms = asi 0,57 Vpp, 30 mV rms = asi 0,085 Vpp – všechno nastavíš přímo, <b>dělič je potřeba jen pro phono</b> (jednotky mV). Skutečné napětí na vstupu vždy ověř sondou CH2.</p></details>
+
+<details><summary><b>9. Připojení k PC</b></summary><p>Stáhni software z owon.com.hk/download, nainstaluj. USB kabelem připoj přístroj, nastav System → F4 → USB → <b>HID</b>, spusť program (vpravo dole zezelená spojení).</p></details>
+
+<details><summary><b>10. Řešení potíží</b></summary><ul>
+<li><b>Nejde zapnout:</b> vybitá baterie – nabíjej asi 15 min vypnutý, pak zapni.</li>
+<li><b>Po pár sekundách se vypne:</b> vybitá baterie.</li>
+<li><b>Napětí 10× větší/menší:</b> útlum sondy v menu ≠ přepínač na sondě.</li>
+<li><b>Průběh neustojí:</b> zdroj triggeru není kanál se signálem, nebo je úroveň mimo průběh.</li>
+<li><b>Po RUN nic:</b> trigger Normal/Single a úroveň mimo signál → vystřeď úroveň, dej Auto nebo zmáčkni Auto.</li></ul></details>
+
+<details><summary><b>11. Technické údaje (výtah)</b></summary><table class="mt">
+<tr><td>Osciloskop</td><td>2 kanály, 25 MHz, 250 MS/s (1 kanál) / 125 MS/s (2 kanály), 8 bitů, záznam 8K, 10 000 průběhů/s</td></tr>
+<tr><td>Vstup</td><td>1 MΩ ∥ 16 pF, DC/AC/GND, max. 400 V (špička–špička), AC vazba od 10 Hz</td></tr>
+<tr><td>Citlivost</td><td>10 mV–10 V/díl (1X), přesnost DC 3 %</td></tr>
+<tr><td>Čas/díl</td><td>5 ns–1000 s/díl</td></tr>
+<tr><td>Trigger</td><td>hrana, Auto/Normal/Single, ±4 díly</td></tr>
+<tr><td>Multimetr</td><td>20 000 dílků, True RMS, DCV ±(0,3 % + 5), ACV ±(0,8 % + 10)</td></tr>
+<tr><td>Generátor</td><td>viz bod 8</td></tr>
+<tr><td>Napájení</td><td>2× 18650 (2200 mAh), USB-C 5 V / 2 A, &lt; 5 W, nabíjení ≥ 4,5 h</td></tr>
+<tr><td>Rozměry, hmotnost</td><td>198 × 96 × 38 mm, asi 0,6 kg</td></tr>
+<tr><td>Záruka výrobce</td><td>3 roky přístroj, 12 měsíců příslušenství; kalibrace doporučena jednou ročně</td></tr></table></details>
+
+<details><summary><b>12. Údržba a baterie</b></summary><p>Nenechávej displej na přímém slunci, nestříkej na přístroj žádné kapaliny. Čisti měkkým hadříkem (navlhčeným, ne mokrým), před zapnutím nech uschnout. Při dlouhém skladování přístroj občas nabij; po dlouhé pauze ho před zapnutím 0,5–1 h nabíjej. Baterii (18650) mění jen odborník, jen stejný typ.</p></details>
 </div>
 
 <h3 style="font-size:21px;margin:18px 0 6px">C. První nastavení (jen jednou)</h3>
