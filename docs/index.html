@@ -887,13 +887,50 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
       <details class="tmd" id="tm4"><summary>T4 · Nastavení indikátoru výkonu (03.03.07)</summary><p class="dbg dbn">➖ <b>BEZ DĚLIČE</b> – generátor přímo na cinch</p>
       <p><b>Co zjišťuješ:</b> jestli poslední LED indikátoru (D23) rozsvítí právě jmenovitý výkon. Toto je <b>jediné místo v zesilovači, které se podle Tesly nastavuje</b>.</p>
-      <ol>
-        <li><b>Napájení indikátoru</b> (multimetrem, zesilovač zapnutý, bez signálu): multimetr <b>V DC</b>, černý hrot na zem (bod G u pojistek F1/F2), červený na <b>+ vývod C302</b> (47 µF na destičce indikátoru – v aplikaci na fotce destičky indikátoru). Má být <b>asi 15 V</b>.</li>
-        <li><b>Příprava T</b>, levý kanál, bez žárovky, sonda CH1 <b>10X</b> (přepínač i menu). Generátor 1 kHz, hlasitostí nastav <b>CH1 Vrms = 10 V</b> (asi 28 Vp-p) – to odpovídá jmenovitému výkonu.</li>
-        <li>Podívej se na indikátor: <b>D23</b> (nejvyšší LED) má právě svítit <b>plným jasem jako D18–D22</b>.</li>
-        <li>Jen když to nesedí: hlasitost na nulu, <b>vypnout</b>, malým šroubovákem pootoč trimrem <b>R304</b> o kousek, zapni a zkus znovu. Opakuj, až D23 při 10 V právě naskočí naplno. Zapamatuj si původní polohu trimru (vyfoť).</li>
-        <li>Hned po měření hlasitost na nulu – zátěž hřeje.</li>
-      </ol>
+      <div class="warn"><b>⚠ Než začneš</b><ul style="margin:6px 0 0">
+<li>Měření dělej až <b>po</b> úspěšném ofsetu, měření 1, 2 a T1. Zesilovač pak jde <b>bez žárovky</b>, tedy naplno.</li>
+<li>Zátěž (2× 10 Ω paralelně = 5 Ω) připoj <b>jen na jeden kanál – levý (REPRO L)</b>. Pravý kanál (REPRO R) nech <b>bez zátěže a bez signálu</b>. Indikátor bere signál z obou výstupů, ale pro nastavení stačí vybudit jeden. Sondu máš jen jednu, takže měříš jen levý.</li>
+<li>Při 10 V rms se v zátěži 5 Ω ztrácí asi <b>20 W</b>. Rezistory jsou <b>horké</b> – nesahej na ně. Celé buzení na 10 V smí trvat <b>nejvýš 30 s v kuse</b>. Pak hlasitost na nulu a 2 minuty pauza.</li>
+<li>Nikdy nepřekroč <b>12 V rms</b> na CH1. Když vidíš ploché vršky sinusovky (ořez), ihned ubrat.</li></ul></div>
+<p style="margin:8px 0 4px"><b>A. Nastavení před zapnutím (zesilovač je vypnutý a vytažený ze zásuvky)</b></p>
+<ol class="steps">
+<li><b>Zátěž:</b> repro kabel do <b>REPRO L</b>, na druhém konci <b>+ na svorku A</b> a <b>− na svorku B</b> zátěže. Reproduktory jsou odpojené.</li>
+<li><b>Generátor → zesilovač:</b> kabel BNC–krokosvorky do <b>GEN Out</b>. Červená krokosvorka na <b>středový kolík</b> cinche, černá na <b>plášť</b>. Druhý konec cinche do <b>CD/AUX – L</b>. Krokosvorky se nesmí dotýkat.</li>
+<li><b>Sonda:</b> přepínač na těle sondy na <b>×10</b>. Sondu do <b>CH1</b>. Háček sondy na <b>svorku A</b> zátěže, černá krokosvorka sondy na <b>svorku B</b>. Nikam jinam.</li>
+<li><b>Ovladače zesilovače:</b> vstup <b>CD/AUX</b> stisknutý, reproduktory (tlačítko) zapnuté, <b>basy a výšky ve středu</b> (na středové značce, v zaskočené poloze), <b>balance ve středu</b>, <b>loudness vypnuté</b> (tlačítko nestisknuté), <b>hlasitost úplně doleva na nulu</b>.</li></ol>
+<p style="margin:10px 0 4px"><b>B. Zapnutí a kontrola napájení indikátoru (multimetrem)</b></p>
+<ol class="steps">
+<li>Zesilovač zapoj <b>přímo do zásuvky</b> (bez žárovky) a zapni. <b>Hlasitost zůstává na nule.</b> Generátor zatím nezapínej.</li>
+<li>Na OWON: <b>Mode</b> → multimetr. Červený kabel do zdířky <b>VΩ→|C</b>, černý do <b>COM</b>. Dole vyber měření <b>Voltage</b>, <b>DC</b> (F-tlačítko pod nápisem Voltage; vlevo nahoře musí být <b>DCV</b>). Rozsah <b>Auto</b> (tlačítko Auto; nahoře svítí „Auto“).</li>
+<li><b>Černý hrot</b> na zem (bod G u pojistek F1/F2). <b>Červený hrot</b> na <b>+ vývod C302</b> (47 µF na destičce indikátoru – v aplikaci je to na fotce destičky). Dej pozor, ať hrotem neskřípneš dva vývody najednou.</li>
+<li>Má být <b>asi 15 V</b> DC. Zapiš si hodnotu. Když je to úplně jiné (třeba 0 V nebo 25 V) → <b>vypni, vytáhni ze zásuvky a nepokračuj</b>, napiš mi hodnotu.</li>
+<li>Kabely multimetru vytáhni. Na OWON: <b>Mode</b> → osciloskop.</li></ol>
+<p style="margin:10px 0 4px"><b>C. Nastavení osciloskopu a generátoru</b></p>
+<ol class="steps">
+<li><b>Sonda:</b> stiskni <b>CH1</b> → <b>F3</b> → <b>10X</b> (musí souhlasit s přepínačem na sondě = ×10). Vazba <b>DC</b>.</li>
+<li><b>V/díl 5 V</b> (CH1, ▲▼), <b>čas/díl 0,5 ms</b> (HOR, ◀▶). <b>Trig/△</b>: režim <b>Auto</b>, zdroj <b>CH1</b>, hrana nahoru.</li>
+<li><b>Measure</b> → <b>F1</b> → zapni <b>RMS</b> a <b>Vpp</b> pro CH1.</li>
+<li><b>Generátor:</b> Mode → generátor. Sinus, Freq <b>1000 Hz</b>, Amplitude <b>0,05 Vpp</b> (velmi málo), zátěž <b>High Z</b> (System → F4 → F3). Vlevo nahoře <b>ON</b> (jinak ▶/❚❚). Pak Mode → osciloskop.</li></ol>
+<p style="margin:10px 0 4px"><b>D. Buzení na jmenovitý výkon</b></p>
+<ol class="steps">
+<li>Hlasitost pomalu otoč <b>naplno</b> (doprava). Generátor je stále na 0,05 Vpp, takže na zátěži je jen malé napětí. Zkontroluj, že CH1 ukazuje <b>pod 3 V rms</b>.</li>
+<li>Amplitudu generátoru zvyšuj po <b>0,05 Vpp</b> (generátor, parametr Amplitude, ▲). Po každém kroku se podívej na CH1 <b>Vrms</b>. Čekej asi <b>0,57 Vpp</b> (zesilovač dává ze 200 mV 10 V). Poslední kroky už po 0,01 Vpp.</li>
+<li>Zastav, když CH1 ukazuje <b>Vrms = 10 V</b> (asi 28 Vpp). <b>Neprekroč 12 V.</b> Sinusovka musí mít <b>kulaté vršky</b>.</li>
+<li>Teď (do 30 s) se podívej na LED indikátoru: <b>D23</b> (nejvyšší) má svítit <b>plným jasem stejně jako D18–D22</b>.</li>
+<li>Hned <b>hlasitost na nulu</b>. Generátor nech jak je (zapamatuj si amplitudu).</li></ol>
+<p style="margin:10px 0 4px"><b>E. Když D23 nesvítí správně</b></p>
+<ul>
+<li><b>Svítí plným jasem stejně jako ostatní</b> → hotovo, trimr nech být. Zapiš „OK“.</li>
+<li><b>Nesvítí, nebo svítí slaběji, ale na CH1 je opravdu 10 V</b> → nastav trimr <b>R304</b>:
+<ol class="steps">
+<li>Hlasitost na nulu, zesilovač <b>vypnout a vytáhnout ze zásuvky</b>. Počkej minutu.</li>
+<li><b>Vyfoť původní polohu trimru R304</b> (aby ses mohl vrátit).</li>
+<li>Malým <b>plastovým</b> šroubovákem pootoč trimrem o <b>malý kousek</b> (asi čtvrt otáčky nebo méně). Kterým směrem je citlivější, nevím – zkus jeden směr a sleduj výsledek.</li>
+<li>Zapoj, zapni, hlasitost zvedni <b>naplno</b>. Generátor je ve stejné poloze (0,57 Vpp zhruba). Zkontroluj na CH1 <b>Vrms = 10 V</b> (případně dolaď amplitudu). Podívej se na D23 (do 30 s).</li>
+<li>Hlasitost na nulu, 2 minuty pauza. Opakuj od bodu 1, až <b>D23 při 10 V právě naskočí naplno</b>. Trimr neotáčej bez vypnutí.</li></ol></li>
+<li><b>Na CH1 se nedostaneš na 10 V</b> (ořez dřív, nebo hodně málo) → trimr <b>nehýbej</b>, vypni a napiš mi, co ukazuje CH1.</li></ul>
+<p class="ozap">📝 <b>Zapiš:</b> napětí na C302 (V), generátor Vpp při 10 V rms, D23 OK / nesvítí / svítí slabě, zda jsi hýbal trimrem a kam.</p>
+
       </details>
 
       <details class="tmd" id="tm5"><summary>T5 · Šum a brum (orientačně, 03.03.05)</summary><p class="dbg dbn">➖ <b>BEZ DĚLIČE</b> – generátor se odpojený, místo něj 1 kΩ v cinchi</p>
