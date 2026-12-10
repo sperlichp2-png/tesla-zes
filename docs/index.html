@@ -1092,13 +1092,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="poj" style="margin:30px 0 0">
       <h2 style="font-size:28px;margin-bottom:6px">Pojistky – co kam patří (podle schématu)</h2>
       <div class="scroll"><table class="stack mt"><thead><tr><th>Pozice</th><th>Pojistka</th><th>Kde</th><th>Kód GME</th></tr></thead><tbody>
-        <tr><td><b>F1</b></td><td><b>T 4 A</b> – pomalá, 5×20</td><td>u trafa, vývod 3 sekundáru (19 V AC) → usměrňovač D1–D4</td><td>633-050 (SIBA FST 4A) ✓ objednáno</td></tr>
-        <tr><td><b>F2</b></td><td><b>T 4 A</b> – pomalá, 5×20</td><td>u trafa, vývod 4 sekundáru (19 V AC) → usměrňovač D1–D4</td><td>633-050 (SIBA FST 4A) ✓ objednáno</td></tr>
-        <tr><td><b>F3</b></td><td><b>F 2,5 A</b> – RYCHLÁ, 5×20</td><td>výstup levého kanálu → přepínač repro S7L</td><td>SIBA FSF 5×20 2,5A (dokoupit)</td></tr>
-        <tr><td><b>F4</b></td><td><b>F 2,5 A</b> – RYCHLÁ, 5×20</td><td>výstup pravého kanálu → přepínač repro S7R</td><td>SIBA FSF 5×20 2,5A (dokoupit)</td></tr>
+        <tr><td><b>F1</b></td><td><b>T 4 A</b> – pomalá, 5×20</td><td>u trafa, vývod 3 sekundáru (19 V AC) → usměrňovač D1–D4</td><td>📦 633-050 (SIBA FST 4A, T4A) ✓ máš</td></tr>
+        <tr><td><b>F2</b></td><td><b>T 4 A</b> – pomalá, 5×20</td><td>u trafa, vývod 4 sekundáru (19 V AC) → usměrňovač D1–D4</td><td>📦 633-050 (SIBA FST 4A, T4A) ✓ máš</td></tr>
+        <tr><td><b>F3</b></td><td><b>F 2,5 A</b> – RYCHLÁ, 5×20</td><td>výstup levého kanálu → přepínač repro S7L</td><td>📦 K815 „Pojistka trubičková 5×20 F 2,5A“ ✓ máš</td></tr>
+        <tr><td><b>F4</b></td><td><b>F 2,5 A</b> – RYCHLÁ, 5×20</td><td>výstup pravého kanálu → přepínač repro S7R</td><td>📦 K815 „Pojistka trubičková 5×20 F 2,5A“ ✓ máš</td></tr>
       </tbody></table></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0"><figure style="margin:0"><a href="#f_12.jpg" class="zoom"><img src="f_12.jpg" alt="Pojistky F1 F2" style="width:100%;height:auto;border-radius:8px;border:2px solid var(--tr)" loading="lazy"></a></figure><figure style="margin:0"><a href="#f_34.jpg" class="zoom"><img src="f_34.jpg" alt="Pojistky F3 F4" style="width:100%;height:auto;border-radius:8px;border:2px solid var(--tr)" loading="lazy"></a></figure></div>
-      <p class="note">Objednané T 2,5A (633-060) do F3/F4 nepatří – lze je použít jen při prvním oživení přes žárovku bez reproduktorů, pak vyměnit za rychlé F 2,5A. Nikdy nedávej do F3/F4 4A. Značení: T/FST = pomalá, F/FSF = rychlá.</p>
+      <p class="note">📦 Balíček <b>633-060</b> (SIBA FST 2,5A = <b>T</b> 2,5A, pomalá) <b>do zesilovače nepatří nikam</b> – nech ho stranou. Do F3/F4 dej <b>K815 (F 2,5A)</b>, do F1/F2 <b>633-050 (T 4A)</b>. Nikdy nedávej do F3/F4 4A. Značení: T/FST = pomalá, F/FSF = rychlá.</p>
     </div>
     <style>.dbg{display:inline-block;margin:2px 0 8px;padding:3px 10px;border-radius:999px;font-size:14px}.dby{background:var(--missbg);color:var(--miss);border:1px solid var(--miss)}.dbn{background:var(--donebg);color:var(--ok);border:1px solid var(--ok)}#poradi table td,#poradi table th{vertical-align:top}#poradi .blk td{background:var(--trs);font-weight:700}@media(max-width:700px){#poradi table,#poradi tbody,#poradi tr,#poradi td{display:block;width:auto}#poradi thead{display:none}#poradi tr{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:6px 8px}#poradi tr.blk{border:0;padding:0;margin:14px 0 4px}#poradi td{border:0;padding:2px 0}#poradi tr:not(.blk) td:nth-child(1){display:none}#poradi tr:not(.blk) td:nth-child(3)::before{content:"Generátor: ";color:var(--mute)}#poradi tr:not(.blk) td:nth-child(4)::before{content:"Dělič: ";color:var(--mute)}#poradi tr:not(.blk) td:nth-child(5)::before{content:"Žárovka: ";color:var(--mute)}#poradi .scroll{overflow:visible}}</style><div class="oc" id="poradi" style="border:2px solid var(--tr)"><h3 style="margin-top:0">🗺️ Pořadí měření – co nejméně přepojování</h3>
 <p>Všechna měření osciloskopem (6 měření + kontrola podle Tesly) seřazená tak, aby ses vracel co nejméně. Měř nejdřív <b>celý levý kanál</b>, pak jednou přepoj na pravý. Kliknutím na název otevřeš podrobný návod.</p><p class="note"><b>Závazný postup krok za krokem</b> (zapojení, sonda 1X/10X, osciloskop, generátor, multimetr) je v sousední kartě <b>▶ Postup krok za krokem</b>. Měř podle ní.</p>
@@ -1962,9 +1962,9 @@ var M=[
 ['T12',60,51.8,'T','KC810 – vstupní dvojice koncového zesilovače R.'],
 ['T13',52,48.3,'T','KD138 (PNP) – budič L.'],
 ['T14',60,48.3,'T','KD138 (PNP) – budič R.'],
-['F3',45.5,48.6,'F','Pojistka F 2,5 A (rychlá) – výstup na reproduktor L.'],
-['F4',66.5,48.6,'F','Pojistka F 2,5 A (rychlá) – výstup na reproduktor R.'],
-['F1/F2',11.4,25,'F','Pojistky T 4 A (pomalé) – sekundár trafa. Jsou pod kabely u trafa.'],
+['F3',45.5,48.6,'F','Pojistka <b>F 2,5 A RYCHLÁ</b> – výstup na reproduktor L. 📦 Balíček <b>K815</b> „Pojistka trubičková 5×20 F 2,5A“ (10 ks). <b>Ne</b> T 2,5 A ani 4 A!'],
+['F4',66.5,48.6,'F','Pojistka <b>F 2,5 A RYCHLÁ</b> – výstup na reproduktor R. 📦 Balíček <b>K815</b> „Pojistka trubičková 5×20 F 2,5A“ (10 ks). <b>Ne</b> T 2,5 A ani 4 A!'],
+['F1/F2',11.4,25,'F','Pojistky <b>T 4 A POMALÉ</b> – sekundár trafa (pod kabely u trafa). 📦 Balíček <b>633-050</b> „SIBA FST 5×20 4A 250V“ (T4A). Do F3/F4 nikdy!'],
 ['R107',39,45.3,'R','10 Ω – Zobelův člen výstupu L (s C51).'],
 ['R97',38,47.2,'R','1 kΩ – bootstrap/budič L (s C49).'],
 ['R99',37.6,52.3,'R','560 Ω – bootstrap L.'],
