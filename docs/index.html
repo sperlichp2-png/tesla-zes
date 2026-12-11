@@ -1628,23 +1628,49 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="fot" hidden>
       <div class="photo" id="photo"><img src="deska2.jpg" alt="Hlavní deska opravovaného AZS 223 (vyr. č. 8865)" width="1400" height="1051"></div>
       <p class="note">Fotka opravovaného kusu (vyr. č. 8865), natočená stejně jako výkres DPS (Obr. 4): přední panel dole, trafo vlevo nahoře. Malé značky (gramo, korekce, budiče) jsou umístěné podle potisku desky na fotce – před vypájením ověř číslo přímo na DPS. Kondenzátory indikátoru jsou na svislé destičce 18592 – její fotka je níže. V bloku A jsou kromě označených i stříbrné styroflexové (C11–C14, RIAA), hnědé keramické a žluté fóliové – ty se nemění. Pozice C1/C2 jsou z výroby neosazené. Součástky bez značky najdeš podle bloku – klepni na rámeček. U značky je napětí, kam patří „+“; červený okraj a „+zem“ = záporná větev, „+“ na zem.</p><div id="sigpath" class="oc" style="margin-top:12px">
-<h3 style="margin-top:0">🔀 Cesta signálu – koncový zesilovač, levý kanál</h3>
-<p>Klikni na krok. Na fotce výš se rozsvítí součástky toho kroku a žlutá čára ukáže, kudy signál zatím prošel. Pravý kanál je stejný (čísla o 1 vyšší: C40, T12, T14, T16/T18, F4…). Fáze 2 (vstupy, předzesilovač, korekce, hlasitost) přibude později.</p>
-<p class="note">Jak signál sledovat: do AUX L pusť z generátoru sinus 1 kHz (asi 0,25 Vpp), hlasitost na polovinu, zesilovač přes žárovku, zátěž na REPRO L. Krokosvorka sondy <b>vždy na zemi</b> (svorka B zátěže), hrotem jdeš krok po kroku. Kde signál zmizí nebo se pokřiví, tam hledej.</p>
+<h3 style="margin-top:0">🔀 Cesta signálu – levý kanál</h3>
+<p>Vyber část a klikni na krok. Na fotce výš se rozsvítí součástky (nebo blok) toho kroku a žlutá čára ukáže, kudy signál zatím prošel. Pravý kanál je stejný (čísla o 1 vyšší: T8/T10, C40, T12, T14, T16/T18, F4…).</p>
+<p class="note">Jak signál sledovat: do vstupu pusť z generátoru sinus 1 kHz (AUX: asi 0,25 Vpp; PHONO: jen 0,01–0,02 Vpp), hlasitost na polovinu, zesilovač přes žárovku, zátěž na REPRO L. Krokosvorka sondy <b>vždy na zemi</b> (svorka B zátěže), hrotem jdeš krok po kroku. Kde signál zmizí nebo se pokřiví, tam hledej. Popis vychází ze schématu v aplikaci; polohy součástek bez značky na fotce najdeš podle bloku.</p>
+<div id="sigtabs" style="display:flex;gap:6px;margin:8px 0"><button type="button" data-ph="0" aria-pressed="true">① Vstupy → korekce</button><button type="button" data-ph="1" aria-pressed="false">② Koncový zesilovač</button></div>
 <div id="sigbtns" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>
 <div id="siginfo" class="warn" style="background:var(--havebg);border-left-color:#1a5fd0">Vyber krok.</div>
 </div>
 <style>
-.photo.sigmode .mk:not(.sig),.photo.sigmode .mk2:not(.sig),.photo.sigmode .zone{opacity:.2}
+.photo.sigmode .mk:not(.sig),.photo.sigmode .mk2:not(.sig),.photo.sigmode .zone:not(.sig){opacity:.2}
 .photo.sigmode .fhide.sig{display:block!important}
-.photo .sig{box-shadow:0 0 0 3px #ffd500,0 0 12px 4px rgba(255,213,0,.8);z-index:6!important;opacity:1!important}
+.photo .mk.sig,.photo .mk2.sig{box-shadow:0 0 0 3px #ffd500,0 0 12px 4px rgba(255,213,0,.8);z-index:6!important;opacity:1!important}
+.photo .zone.sig{outline:3px solid #ffd500;box-shadow:0 0 14px 4px rgba(255,213,0,.7);opacity:1!important;z-index:5}
 #sigsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-#sigbtns button{padding:6px 10px;border-radius:8px;border:1.5px solid var(--tr);background:#fff;font-weight:700;cursor:pointer}
-#sigbtns button[aria-pressed=true]{background:#1a5fd0;color:#fff;border-color:#1a5fd0}
+#sigbtns button,#sigtabs button{padding:6px 10px;border-radius:8px;border:1.5px solid var(--tr);background:#fff;font-weight:700;cursor:pointer}
+#sigbtns button[aria-pressed=true],#sigtabs button[aria-pressed=true]{background:#1a5fd0;color:#fff;border-color:#1a5fd0}
 </style>
 <script>
 (function(){
-var S=[
+var S2=[
+{n:'1 · Vstupy',ids:['zone:H'],pts:[[70,12]],
+ h:'<b>Vstupní konektory</b> (vzadu): <b>CD/AUX</b> (cinch), <b>TUNER</b> a <b>TAPE</b> (DIN) – linková úroveň, stovky mV. <b>PHONO</b> (DIN) – přenoska gramofonu, jen jednotky mV, proto jde nejdřív přes gramo předzesilovač (krok 2). Ostatní vstupy jdou rovnou na přepínač (krok 3).',
+ m:'<b>Osciloskop:</b> na středu cinche AUX L stejný signál, jaký dává generátor. <b>Multimetr Ω (vypnuto):</b> plášť cinche ~0 Ω proti zemi.'},
+{n:'2 · Gramo předzesilovač',ids:['C3','T1','T3–T6 L'],pts:[[82.5,25.3],[83.2,32.6],[83,41]],
+ h:'<b>Gramo předzesilovač (jen vstup PHONO): C3 → T1 → T3 → T5.</b> Zesílí slabý signál přenosky (jednotky mV) asi na úroveň ostatních vstupů a zároveň provede <b>korekci RIAA</b>: desky se nahrávají s potlačenými basy a zdůrazněnými výškami a tento stupeň to vrací zpět (basy zesílí víc než výšky). C3 je vazební kondenzátor na vstupu.',
+ m:'<b>Multimetr DC:</b> napětí na T1, T3, T5 porovnej s tabulkou „Napětí na elektrodách“ na schématu a s pravým kanálem (T2, T4, T6). <b>Osciloskop:</b> do PHONO pusť jen pár mV (generátor 0,01–0,02 Vpp); na výstupu (za C17) musí být signál výrazně větší, na 100 Hz víc než na 10 kHz.'},
+{n:'3 · Přepínač vstupů',ids:['zone:C'],pts:[[64,69]],
+ h:'<b>Přepínače S1–S4</b> (tlačítka PHONO, TUNER, CD/AUX, TAPE) vybírají zdroj. Z gramo předzesilovače jde signál přes <b>C17 a R25</b> na S1. <b>S4 (TAPE)</b> přepíná mezi zdrojem a magnetofonem (monitor). Přes <b>R37/R38</b> jde signál zvoleného zdroje i na výstup pro nahrávání (TAPE). Za přepínači pokračuje signál přes <b>R39 (12 kΩ)</b> k potenciometru hlasitosti.',
+ m:'<b>Osciloskop:</b> signál zvoleného vstupu se objeví za přepínačem (na R39); při jiném tlačítku zmizí. Chrastí, mizí nebo jde jen jeden kanál → špinavé kontakty přepínače: kontaktní sprej a několikrát stisknout.'},
+{n:'4 · Hlasitost P1 a loudness',ids:['P1','zone:B'],pts:[[91.5,58]],
+ h:'<b>P1 (100 kΩ/Y, tandem) – hlasitost.</b> Dělič napětí: z běžce jde dál jen část signálu. <b>Loudness (S6)</b> připojí k P1 obvody <b>R41 + C21</b> (zdůrazní výšky) a <b>C23 + R43</b> (zdůrazní basy). Při tichém poslechu tak přidá basy a výšky, které ucho potichu slyší hůř.',
+ m:'<b>Osciloskop:</b> na horním konci P1 plný signál, na běžci podle polohy knoflíku (vlevo nula). Skoky nebo praskání při otáčení → špinavý potenciometr. Loudness ověříš měřením T3.'},
+{n:'5 · Zesilovač T7 + T9',ids:['T7','T9','C31'],pts:[[39.6,77.5],[31.8,76.5],[37.5,75.5]],
+ h:'<b>T7 (KC238C) a T9 (KC308B) – linkový zesilovač před korekcemi.</b> Přes <b>C25</b> a <b>R45</b> dostane signál z běžce hlasitosti, zesílí ho a přes <b>C31</b> pošle ke korekcím a balanci. Pravý kanál: T8, T10, C32.',
+ m:'<b>Multimetr DC:</b> napětí T7/T9 porovnej s tabulkou na schématu (řádky T7,T8 a T9,T10) a s pravým kanálem. <b>Osciloskop:</b> za C31 větší signál než na běžci P1, stejný tvar. Napájení stupně +22 V (přes R61).'},
+{n:'6 · Balance P2',ids:['P2'],pts:[[43.2,69]],
+ h:'<b>P2 (10 kΩ/N, tandem) – balance.</b> Při otáčení jednomu kanálu signál ubírá (svádí ho přes R59 k zemi), druhému nechává. Ve středu jsou oba kanály stejné.',
+ m:'<b>Osciloskop:</b> s balancí ve středu stejný signál v L i R; při otočení na jednu stranu má druhý kanál klesat. Kanál „vypadává“ nebo praská → špinavý P2.'},
+{n:'7 · Korekce P4, P3 → C39',ids:['P4','P3','C39'],pts:[[27.9,69],[35,69],[48.8,54.9]],
+ h:'<b>Korekce: P4 (basy, 50 kΩ/N) a P3 (výšky, 50 kΩ/N).</b> Signál přichází přes <b>R63 a R65</b>. Síť s P4, C35 (basy) a P3, C37 (výšky) je zapojená ve <b>zpětné vazbě koncového zesilovače</b> – druhý konec sítě vede přes <b>R77/R75</b> z výstupu. Ze středu sítě jde signál přes <b>C39</b> do koncového zesilovače (fáze 1, krok 1). Ve středové poloze knoflíků je přenos rovný.',
+ m:'<b>Osciloskop:</b> měření T2 (63 Hz a 16 kHz, ±13 dB). Bez signálu ve středové poloze: výstup stejný na 63 Hz, 1 kHz i 16 kHz (měření T6). Skoky při otáčení → špinavé potenciometry.'}
+];
+
+var S1=[
 {n:'1 · C39',ids:['C39'],pts:[[48.8,54.9]],
  h:'<b>C39 (10 µF) – vazební kondenzátor, vstup koncového zesilovače.</b> Signál sem přichází z korekcí (fáze 2). C39 <b>propustí střídavý signál</b> (hudbu) do báze T11 a <b>zastaví stejnosměrné napětí</b>, aby předchozí stupeň neposouval pracovní bod koncového zesilovače.',
  m:'<b>Osciloskop:</b> na obou nožičkách C39 stejný malý sinus (desetiny voltu). Za kondenzátorem chybí → C39 je přerušený (vyschlý). <b>Multimetr DC:</b> na straně k T11 asi 0 V (naměřeno: pár mV).'},
@@ -1670,10 +1696,11 @@ var S=[
  h:'<b>R107 (10 Ω) + C51 (150 nF) – Zobelův člen.</b> Na velmi vysokých kmitočtech dává zesilovači stálou zátěž, aby nekmital s dlouhým kabelem k reproduktoru. <b>F3 (F 2,5 A, rychlá)</b> chrání reproduktor a koncový stupeň. Dál signál jde přes tlačítko reproduktorů (S7) do zdířky <b>REPRO L</b>.',
  m:'<b>Osciloskop:</b> na svorce reproduktoru stejný sinus jako na emitoru T15. Za F3 chybí → přepálená pojistka nebo vypnuté tlačítko reproduktorů. <b>Multimetr Ω (vypnuto):</b> F3 ~0 Ω.'}
 ];
-var bt=document.getElementById('sigbtns'),inf=document.getElementById('siginfo');
-bt.innerHTML=S.map(function(s,i){return '<button type="button" data-k="'+i+'" aria-pressed="false">'+s.n+'</button>'}).join('')+'<button type="button" data-k="-1">✕ Vypnout</button>';
+var P=[S2,S1],cur=0;
+var bt=document.getElementById('sigbtns'),inf=document.getElementById('siginfo'),tb=document.getElementById('sigtabs');
+function draw(){var S=P[cur];bt.innerHTML=S.map(function(s,i){return '<button type="button" data-k="'+i+'" aria-pressed="false">'+s.n+'</button>'}).join('')+'<button type="button" data-k="-1">✕ Vypnout</button>'}
 function ph(){return document.getElementById('photo')}
-function show(k){var p=ph();if(!p)return;
+function show(k){var p=ph();if(!p)return;var S=P[cur];
  p.querySelectorAll('.sig').forEach(function(e){e.classList.remove('sig')});
  var sv=document.getElementById('sigsvg');if(sv)sv.remove();
  bt.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.k===k))});
@@ -1681,11 +1708,14 @@ function show(k){var p=ph();if(!p)return;
  p.classList.add('sigmode');var s=S[k];
  p.querySelectorAll('.mk,.mk2').forEach(function(e){var ids=e.dataset.ids?e.dataset.ids.split(','):[e.textContent.trim()];
   if(ids.some(function(x){return s.ids.indexOf(x)>=0}))e.classList.add('sig')});
+ s.ids.forEach(function(x){if(x.indexOf('zone:')===0){var z=p.querySelector('.zone[data-z="'+x.slice(5)+'"]');if(z)z.classList.add('sig')}});
  var pts=[];for(var i=0;i<=k;i++)pts=pts.concat(S[i].pts);
- p.insertAdjacentHTML('beforeend','<svg id="sigsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+pts.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="#ffd500" stroke-width="0.5" stroke-linejoin="round" stroke-dasharray="1.2 0.6" vector-effect="non-scaling-stroke" style="stroke-width:4px"/></svg>');
+ p.insertAdjacentHTML('beforeend','<svg id="sigsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+pts.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="#ffd500" stroke-linejoin="round" stroke-dasharray="1.2 0.6" vector-effect="non-scaling-stroke" style="stroke-width:4px"/></svg>');
  inf.innerHTML='<p style="margin:0 0 6px">'+s.h+'</p><p style="margin:0">'+s.m+'</p>';
  var t=p.querySelector('.sig');if(t&&t.scrollIntoView)t.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}
 bt.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)show(+b.dataset.k)});
+tb.addEventListener('click',function(e){var b=e.target.closest('[data-ph]');if(!b)return;show(-1);cur=+b.dataset.ph;tb.querySelectorAll('[data-ph]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});draw()});
+draw();
 })();
 </script>
 
@@ -2015,10 +2045,10 @@ var M=[
 ['T2',89.6,32.6,'T','KC309F (PNP) – vstup gramo, pravý kanál.'],
 ['T3–T6 L',83,41,'T','KC238B / KC237B – zesílení a výstup RIAA, levý kanál (detail ve fotkách „Tranzistory T1–T14“).'],
 ['T3–T6 R',89.6,41,'T','KC238B / KC237B – zesílení a výstup RIAA, pravý kanál.'],
-['T8',39.3,61.5,'T','KC238C – vstup korekcí.'],
-['T10',33.2,63,'T','KC308B – výstup korekcí.'],
-['T7',39.6,77.5,'T','KC238C – vstup korekcí (druhý kanál).'],
-['T9',31.8,76.5,'T','KC308B – výstup korekcí (druhý kanál).'],
+['T8',39.3,61.5,'T','KC238C – linkový zesilovač před korekcemi, pravý kanál (podle schématu: P1R → T8).'],
+['T10',33.2,63,'T','KC308B – linkový zesilovač před korekcemi, pravý kanál.'],
+['T7',39.6,77.5,'T','KC238C – linkový zesilovač před korekcemi, levý kanál (podle schématu: P1L → T7).'],
+['T9',31.8,76.5,'T','KC308B – linkový zesilovač před korekcemi, levý kanál.'],
 ['T11',51.8,52,'T','KC810 – vstupní dvojice koncového zesilovače L (v bílé sponě, měnit jen jako pár).'],
 ['T12',60,51.8,'T','KC810 – vstupní dvojice koncového zesilovače R.'],
 ['T13',52,48.3,'T','KD138 (PNP) – budič L.'],
