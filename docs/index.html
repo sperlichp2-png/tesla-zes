@@ -2787,9 +2787,10 @@ var V=[['postup','🏠','Postup'],['deska','🗺️','Deska'],['postupy','🔧',
 var nav=el('nav',{'class':'nav3'+(mob?' mNav':''),'aria-label':'Hlavní menu'});
 V.forEach(function(v){var b=el('button',{type:'button','data-v':v[0]},'<i>'+v[1]+'</i>'+v[2]);b.onclick=function(){navTo(v[0]==='deska'?(cur3sub||'schema'):v[0])};nav.appendChild(b)});
 if(mob)document.body.appendChild(nav);else{var hd=document.querySelector('header.top'),pr=hd.querySelector('.prof');hd.insertBefore(nav,pr?pr.nextSibling:null)}
-var sw=el('div',{id:'deskaSw'},'<button type="button" data-s="schema">🗺 Schéma a výkresy</button><button type="button" data-s="fotka">📷 Fotka desky</button><button type="button" data-go="shop">🛒 Co dokoupit</button>');
+var sw=el('div',{id:'deskaSw'},'<button type="button" data-s="schema">🗺 Schéma a výkresy</button><button type="button" data-s="fotka">📷 Fotka desky</button><button type="button" data-sig="1">🔀 Cesta signálu</button><button type="button" data-go="shop">🛒 Co dokoupit</button>');
 sec.insertBefore(sw,pv.nextSibling);
 sw.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)navTo(b.dataset.s)});
+sw.addEventListener('click',function(e){if(!e.target.closest('[data-sig]'))return;navTo('fotka');setTimeout(function(){var g=document.getElementById('sigpath');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},350)});
 [].forEach.call(document.querySelectorAll('aside .panel'),function(p){if(!p.id&&/Na co si dát pozor/.test(p.textContent))p.id='pozor'});
 var MAP={'':'postup',postup:'postup',schema:'deska',deska:'deska',fotka:'deska',mereni:'postupy',postupy:'postupy',wiki:'wiki',navod:'pristroje',pristroje:'pristroje',manualy:'manualy'};
 var ORIG={postup:'schema',deska:'schema',postupy:'mereni',wiki:'wiki',pristroje:'navod',manualy:'schema'};
