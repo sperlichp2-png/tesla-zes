@@ -1627,7 +1627,68 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="navv" hidden></div>
     <div id="fot" hidden>
       <div class="photo" id="photo"><img src="deska2.jpg" alt="Hlavní deska opravovaného AZS 223 (vyr. č. 8865)" width="1400" height="1051"></div>
-      <p class="note">Fotka opravovaného kusu (vyr. č. 8865), natočená stejně jako výkres DPS (Obr. 4): přední panel dole, trafo vlevo nahoře. Malé značky (gramo, korekce, budiče) jsou umístěné podle potisku desky na fotce – před vypájením ověř číslo přímo na DPS. Kondenzátory indikátoru jsou na svislé destičce 18592 – její fotka je níže. V bloku A jsou kromě označených i stříbrné styroflexové (C11–C14, RIAA), hnědé keramické a žluté fóliové – ty se nemění. Pozice C1/C2 jsou z výroby neosazené. Součástky bez značky najdeš podle bloku – klepni na rámeček. U značky je napětí, kam patří „+“; červený okraj a „+zem“ = záporná větev, „+“ na zem.</p>
+      <p class="note">Fotka opravovaného kusu (vyr. č. 8865), natočená stejně jako výkres DPS (Obr. 4): přední panel dole, trafo vlevo nahoře. Malé značky (gramo, korekce, budiče) jsou umístěné podle potisku desky na fotce – před vypájením ověř číslo přímo na DPS. Kondenzátory indikátoru jsou na svislé destičce 18592 – její fotka je níže. V bloku A jsou kromě označených i stříbrné styroflexové (C11–C14, RIAA), hnědé keramické a žluté fóliové – ty se nemění. Pozice C1/C2 jsou z výroby neosazené. Součástky bez značky najdeš podle bloku – klepni na rámeček. U značky je napětí, kam patří „+“; červený okraj a „+zem“ = záporná větev, „+“ na zem.</p><div id="sigpath" class="oc" style="margin-top:12px">
+<h3 style="margin-top:0">🔀 Cesta signálu – koncový zesilovač, levý kanál</h3>
+<p>Klikni na krok. Na fotce výš se rozsvítí součástky toho kroku a žlutá čára ukáže, kudy signál zatím prošel. Pravý kanál je stejný (čísla o 1 vyšší: C40, T12, T14, T16/T18, F4…). Fáze 2 (vstupy, předzesilovač, korekce, hlasitost) přibude později.</p>
+<p class="note">Jak signál sledovat: do AUX L pusť z generátoru sinus 1 kHz (asi 0,25 Vpp), hlasitost na polovinu, zesilovač přes žárovku, zátěž na REPRO L. Krokosvorka sondy <b>vždy na zemi</b> (svorka B zátěže), hrotem jdeš krok po kroku. Kde signál zmizí nebo se pokřiví, tam hledej.</p>
+<div id="sigbtns" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>
+<div id="siginfo" class="warn" style="background:var(--havebg);border-left-color:#1a5fd0">Vyber krok.</div>
+</div>
+<style>
+.photo.sigmode .mk:not(.sig),.photo.sigmode .mk2:not(.sig),.photo.sigmode .zone{opacity:.2}
+.photo.sigmode .fhide.sig{display:block!important}
+.photo .sig{box-shadow:0 0 0 3px #ffd500,0 0 12px 4px rgba(255,213,0,.8);z-index:6!important;opacity:1!important}
+#sigsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#sigbtns button{padding:6px 10px;border-radius:8px;border:1.5px solid var(--tr);background:#fff;font-weight:700;cursor:pointer}
+#sigbtns button[aria-pressed=true]{background:#1a5fd0;color:#fff;border-color:#1a5fd0}
+</style>
+<script>
+(function(){
+var S=[
+{n:'1 · C39',ids:['C39'],pts:[[48.8,54.9]],
+ h:'<b>C39 (10 µF) – vazební kondenzátor, vstup koncového zesilovače.</b> Signál sem přichází z korekcí (fáze 2). C39 <b>propustí střídavý signál</b> (hudbu) do báze T11 a <b>zastaví stejnosměrné napětí</b>, aby předchozí stupeň neposouval pracovní bod koncového zesilovače.',
+ m:'<b>Osciloskop:</b> na obou nožičkách C39 stejný malý sinus (desetiny voltu). Za kondenzátorem chybí → C39 je přerušený (vyschlý). <b>Multimetr DC:</b> na straně k T11 asi 0 V (naměřeno: pár mV).'},
+{n:'2 · R79, R81, C41',ids:['R79','R81','C41'],pts:[[45.5,54.2],[42,53],[39.5,54.4]],
+ h:'<b>R79 + R81 (2× 22 kΩ) a C41 (220 µF) – stejnosměrná zpětná vazba.</b> Přivádí stejnosměrné napětí z <b>výstupu</b> zpět na bázi T11. Zesilovač tím sám drží výstup kolem 0 V (ofset). C41 uprostřed svede <b>střídavý</b> signál na zem, takže tato cesta řídí jen stejnosměrný stav; zesílení hudby určuje jiná zpětná vazba (přes korekce, R77/R75).',
+ m:'<b>Multimetr DC (rozsah 200 mV):</b> výstup (emitor T15) → živá nožička C41 → báze T11. Napětí má plynule klesat. Velký ofset tu vzniká proudem báze T11 přes 44 kΩ. <b>Osciloskop:</b> na živé nožičce C41 skoro žádný signál – když tam je velký, C41 je vadný.'},
+{n:'3 · T11 (+R87, R83)',ids:['T11','R87'],pts:[[51.8,52],[49,52]],
+ h:'<b>T11 (KC810, dvojice v bílé sponě) – vstupní diferenciální pár.</b> Porovnává <b>vstup</b> (levá báze) s <b>výstupem</b> (přes zpětnou vazbu) a rozdíl pošle dál. Pravá báze je přes <b>R87 (1 kΩ)</b> na zemi. <b>R83 (27 kΩ)</b> z emitorů na −25 V dává oběma tranzistorům společný proud (na fotce není vyznačený).',
+ m:'<b>Multimetr DC:</b> kolektory +25/26 V, báze ~0 V (pár mV), emitory −0,6 V. Totéž v pravém kanálu (T12). <b>Osciloskop:</b> na bázi malý signál jako za C39. Jiná napětí než v pravém kanálu → podezřelý pár nebo R83.'},
+{n:'4 · R85',ids:['R85'],pts:[[51.5,46.2]],
+ h:'<b>R85 (2,2 kΩ) – zátěž v kolektoru T11.</b> Proud z T11 na něm vytvoří napětí, které budí T13. Spolu s R83 určuje, jak se proud dělí mezi oba tranzistory páru.',
+ m:'<b>Multimetr DC:</b> na R85 asi 0,5 V (konec u T13 kolem +24,5 V, druhý na +25 V). 0 V → T11 nevede; mnohem víc → T13 nebo R85 vadný.'},
+{n:'5 · T13 (+C45/C47, R101)',ids:['T13','C45/C47','R101'],pts:[[52,48.3],[48.3,49.4],[50.5,44.8]],
+ h:'<b>T13 (KD138, PNP) – budič, napěťový zesilovač.</b> Tady se signál <b>zesílí nejvíc</b> – z desetin voltu na skoro plný rozkmit výstupu. <b>C45 (47 pF) a C47 (22 pF)</b> omezují zesílení na velmi vysokých kmitočtech, aby zesilovač nekmital (neměnit!). <b>R101 (22 Ω)</b> s C43 dělá čisté napájení +25 V pro budiče.',
+ m:'<b>Multimetr DC:</b> ploška (kolektor) T13 asi +1,1 V (naměřeno), C43 +26 V. <b>Osciloskop:</b> na kolektoru T13 už velký sinus, podobný jako na výstupu. Malý nebo žádný → T13, R85 nebo C45/C47.'},
+{n:'6 · D6–D8, R97, R99, C49',ids:['R97','R99','C49'],pts:[[38,47.2],[37.6,52.3],[38.5,49.6]],
+ h:'<b>D6–D8 (3× dioda) – předpětí koncových tranzistorů.</b> Drží mezi bázemi T15 a T17 stálé napětí, aby oba byly trochu otevřené i bez signálu (klidový proud) – jinak by vznikalo přechodové zkreslení (Měření 4). Na fotce nejsou vyznačené. <b>R97 (1 kΩ), R99 (560 Ω) a C49 (100 µF) – bootstrap:</b> drží proud budiče stálý i při velkém rozkmitu, takže zesilovač dosáhne vyššího výkonu.',
+ m:'<b>Multimetr DC:</b> na diodách D6–D8 dohromady asi 3× 0,6 V. C49: na nožičce u R97/R99 <b>záporné napětí</b> (ověřeno měřením), + strana je u výstupu. <b>Osciloskop:</b> signál na obou koncích diod skoro stejný.'},
+{n:'7 · T15, T17',ids:['T15','T17'],pts:[[51,30.4],[40.4,30.4]],
+ h:'<b>T15 (KD367A, horní) a T17 (KD368A, dolní) – koncové tranzistory.</b> Napětí už nezesilují, ale dodávají <b>velký proud</b> do reproduktoru. T15 obsluhuje kladné půlvlny (z +26 V), T17 záporné (z −26 V). Mezi jejich emitory je výstup.',
+ m:'<b>Multimetr DC:</b> pouzdro T15 +26 až +28 V, T17 −26 až −28 V, emitor (výstup) = ofset (L 180 mV, R 85 mV). <b>Osciloskop:</b> na výstupu sinus stejný jako na kolektoru T13. Chybí jedna půlvlna → vadný T15 nebo T17 (podle toho která).'},
+{n:'8 · R107+C51, F3 → repro',ids:['R107','C51','F3'],pts:[[39,45.3],[42.2,46],[45.5,48.6]],
+ h:'<b>R107 (10 Ω) + C51 (150 nF) – Zobelův člen.</b> Na velmi vysokých kmitočtech dává zesilovači stálou zátěž, aby nekmital s dlouhým kabelem k reproduktoru. <b>F3 (F 2,5 A, rychlá)</b> chrání reproduktor a koncový stupeň. Dál signál jde přes tlačítko reproduktorů (S7) do zdířky <b>REPRO L</b>.',
+ m:'<b>Osciloskop:</b> na svorce reproduktoru stejný sinus jako na emitoru T15. Za F3 chybí → přepálená pojistka nebo vypnuté tlačítko reproduktorů. <b>Multimetr Ω (vypnuto):</b> F3 ~0 Ω.'}
+];
+var bt=document.getElementById('sigbtns'),inf=document.getElementById('siginfo');
+bt.innerHTML=S.map(function(s,i){return '<button type="button" data-k="'+i+'" aria-pressed="false">'+s.n+'</button>'}).join('')+'<button type="button" data-k="-1">✕ Vypnout</button>';
+function ph(){return document.getElementById('photo')}
+function show(k){var p=ph();if(!p)return;
+ p.querySelectorAll('.sig').forEach(function(e){e.classList.remove('sig')});
+ var sv=document.getElementById('sigsvg');if(sv)sv.remove();
+ bt.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.k===k))});
+ if(k<0){p.classList.remove('sigmode');inf.innerHTML='Vyber krok.';return}
+ p.classList.add('sigmode');var s=S[k];
+ p.querySelectorAll('.mk,.mk2').forEach(function(e){var ids=e.dataset.ids?e.dataset.ids.split(','):[e.textContent.trim()];
+  if(ids.some(function(x){return s.ids.indexOf(x)>=0}))e.classList.add('sig')});
+ var pts=[];for(var i=0;i<=k;i++)pts=pts.concat(S[i].pts);
+ p.insertAdjacentHTML('beforeend','<svg id="sigsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+pts.map(function(q){return q.join(',')}).join(' ')+'" fill="none" stroke="#ffd500" stroke-width="0.5" stroke-linejoin="round" stroke-dasharray="1.2 0.6" vector-effect="non-scaling-stroke" style="stroke-width:4px"/></svg>');
+ inf.innerHTML='<p style="margin:0 0 6px">'+s.h+'</p><p style="margin:0">'+s.m+'</p>';
+ var t=p.querySelector('.sig');if(t&&t.scrollIntoView)t.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}
+bt.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)show(+b.dataset.k)});
+})();
+</script>
+
       <h2 style="font-size:26px;margin:26px 0 8px">Detail bloků</h2>
       <p class="note" style="margin-top:0">Žlutě kondenzátory k výměně, červeně záporné větve a pojistky, zeleně fóliové a keramické (neměnit), modře orientace. Klepni na blok pro zvětšení.</p>
       <div class="blkimgs"><figure><a href="#b_gramo" class="zoom"><img src="b_gramo.jpg" alt="Blok A – gramo předzesilovač" loading="lazy" width="1200" height="2000"></a><figcaption>A – gramo předzesilovač</figcaption></figure><figure><a href="#b_hlas" class="zoom"><img src="b_hlas.jpg" alt="Blok B – hlasitost a ±16 V" loading="lazy" width="1200" height="2000"></a><figcaption>B – hlasitost a ±16 V</figcaption></figure><figure><a href="#b_kor" class="zoom"><img src="b_kor.jpg" alt="Blok D – korekce a napájení navíc" loading="lazy" width="1200" height="2000"></a><figcaption>D – korekce a napájení navíc</figcaption></figure><figure><a href="#b_budL" class="zoom"><img src="b_budL.jpg" alt="Blok E – budiče, levý kanál" loading="lazy" width="1200" height="2000"></a><figcaption>E – budiče, levý kanál</figcaption></figure><figure><a href="#b_budR" class="zoom"><img src="b_budR.jpg" alt="Blok E – budiče, pravý kanál" loading="lazy" width="1200" height="2000"></a><figcaption>E – budiče, pravý kanál</figcaption></figure><figure><a href="#b_konc" class="zoom"><img src="b_konc.jpg" alt="Blok F – koncové tranzistory" loading="lazy" width="1200" height="2000"></a><figcaption>F – koncové tranzistory</figcaption></figure><figure><a href="#b_zdroj" class="zoom"><img src="b_zdroj.jpg" alt="Blok G – zdroj" loading="lazy" width="1200" height="2000"></a><figcaption>G – zdroj</figcaption></figure></div>
