@@ -2315,7 +2315,7 @@ function openZone(zn){
 .badge.ok{background:var(--ok);color:#fff}.badge.part{background:#e8a400;color:#000}.badge.no{background:var(--line);color:var(--ink)}
 #modelv{display:none}
 body.om #modelv.on{display:block}
-body.om #sch,body.om #fot,body.om #mer,body.om .prog,body.om aside,body.om #vFot,body.om #vMer,body.om .ctrl [data-f]{display:none!important}
+body.om #sch,body.om #fot,body.om #mer,body.om .prog,body.om aside,body.om .ctrl [data-f]{display:none!important} body.om.nows #vFot,body.om.nows #vMer{display:none!important} body.om #modelv[data-v=fot]>[data-v]:not([data-v=fot]):not([data-v=all]),body.om #modelv[data-v=mer]>[data-v]:not([data-v=mer]):not([data-v=all]),body.om #modelv[data-v=sch]>[data-v]:not([data-v=sch]):not([data-v=all]){display:none!important}
 .mv-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mv-card{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px;margin:12px 0}
 .mv-card h3{margin:0 0 8px;font-size:20px}
@@ -2470,8 +2470,9 @@ var mv=document.createElement('div');mv.id='modelv';
 var sec=document.querySelector('main>section');if(sec)sec.insertBefore(mv,sec.firstChild);
 var h1=document.querySelector('header.top h1'),h1o=h1?h1.textContent:'';
 var vS=document.getElementById('vSch'),vSo=null;
-function setTab(om){if(!vS)return;if(vSo===null)vSo=vS.innerHTML;var mob=!!vS.closest('.mNav');vS.innerHTML=om?(mob?'<i>📋</i>Podklady':'📋 Podklady'):vSo}
-function vis(){var om=document.body.classList.contains('om'),h=location.hash.slice(1);mv.classList.toggle('on',om&&h!=='wiki'&&h!=='navod')}
+function setTab(om){if(!vS)return;if(vSo===null)vSo=vS.innerHTML;var mob=!!vS.closest('.mNav'),full=document.body.classList.contains('om')&&!document.body.classList.contains('nows');vS.innerHTML=om&&!full?(mob?'<i>📋</i>Podklady':'📋 Podklady'):vSo}
+function vis(){var B=document.body.classList,om=B.contains('om'),h=location.hash.slice(1).split('/')[0],nw=B.contains('nows'),dk=B.contains('v3-deska')||h==='fotka'||h==='deska'||h==='schema',pu=B.contains('v3-postupy')||h==='mereni'||h==='postupy',ot=B.contains('v3-wiki')||B.contains('v3-pristroje')||B.contains('v3-manualy')||h==='wiki'||h==='navod';mv.classList.toggle('on',om&&!ot&&(!nw||!(dk||pu)));mv.dataset.v=nw?'':(dk?'fot':pu?'mer':'sch')}
+window.azsVis=vis;
 addEventListener('hashchange',vis);
 function figPanel(b){var p=window.azsGetProf?azsGetProf():null,x=p&&BY[modelOf(p)];if(!x||!x.figs)return;var f=x.figs[+b.dataset.fig],id='fp_'+b.dataset.it+'_'+b.dataset.fig,ex=document.getElementById(id);
  if(ex){ex.remove();b.classList.remove('on');return}
@@ -2543,7 +2544,7 @@ mv.addEventListener('change',function(e){var c=e.target.closest&&e.target.closes
 function modelOf(p){var m=p?(p.m||'azs223'):'azs223';if(m==='vlastni'&&/rs\s*-?\s*33[48]/i.test((p.vn||'')+' '+(p.n||'')))m='rs334';return m}
 function render(){
  var p=window.azsGetProf?azsGetProf():null,m=modelOf(p),om=m!=='azs223';
- document.body.classList.toggle('om',om);setTab(om);
+ document.body.classList.toggle('om',om);var xx=BY[m];document.body.classList.toggle('nows',!(om&&xx&&(xx.ws||xx.steps)));setTab(om);
  var mn=(m==='vlastni'?(p.vn||'Vlastní přístroj'):BY[m]?BY[m].n:m);if(h1)h1.textContent=om?(p.n&&p.n.indexOf(mn)<0?mn+' – '+p.n:mn):h1o;
  vis();if(!om){mv.innerHTML='';return}
  var x=BY[m]||{n:p.vn||m,t:'zes'},req=REQ[x.t]||REQ.zes,st=getS(p.id),nReq=req.filter(function(r){return r[3]}).length,
@@ -2588,6 +2589,11 @@ function render(){
   h+='<p class="hint" style="margin:8px 0 0">Údaje jsou z uvedených zdrojů. Nic z toho jsem neměřil na tvém kusu.</p></details>'}
  h+='<div class="mv-card"><h3>Co můžeš používat už teď</h3><ul style="margin:0;padding-left:20px"><li><a href="#wiki">📖 Wiki – základy součástek</a> (platí pro každý přístroj)</li><li><a href="#pristroje">🧰 Přístroje – návod a školení osciloskopu</a></li><li>Odškrtávání součástek, fotka desky se značkami a měření vzniknou s kompletní stránkou.</li></ul></div>';
  mv.innerHTML=h;
+ [].forEach.call(mv.children,function(c){var t=(c.querySelector('h3,summary')||{}).textContent||'',v='sch';
+  if(c.classList.contains('mv-h')||c.id==='askCard')v='all';
+  else if(c.id==='wsCard'||/^🛒|^🖼|^🧾/.test(t))v='fot';
+  else if(/^📐|^▶|^📖|^📏/.test(t))v='mer';
+  c.dataset.v=v});vis();
  req.forEach(function(r){showPh(p.id,r[0])});
  listF(p.id+'|').then(function(a){function fill(id,keys){var el=document.getElementById(id);if(!el)return;var f=a.filter(function(x){return keys.indexOf(x.k.split('|')[1])>=0});
   el.innerHTML=f.length?'':'<span class="hint">Zatím nic – nahraj v kartě výše.</span>';
@@ -2785,10 +2791,10 @@ body:not(.v3-deska) header.top>p,body:not(.v3-deska) .ctrl{display:none!importan
 body:not(.v3-deska):not(.v3-postup) .prog{display:none!important}
 #vSch,#vFot,#vMer,#vWiki,#vNav{display:none!important}
 .mNav:not(.nav3){display:none!important}
-body.om:not(.v3-postup) #modelv{display:none!important}
-body.om.v3-postup #modelv{display:block!important}
+body.om:not(.v3-postup):not(.v3-deska):not(.v3-postupy) #modelv,body.om.nows:not(.v3-postup) #modelv{display:none!important}
+body.om.v3-postup #modelv,body.om:not(.nows).v3-deska #modelv,body.om:not(.nows).v3-postupy #modelv{display:block!important}
 body.om #postupv{display:none!important}
-body.om .nav3 [data-v=deska],body.om .nav3 [data-v=postupy]{display:none}
+body.om.nows .nav3 [data-v=deska],body.om.nows .nav3 [data-v=postupy]{display:none} body.om #deskaSw{display:none!important}
 body.om #tovarni{display:none}
 body:not(.v3-deska) #deskaSw{display:none}
 .nav3{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
@@ -2929,6 +2935,7 @@ window.view=function(k){k=(k||'').split('/')[0];var v=MAP[k];if(!v){v='postup'}
  [].forEach.call(nav.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
  [].forEach.call(sw.querySelectorAll('[data-s]'),function(b){b.setAttribute('aria-pressed',b.dataset.s===o)});
  if(v==='postup')renderP();
+ if(window.azsVis)azsVis();
 };
 // tlačítko Zpět
 var bk=el('button',{type:'button',id:'backBtn','aria-label':'Zpět'},'‹ Zpět');
