@@ -2518,6 +2518,25 @@ mv.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest
  if(t.dataset.wsgo){var i=x.ws.maps.findIndex(function(q){return q.pts.some(function(z){return z[0]===id})});if(i>=0)WS.map=i;render();var c=document.getElementById('wsCard');if(c)c.scrollIntoView({block:'start'});return}
  wsRe(1)},true);
 mv.addEventListener('change',function(e){var c=e.target;if(!c.dataset)return;var k=c.dataset.wsdone?'_done':c.dataset.wsbuy?'_buy':'';if(!k)return;var p=azsGetProf(),st=getS(p.id);st[k]=st[k]||{};st[k][c.dataset.wsdone||c.dataset.wsbuy]=c.checked;setS(p.id,st);wsRe(1)});
+
+function askCtx(x,p,st){var c=['[Aplikace Tesla – přístroj '+x.n+(p&&p.n?' („'+p.n+'“)':'')+']'],w=x.ws;
+ if(w){var D=st._done||{},P={};w.parts.forEach(function(r){P[r[0]]=r});var dn=w.parts.filter(function(r){return D[r[0]]}).map(function(r){return r[2]});
+  c.push('Součástky hotovo: '+dn.length+' / '+w.parts.length+(dn.length?' ('+dn.join('; ')+')':''));
+  if(WS.part&&P[WS.part])c.push('Právě vybraná součástka: '+P[WS.part][2]+' – blok '+P[WS.part][1]);
+  if(WS.blk)c.push('Vybraný blok: '+WS.blk);c.push('Zobrazený obrázek: '+w.maps[WS.map||0].t)}
+ if(x.plan){var pd=st._plan||{},ok=[],no=0;x.plan.forEach(function(g){g.i.forEach(function(it){if(pd[it[0]])ok.push(it[0]);else no++})});c.push('Plán opravy: hotovo '+ok.length+', zbývá '+no+(ok.length?' (hotové úkoly: '+ok.join(', ')+')':''))}
+ return c.join('\n')}
+mv.addEventListener('input',function(e){if(e.target.id==='askQ')window.__askQ=e.target.value});
+function askCard(x,p,st){return'<div class="mv-card" id="askCard" style="border-color:var(--tr)"><h3>❓ Zeptej se Clauda</h3><p class="hint" style="margin:0 0 6px">Napiš otázku k tomuto přístroji. Aplikace k ní přidá, o jaký přístroj jde, co máš odškrtnuté a kterou součástku máš vybranou na schématu.<br><b>1.</b> Zmáčkni <b>Zkopírovat</b> a počkej na ✅. <b>2.</b> Zmáčkni <b>Otevřít chat</b> – v poli zprávy dlouze podrž prst → <b>Vložit</b> → odeslat.</p>'+
+ '<textarea id="askQ" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line)" placeholder="Např.: Jaký odpor má mít cívka L1?">'+esc(window.__askQ||'')+'</textarea>'+
+ '<details style="margin:4px 0"><summary style="cursor:pointer">Co se přidá k otázce</summary><pre id="askC" style="white-space:pre-wrap;font-size:13px;margin:4px 0">'+esc(askCtx(x,p,st))+'</pre></details>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><button class="mv-btn" type="button" id="askGo">1️⃣ Zkopírovat</button><a class="mv-btn" id="askOpen" href="https://claude.ai/code/session_01XiiwbTSogP5jTxLGxW7Y3W" target="_blank" rel="noopener" style="display:none;text-decoration:none">2️⃣ Otevřít chat</a></div>'+
+ '<p id="askM" style="margin:6px 0 0;font-weight:700"></p><textarea id="askAll" style="display:none;width:100%;box-sizing:border-box;height:120px;margin-top:6px"></textarea></div>'}
+mv.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#askGo'))return;var p=azsGetProf(),x=BY[modelOf(p)];if(!x)return;var st=getS(p.id),q=(document.getElementById('askQ').value||'').trim(),txt=askCtx(x,p,st)+'\n\nMoje otázka: '+(q||'(dopiš otázku)'),ta=document.getElementById('askAll'),m=document.getElementById('askM'),op=document.getElementById('askOpen');
+ ta.value=txt;ta.style.display='block';var ok=false;try{ta.focus();ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy')}catch(z){}
+ function done(){m.textContent='✅ Zkopírováno. Teď zmáčkni 2️⃣ Otevřít chat a vlož zprávu.';op.style.display='inline-flex';ta.style.display='none'}
+ function fail(){m.textContent='Automaticky se zkopírovat nepovedlo. Text je níže – dlouze na něj podrž prst → Vybrat vše → Kopírovat. Pak 2️⃣ Otevřít chat.';op.style.display='inline-flex'}
+ if(ok)done();else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(q?txt:txt).then(done,fail);else fail()});
 function rich(t){return esc(t).replace(/&lt;(\/?)(b|br)&gt;/g,'<$1$2>')}
 mv.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fig]');if(b){e.preventDefault();figPanel(b);return}var z=e.target.closest&&e.target.closest('[data-zoom]');if(z){if(window.azsLB)azsLB(z.dataset.zoom);else open(z.dataset.zoom)}});
 mv.addEventListener('change',function(e){var c=e.target.closest&&e.target.closest('[data-plan]');if(!c)return;var p=window.azsGetProf?azsGetProf():null;if(!p)return;var st=getS(p.id);st._plan=st._plan||{};st._plan[c.dataset.plan]=c.checked;setS(p.id,st);render()});
@@ -2530,6 +2549,7 @@ function render(){
  var x=BY[m]||{n:p.vn||m,t:'zes'},req=REQ[x.t]||REQ.zes,st=getS(p.id),nReq=req.filter(function(r){return r[3]}).length,
   okReq=req.filter(function(r){return r[3]&&st[r[0]]&&st[r[0]].h}).length,okAll=req.filter(function(r){return st[r[0]]&&st[r[0]].h}).length;
  var h='<h2 style="font-size:26px;margin:0 0 4px">'+esc(mn)+'</h2><div class="mv-h">'+(x.part?'<span class="badge part">částečná stránka</span>':'<span class="badge no">stránka zatím není</span>')+(p.pz?'<span style="color:var(--mute)">'+esc(p.pz)+'</span>':'')+'</div>';
+ h+=askCard(x,p,st);
  if(x.ws)h+=wsCard(x,st);
  if(x.plan){var pd=st._plan||{},tot=0,ok=0;x.plan.forEach(function(g){g.i.forEach(function(it){tot++;if(pd[it[0]])ok++})});
   h+='<div class="mv-card" style="border-color:var(--ok)"><h3>🛠 Plán opravy ('+ok+' / '+tot+')</h3><div class="mv-bar"><i style="width:'+(tot?Math.round(ok/tot*100):0)+'%"></i></div><p class="hint" style="margin:4px 0 8px">📘 = podle servisního návodu, 💡 = moje doporučení (v návodu není). Odškrtnutí se ukládá k tomuto přístroji.</p>'+
