@@ -1338,6 +1338,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="oc" id="o2c53" style="border:2px solid var(--tr)">
 <h3>Návod OWON HDS25S česky (překlad)</h3>
 <p>Ruční přístroj 3 v 1: dvoukanálový osciloskop 25 MHz, multimetr True RMS (20 000 dílků) a generátor signálu. Přeloženo a zkráceno z anglického návodu výrobce (HDS20 series, verze V1.0.0, listopad 2024). Originál: <a href="https://www.owon.com.hk/download" target="_blank" rel="noopener">owon.com.hk/download</a>.</p>
+<style>.osim-k{position:absolute;background:transparent;border:0;border-radius:10px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}.osim-k:hover{box-shadow:0 0 0 3px rgba(46,134,222,.55) inset}.osim-k.hit{background:rgba(255,235,59,.45)}.osim-tasks li{margin:4px 0}.osim-tasks li.ok{color:#27ae60}.osim-tasks li.ok::marker{content:"✔ "}</style><div class="osim-wrap" style="margin:12px 0;padding:10px;border:2px solid #2e86de;border-radius:12px">
+<h4 style="margin:0 0 4px">🎮 Vyzkoušej si ovládání (simulátor)</h4>
+<p class="hint" style="margin:0 0 8px">Klikej přímo na tlačítka na fotce. Pod přístrojem se vždy napíše, co tlačítko udělalo. Simulace je zjednodušená podle návodu výrobce (přeloženého níže) – přesné názvy a pořadí voleb F1–F4 se mohou podle verze firmwaru lišit. Do simulátoru je „připojeno“: <b>CH1</b> = výstup zesilovače (sinus 1 kHz, 4 Vpp), <b>CH2</b> = výstup generátoru, multimetr = ukázkové hodnoty.</p>
+<div class="osim" style="position:relative;max-width:380px;margin:0 auto;user-select:none;-webkit-user-select:none">
+<img src="owon_sim.jpg" alt="OWON HDS25S – přední panel" style="width:100%;display:block;border-radius:10px">
+<canvas class="osim-scr" style="position:absolute;left:15.60%;top:12.24%;width:76.92%;height:26.57%;background:#000"></canvas><button type="button" class="osim-k" data-k="F1" title="F1" aria-label="F1" style="left:16.92%;top:44.58%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="F2" title="F2" aria-label="F2" style="left:36.70%;top:44.58%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="F3" title="F3" aria-label="F3" style="left:56.48%;top:44.58%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="F4" title="F4" aria-label="F4" style="left:76.26%;top:44.58%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="MODE" title="Mode" aria-label="Mode" style="left:17.36%;top:51.54%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="CH" title="CH1/2" aria-label="CH1/2" style="left:37.14%;top:51.54%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="HOR" title="HOR" aria-label="HOR" style="left:56.48%;top:51.54%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="BACK" title="↩ Zpět" aria-label="↩ Zpět" style="left:76.26%;top:51.54%;width:13.63%;height:3.78%"></button><button type="button" class="osim-k" data-k="SYS" title="System" aria-label="System" style="left:17.14%;top:58.31%;width:13.63%;height:3.98%"></button><button type="button" class="osim-k" data-k="MEAS" title="Measure/Range" aria-label="Measure/Range" style="left:76.26%;top:58.21%;width:13.63%;height:4.18%"></button><button type="button" class="osim-k" data-k="UP" title="▲" aria-label="▲" style="left:47.91%;top:56.92%;width:12.75%;height:3.58%"></button><button type="button" class="osim-k" data-k="LEFT" title="◀" aria-label="◀" style="left:38.24%;top:61.09%;width:7.91%;height:5.17%"></button><button type="button" class="osim-k" data-k="RIGHT" title="▶" aria-label="▶" style="left:61.98%;top:61.09%;width:7.91%;height:5.17%"></button><button type="button" class="osim-k" data-k="DOWN" title="▼" aria-label="▼" style="left:47.91%;top:66.87%;width:12.75%;height:3.58%"></button><button type="button" class="osim-k" data-k="SAVE" title="Save" aria-label="Save" style="left:17.14%;top:65.27%;width:13.63%;height:3.98%"></button><button type="button" class="osim-k" data-k="AUTO" title="Auto" aria-label="Auto" style="left:76.26%;top:65.27%;width:13.63%;height:3.98%"></button><button type="button" class="osim-k" data-k="PWR" title="⏻" aria-label="⏻" style="left:21.98%;top:72.24%;width:10.99%;height:4.18%"></button><button type="button" class="osim-k" data-k="TRIG" title="Trig/△" aria-label="Trig/△" style="left:47.03%;top:72.24%;width:13.63%;height:4.18%"></button><button type="button" class="osim-k" data-k="RUN" title="▶/❚❚" aria-label="▶/❚❚" style="left:76.26%;top:72.24%;width:13.63%;height:4.18%"></button>
+</div>
+<div class="osim-msg" style="min-height:3.2em;margin:8px auto 0;max-width:420px;padding:8px 10px;border-radius:8px;background:var(--card2,#eef4fb);font-size:15px">Přístroj je vypnutý. Zapni ho tlačítkem <b>⏻</b> (šedé tlačítko vlevo dole).</div>
+<div style="max-width:420px;margin:8px auto 0;font-size:15px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="osim-probe" checked style="width:20px;height:20px"> Přepínač na těle sondy CH1 je na <b>10X</b> (odškrtni = 1X)</label></div>
+<details open style="max-width:420px;margin:10px auto 0"><summary><b>✅ Cvičení – zkus postupně</b></summary><ol class="osim-tasks" style="padding-left:20px;margin:6px 0"></ol><button type="button" class="mv-btn osim-reset">↺ Začít znovu</button></details>
+</div>
 
 <details open><summary><b>1. Bezpečnost – přečti jako první</b></summary><ul>
 <li><b>Oba kanály nejsou izolované – mají společnou zem.</b> Krokosvorky obou sond musí být na stejném místě (zemi). Na dvou místech s různým napětím by udělaly zkrat přes osciloskop.</li>
@@ -3743,5 +3754,132 @@ var sn=document.getElementById('syncNote');if(sn)sn.textContent='Odškrtnutí a 
 </script>
 <!--/SYNC-->
 
+<script>(function(){
+var VD=[.01,.02,.05,.1,.2,.5,1,2,5,10],TD=[1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2,5e-2];
+var TASKS=[['Zapni přístroj (⏻).',function(s){return s.on}],
+['Zmáčkni Auto – přístroj sám nastaví obraz.',function(s){return s.didAuto}],
+['Vyber kanál (CH1/2) a šipkami ▲▼ nastav CH1 na 1 V/díl.',function(s){return s.on&&s.mode==='osc'&&dv(s,0)===1}],
+['Stiskni HOR a šipkami ◀▶ nastav čas 500 µs/díl.',function(s){return s.on&&TD[s.td]===5e-4}],
+['Zmáčkni Measure a F1 – zapni měření Vpp a kmitočtu.',function(s){return s.meas}],
+['Odškrtni přepínač sondy (1X) a podívej se, co se stane s Vpp. Pak v menu CH1 (F3) nastav útlum taky na 1X.',function(s){return !s.probeSw&&s.att[0]===1}],
+['Zastav obraz tlačítkem ▶/❚❚ (Stop) a zase ho spusť.',function(s){return s.didStop&&s.run}],
+['Přepni Mode na generátor, nastav amplitudu 0,25 Vpp (F4 → parametr, ▲▼) a zapni výstup ON (▶/❚❚).',function(s){return s.gOn&&Math.abs(s.gAmp-.25)<.001}],
+['V System nastav zátěž generátoru na High Z (F3).',function(s){return s.load==='HZ'}],
+['Přepni Mode na multimetr a změř stejnosměrné napětí (F1 = DCV).',function(s){return s.mode==='dmm'&&s.dm==='DCV'&&s.dmF}]];
+function dv(s,c){return VD[s.vd[c]]*s.att[c]}
+function fmtV(v){var a=Math.abs(v);return a>=1?(+v.toFixed(a>=10?1:2))+' V':(+(v*1000).toFixed(a>=.1?0:1))+' mV'}
+function fmtT(t){return t>=1e-3?(+(t*1e3).toFixed(1))+' ms':(+(t*1e6).toFixed(0))+' µs'}
+function fmtF(f){return f>=1e3?(+(f/1e3).toFixed(3))+' kHz':(+f.toFixed(1))+' Hz'}
+function init0(){return {on:false,mode:'osc',ch:0,menu:null,focus:null,vd:[6,6],att:[10,10],td:6,run:true,trig:{src:0,md:'Auto',edge:'↑',lvl:0,cpl:'DC'},cpl:['DC','DC'],chOn:[true,true],meas:false,cur:false,acq:'Sample',probeSw:true,
+gOn:false,gShape:0,gF:1000,gAmp:1,gOff:0,gPar:0,gStep:[100,.1,.1],load:'50',dm:'DCV',hold:false,rel:false,phase:0,didAuto:false,didStop:false,hpos:0,done:{}}}
+var SH=['Sinus','Obdélník','Pila','Puls'];
+function sig(s,c,t){ // volts at probe tip
+ if(c===0){var a=2*(s.probeSw?1:10)/1;return 2*Math.sin(2*Math.PI*1000*t)*(s.probeSw?1:10)/10*10/ (s.probeSw?1:1)}
+ if(!s.gOn)return 0;var A=s.gAmp*(s.load==='50'?2:1)/2,ph=(t*s.gF)%1;if(ph<0)ph+=1;
+ return s.gOff+(s.gShape===0?A*Math.sin(2*Math.PI*ph):s.gShape===1?(ph<.5?A:-A):s.gShape===2?A*(2*ph-1):(ph<.2?A:-A))}
+// displayed volts = tip volts * (menu attenuation / real probe attenuation)
+function shown(s,c,t){var real=c===0?(s.probeSw?10:1):10;var v=sig(s,c,t);if(c===0)v=2*Math.sin(2*Math.PI*1000*t);return v*s.att[c]/real*(c===0?1:1)}
+function vppShown(s,c){var real=c===0?(s.probeSw?10:1):10;var vpp=c===0?4:(s.gOn?s.gAmp*(s.load==='50'?2:1):0);return vpp*s.att[c]/real}
+function draw(el,s){var cv=el.querySelector('.osim-scr'),r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;
+ if(cv.width!==Math.round(r.width*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+ var g=cv.getContext('2d'),W=cv.width,H=cv.height,f=Math.max(9,Math.round(H/17));g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);if(!s.on)return;
+ g.font=f+'px sans-serif';g.textBaseline='middle';var top=f*1.5,bot=H-f*3,L=f*.6,R=W-f*.6,gw=R-L,gh=bot-top;
+ function txt(t,x,y,c,al){g.fillStyle=c||'#fff';g.textAlign=al||'left';g.fillText(t,x,y)}
+ if(s.mode==='osc'){
+  var st=!s.run?'Stop':(trigOk(s)?'Trig':(s.trig.md==='Auto'?'Auto':'Ready'));
+  txt(st,L,f*.75,st==='Trig'?'#2ecc71':st==='Stop'?'#e74c3c':'#f1c40f');txt('M:'+fmtT(TD[s.td]),L+f*3.4,f*.75);txt(s.acq==='Peak'?'Peak':'',W*.62,f*.75,'#aaa');txt('▮▮▮',R,f*.75,'#2ecc71','right');
+  g.strokeStyle='#333';g.lineWidth=1;for(var i=0;i<=10;i++){var x=L+gw*i/10;g.beginPath();g.moveTo(x,top);g.lineTo(x,bot);g.stroke()}for(i=0;i<=8;i++){var y=top+gh*i/8;g.beginPath();g.moveTo(L,y);g.lineTo(R,y);g.stroke()}
+  g.strokeStyle='#666';g.beginPath();g.moveTo(L,top+gh/2);g.lineTo(R,top+gh/2);g.moveTo(L+gw/2,top);g.lineTo(L+gw/2,bot);g.stroke();
+  var span=TD[s.td]*10,ph=trigOk(s)?0:s.phase;
+  [0,1].forEach(function(c){if(!s.chOn[c])return;var col=c?'#4fc3f7':'#f1c40f',per=gh/8,dvv=dv(s,c);g.strokeStyle=col;g.lineWidth=Math.max(1.5,d*1.3);g.beginPath();
+   var vp=vppShown(s,c),pts=Math.round(gw);for(var k=0;k<=pts;k++){var t=(k/pts-.5)*span+ph+s.hpos*TD[s.td];var v;if(s.cpl[c]==='GND')v=0;else if(c===0)v=vp/2*Math.sin(2*Math.PI*1000*t);else v=s.gOn?(sig(s,1,t)*vp/((s.gAmp*(s.load==='50'?2:1))||1)):0;
+    var y=top+gh/2-v/dvv*per-(c?per*-2:per*2)*0;y=Math.max(top,Math.min(bot,y+(c?gh*.0:0)));if(k)g.lineTo(L+k,y);else g.moveTo(L+k,y)}g.stroke();
+   txt('◀',W-f*.2,top+gh/2,col,'right')});
+  // trigger level arrow
+  var tl=top+gh/2-s.trig.lvl/dv(s,s.trig.src)*gh/8;if(tl>top&&tl<bot)txt('◀T',R,tl,'#e67e22','right');
+  txt((s.ch===0?'▶':' ')+'1 '+fmtV(dv(s,0))+' '+(s.cpl[0]==='DC'?'—':s.cpl[0]==='AC'?'～':'⏚')+(s.att[0]!==10?' '+s.att[0]+'X':''),L,bot+f*.8,'#f1c40f');
+  txt((s.ch===1?'▶':' ')+'2 '+fmtV(dv(s,1))+' '+(s.cpl[1]==='DC'?'—':s.cpl[1]==='AC'?'～':'⏚'),L+gw*.42,bot+f*.8,'#4fc3f7');
+  txt('CH'+(s.trig.src+1)+' '+s.trig.edge+' '+s.trig.md+' '+fmtV(s.trig.lvl),R,bot+f*.8,'#e67e22','right');
+  if(s.meas){var v1=vppShown(s,0);txt('Vpp '+fmtV(v1)+'  F '+fmtF(1000),L+f*.3,top+f*.8,'#f1c40f');if(s.gOn&&s.chOn[1])txt('Vpp '+fmtV(vppShown(s,1))+'  F '+fmtF(s.gF),L+f*.3,top+f*1.9,'#4fc3f7')}
+ } else if(s.mode==='gen'){
+  txt('GEN',L,f*.75,'#fff');txt(s.gOn?'ON':'OFF',L+f*3,f*.75,s.gOn?'#2ecc71':'#e74c3c');txt('Zátěž: '+(s.load==='HZ'?'High Z':'50 Ω'),R,f*.75,'#aaa','right');
+  g.strokeStyle='#4fc3f7';g.lineWidth=2*d;g.beginPath();for(var k=0;k<=gw;k++){var ph2=(k/gw*2)%1,A=gh*.18,cy=top+gh*.3,v=s.gShape===0?Math.sin(2*Math.PI*ph2):s.gShape===1?(ph2<.5?1:-1):s.gShape===2?2*ph2-1:(ph2<.2?1:-1);if(k)g.lineTo(L+k,cy-v*A);else g.moveTo(L+k,cy-v*A)}g.stroke();
+  txt(SH[s.gShape],L,top+gh*.6,'#fff');
+  var P=[['Freq',fmtF(s.gF)],['Ampl',(+s.gAmp.toFixed(3))+' Vpp'],['Offset',(+s.gOff.toFixed(2))+' V']];
+  P.forEach(function(p,i){txt(p[0]+': '+p[1],L+(i%2)*gw*.5,top+gh*.78+Math.floor(i/2)*f*1.3,i===s.gPar?'#2ecc71':'#fff')});
+ } else {
+  txt('DMM',L,f*.75,'#fff');txt(s.dm,L+f*3,f*.75,'#f1c40f');txt('Auto',W*.55,f*.75,'#aaa');if(s.hold)txt('Hold',R,f*.75,'#e74c3c','right');if(s.rel)txt('REL',R-f*3,f*.75,'#e67e22','right');
+  var val={DCV:'26.034 V',ACV:'1.4142 V',DCA:'0.000 mA',ACA:'0.000 mA','Ω':'4.7012 kΩ','Dioda':'0.6213 V','Pípák':'0.8 Ω 🔊','C':'2.2041 µF'}[s.dm];
+  if(s.rel&&s.dm==='DCV')val='0.000 V';g.font='bold '+Math.round(f*2.6)+'px monospace';txt(val,W/2,top+gh*.45,'#fff','center');g.font=f+'px sans-serif';
+  txt('ukázková hodnota',W/2,top+gh*.75,'#888','center')}
+ // F menu
+ var m=fmenu(s);if(m){var bw=W/4;m.forEach(function(t,i){g.fillStyle='#1e3a5f';g.fillRect(i*bw+2,H-f*1.9,bw-4,f*1.7);txt(t,i*bw+bw/2,H-f*1.05,'#fff','center')})}
+}
+function trigOk(s){var c=s.trig.src,vpp=c===0?4*s.att[0]/(s.probeSw?10:1):vppShown(s,1);return Math.abs(s.trig.lvl)<vpp/2&&s.cpl[c]!=='GND'}
+function fmenu(s){if(s.mode==='gen')return ['Tvar','Freq/Per','◀ param','param ▶'];if(s.mode==='dmm')return ['DCV/ACV','DCA/ACA','Ω/→|/🔊/C','Typ'];
+ switch(s.menu){case 'ch':return ['CH'+(s.ch+1)+' '+(s.chOn[s.ch]?'ON':'OFF'),'Vazba '+s.cpl[s.ch],'Sonda '+s.att[s.ch]+'X','—'];
+ case 'hor':return [s.acq,'8K','XY off','Čítač'];case 'trig':return ['Zdroj CH'+(s.trig.src+1),s.trig.md,'Hrana '+s.trig.edge,'Vazba '+s.trig.cpl];
+ case 'meas':return ['Měření '+(s.meas?'ON':'OFF'),'Kurzory','—','—'];case 'sys':return ['Jas','Auto vyp.','Zátěž '+(s.load==='HZ'?'HiZ':'50Ω'),'Kalibrace'];case 'save':return ['S1–S4','R1–R4','CSV','BMP'];}return null}
+function press(s,k){if(k==='PWR'){s.on=!s.on;return s.on?'Přístroj se zapnul (cvakne relé a proběhne autotest). Jsi v režimu osciloskopu. Zkus <b>Auto</b>.':'Přístroj je vypnutý.'}
+ if(!s.on)return 'Přístroj je vypnutý – nejdřív zmáčkni <b>⏻</b>.';
+ if(k==='MODE'){s.mode={osc:'dmm',dmm:'gen',gen:'osc'}[s.mode];s.menu=null;s.focus=null;return 'Mode přepíná režimy: osciloskop → multimetr → generátor. Teď: <b>'+{osc:'osciloskop',dmm:'multimetr',gen:'generátor'}[s.mode]+'</b>.'+(s.mode==='osc'&&s.gOn?' Generátor běží dál a jeho signál vidíš na CH2 (modře).':'')}
+ if(k==='BACK'){s.menu=null;s.focus=null;return '↩ zavřelo menu (o úroveň zpět).'}
+ if(s.mode==='gen')return gen(s,k);if(s.mode==='dmm')return dmm(s,k);
+ switch(k){
+ case 'CH':if(s.menu==='ch')s.ch=1-s.ch;s.menu='ch';s.focus='ch';return 'Vybraný kanál <b>CH'+(s.ch+1)+'</b> (dalším stiskem přepneš). ▲▼ = V/díl, ◀▶ = poloha. F1 zap/vyp, F2 vazba DC/AC/GND, F3 útlum sondy.';
+ case 'HOR':s.menu='hor';s.focus='hor';return 'HOR: ◀▶ mění <b>čas/díl</b> (teď '+fmtT(TD[s.td])+'), ▲▼ posouvá obraz vodorovně. F1 Sample/Peak Detect.';
+ case 'TRIG':s.menu='trig';s.focus='trig';return 'Trigger (spouštění): ▲▼ mění <b>úroveň</b> (oranžová šipka T). F1 zdroj, F2 režim Auto/Normal/Single, F3 hrana.';
+ case 'MEAS':s.menu='meas';s.focus=null;return 'Measure: F1 zapne automatická měření (Vpp a kmitočet), F2 kurzory.';
+ case 'SYS':s.menu='sys';s.focus=null;return 'System: nastavení přístroje. V simulaci F3 přepíná zátěž generátoru 50 Ω / High Z (ve skutečném přístroji je to na další straně menu).';
+ case 'SAVE':s.menu='save';s.focus=null;return 'Save: uložení nastavení (S1–S4), referenčních průběhů (R1–R4), CSV nebo snímku BMP. V simulaci se nic neukládá.';
+ case 'AUTO':s.vd[0]=VD.indexOf(.1);s.td=TD.indexOf(2e-4);s.trig={src:0,md:'Auto',edge:'↑',lvl:0,cpl:'DC'};s.run=true;s.cpl[0]='DC';s.chOn[0]=true;
+   if(s.gOn){var v=vppShown(s,1)/10*10/s.att[1];var best=0;for(var i=0;i<VD.length;i++)if(VD[i]*s.att[1]*6>=vppShown(s,1)){best=i;break}s.vd[1]=best}
+   {var vp=vppShown(s,0),bi=VD.length-1;for(i=0;i<VD.length;i++)if(VD[i]*s.att[0]*6>=vp){bi=i;break}s.vd[0]=bi}
+   s.didAuto=true;s.menu=null;return 'Auto nastavil měřítko, čas a trigger. Vidíš stojící sinusovku 1 kHz.';
+ case 'RUN':s.run=!s.run;if(!s.run)s.didStop=true;return s.run?'<b>Run</b> – obraz zase běží.':'<b>Stop</b> – obraz je zmrazený, můžeš si ho prohlédnout.';
+ case 'F1':case 'F2':case 'F3':case 'F4':return fk(s,+k[1]);
+ default:return arrow(s,k)}}
+function fk(s,n){var m=s.menu;if(!m)return 'Tlačítka F1–F4 ovládají menu dole na obrazovce. Nejdřív otevři menu (např. CH1/2, HOR, Trig, Measure).';
+ if(m==='ch'){var c=s.ch;if(n===1){s.chOn[c]=!s.chOn[c];return 'CH'+(c+1)+' '+(s.chOn[c]?'zapnut':'vypnut')+'.'}if(n===2){s.cpl[c]={DC:'AC',AC:'GND',GND:'DC'}[s.cpl[c]];return 'Vazba '+s.cpl[c]+': '+{DC:'ukazuje vše včetně stálého napětí.',AC:'odfiltruje stálé napětí, ukáže jen kolísání.',GND:'vstup odpojen – vidíš rovnou čáru (nulu).'}[s.cpl[c]]}if(n===3){s.att[c]=s.att[c]===10?1:10;return 'Útlum sondy v menu: <b>'+s.att[c]+'X</b>. Musí být stejně jako přepínač na sondě, jinak čteš 10× víc nebo míň.'}return ''}
+ if(m==='hor'){if(n===1){s.acq=s.acq==='Sample'?'Peak':'Sample';return 'Sběr dat: '+(s.acq==='Peak'?'Peak Detect – zachytí krátké rušivé špičky.':'Sample – běžný režim.')}return 'Tato volba (délka záznamu, XY, čítač) v simulaci nic nemění.'}
+ if(m==='trig'){if(n===1){s.trig.src=1-s.trig.src;return 'Zdroj triggeru CH'+(s.trig.src+1)+'. Musí to být kanál, na kterém je signál, jinak obraz „ujíždí“.'}if(n===2){s.trig.md={Auto:'Normal',Normal:'Single',Single:'Auto'}[s.trig.md];return 'Režim '+s.trig.md+': '+{Auto:'kreslí vždy, i bez spuštění.',Normal:'kreslí jen při splnění podmínky.',Single:'zachytí jednou a zastaví.'}[s.trig.md]}if(n===3){s.trig.edge=s.trig.edge==='↑'?'↓':'↑';return 'Hrana '+s.trig.edge+'.'}s.trig.cpl=s.trig.cpl==='DC'?'AC':'DC';return 'Vazba triggeru '+s.trig.cpl+'.'}
+ if(m==='meas'){if(n===1){s.meas=!s.meas;return s.meas?'Měření zapnuto – nahoře vidíš <b>Vpp</b> a <b>kmitočet</b>. Nemusíš počítat čtverečky.':'Měření vypnuto.'}if(n===2)return 'Kurzory: dvě čáry, kterými změříš napětí nebo čas mezi dvěma body (v simulaci není).';return ''}
+ if(m==='sys'){if(n===3){s.load=s.load==='50'?'HZ':'50';return 'Zátěž generátoru: <b>'+(s.load==='HZ'?'High Z':'50 Ω')+'</b>.'+(s.load==='50'?' Na vstupu zesilovače by bylo 2× víc, než ukazuje displej!':' Teď displej generátoru odpovídá skutečnému napětí na vstupu zesilovače.')}if(n===4)return 'Auto kalibrace: ve skutečnosti před ní odpoj všechny sondy. Dělá se při změně teploty o 5 °C a víc.';return 'Jas / automatické vypnutí – v simulaci nic nemění. Na skutečném přístroji si dej automatické vypnutí na dlouhou dobu.'}
+ return 'V simulaci se nic neukládá.'}
+function arrow(s,k){var up=k==='UP',dn=k==='DOWN',lf=k==='LEFT',rt=k==='RIGHT';
+ if(s.focus==='ch'){var c=s.ch;if(up||dn){s.vd[c]=Math.max(0,Math.min(VD.length-1,s.vd[c]+(up?-1:1)));return 'CH'+(c+1)+': <b>'+fmtV(dv(s,c))+'/díl</b>. Menší číslo = vlna je vyšší.'}return 'Svislá poloha kanálu (v simulaci se neposouvá).'}
+ if(s.focus==='hor'){if(lf||rt){s.td=Math.max(0,Math.min(TD.length-1,s.td+(lf?1:-1)));return 'Čas: <b>'+fmtT(TD[s.td])+'/díl</b>. Menší číslo = vlny jsou roztažené.'}s.hpos+=up?.5:-.5;return 'Vodorovný posun obrazu.'}
+ if(s.focus==='trig'){if(up||dn){s.trig.lvl+=(up?1:-1)*dv(s,s.trig.src)*.5;s.trig.lvl=Math.round(s.trig.lvl*1000)/1000;return 'Úroveň triggeru '+fmtV(s.trig.lvl)+(trigOk(s)?' – obraz stojí.':' – <b>mimo průběh</b>: v Auto obraz ujíždí, v Normal se nekreslí. Vrať úroveň doprostřed.')}return ''}
+ return 'Šipky mění to, co je zrovna vybrané. Nejdřív zmáčkni CH1/2, HOR nebo Trig/△.'}
+function gen(s,k){
+ if(k==='RUN'){s.gOn=!s.gOn;return 'Výstup generátoru <b>'+(s.gOn?'ON':'OFF')+'</b>.'+(s.gOn?' Signál jde do konektoru GEN Out.':'')}
+ if(k==='F1'){s.gShape=(s.gShape+1)%4;return 'Tvar: <b>'+SH[s.gShape]+'</b>.'}
+ if(k==='F2')return 'F2 přepíná dvojici (Freq/Period, Amplitude/High, Offset/Low). V simulaci zůstává Freq, Ampl, Offset.';
+ if(k==='F3'||k==='F4'){s.gPar=(s.gPar+(k==='F4'?1:2))%3;return 'Vybraný parametr (zelený): <b>'+['kmitočet','amplituda','offset'][s.gPar]+'</b>. ▲▼ mění hodnotu, ◀▶ velikost kroku (krok '+stepTxt(s)+').'}
+ if(k==='UP'||k==='DOWN'){var d=(k==='UP'?1:-1)*s.gStep[s.gPar];if(s.gPar===0)s.gF=Math.max(.1,Math.min(1e7,Math.round((s.gF+d)*10)/10));else if(s.gPar===1)s.gAmp=Math.max(.01,Math.min(2.5,Math.round((s.gAmp+d)*1000)/1000));else s.gOff=Math.max(-2.5,Math.min(2.5,Math.round((s.gOff+d)*100)/100));
+   return ['Kmitočet '+fmtF(s.gF),'Amplituda '+(+s.gAmp.toFixed(3))+' Vpp'+(s.load==='50'?' (pozor, zátěž 50 Ω → na vstupu zesilovače 2×)':''),'Offset '+s.gOff+' V'][s.gPar]+'.'}
+ if(k==='LEFT'||k==='RIGHT'){var st=s.gStep[s.gPar]*(k==='LEFT'?10:.1);var mn=[.1,.001,.01][s.gPar],mx=[1e6,1,1][s.gPar];s.gStep[s.gPar]=Math.max(mn,Math.min(mx,+st.toPrecision(1)));return 'Krok změny: '+stepTxt(s)+'.'}
+ if(k==='AUTO'||k==='TRIG'||k==='MEAS'||k==='HOR'||k==='CH')return 'V režimu generátoru toto tlačítko nic nedělá. Pro měření přepni Mode na osciloskop – generátor poběží dál.';
+ if(k==='SYS'){s.menu='sys';return 'Zátěž generátoru nastavíš v System (simulace: přepni Mode na osciloskop, pak System → F3).'}
+ return ''}
+function stepTxt(s){var v=s.gStep[s.gPar];return s.gPar===0?fmtF(v):s.gPar===1?(+v.toFixed(3))+' V':(+v.toFixed(2))+' V'}
+function dmm(s,k){var T={F1:['DCV','ACV'],F2:['DCA','ACA'],F3:['Ω','Dioda','Pípák','C']};
+ if(T[k]){s.dmF=1;var a=T[k],i=a.indexOf(s.dm);s.dm=(i<0&&k==='F1')?'DCV':a[(i+1)%a.length];s.rel=false;return 'Měříš: <b>'+s.dm+'</b>. '+{DCV:'Stejnosměrné napětí – červený kabel do VΩ, černý do COM.',ACV:'Střídavé napětí (40–1000 Hz).',DCA:'Stejnosměrný proud – červený kabel do mA (do 200 mA) nebo A (do 10 A).',ACA:'Střídavý proud.','Ω':'Odpor – součástka musí být bez napětí.',Dioda:'Úbytek na diodě v propustném směru (křemík asi 0,6 V).',Pípák:'Pípne pod 50 Ω – hledání propojení.',C:'Kapacita (do 2 mF) – kondenzátor nejdřív vybij.'}[s.dm]}
+ if(k==='F4')return 'Typ měření (zjednodušeno). Když se na displeji ukáže „E“, zkus F4 nebo restart.';
+ if(k==='RUN'){s.hold=!s.hold;return s.hold?'<b>Hold</b> – údaj zůstane na displeji.':'Hold vypnut.'}
+ if(k==='TRIG'){if(['DCV','DCA','Ω'].indexOf(s.dm)<0)return 'Relativní měření jde jen u DCV, DCA a odporu.';s.rel=!s.rel;return s.rel?'<b>REL</b> – aktuální hodnota se bere jako nula.':'REL vypnuto.'}
+ if(k==='AUTO')return 'Automatický rozsah zapnut.';if(k==='MEAS')return 'Range: ruční volba rozsahu (v simulaci zůstává Auto).';
+ return 'V režimu multimetru toto tlačítko nic nedělá.'}
+var ST=new WeakMap();
+function S(el){var s=ST.get(el);if(!s){s=init0();ST.set(el,s);tasks(el,s)}return s}
+function tasks(el,s){var ol=el.parentNode.querySelector('.osim-tasks');if(!ol)return;var h='';TASKS.forEach(function(t,i){var ok=t[1](s);if(ok)s.done[i]=1;h+='<li'+(s.done[i]?' class="ok"':'')+'>'+t[0]+'</li>'});ol.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.osim-k,.osim-reset');if(!b)return;var w=b.closest('.osim-wrap'),el=w.querySelector('.osim'),s=S(el);
+ if(b.classList.contains('osim-reset')){ST.set(el,init0());s=S(el);w.querySelector('.osim-probe').checked=true;w.querySelector('.osim-msg').innerHTML='Začínáme znovu. Zapni přístroj ⏻.';draw(el,s);return}
+ b.classList.add('hit');setTimeout(function(){b.classList.remove('hit')},180);var m=press(s,b.getAttribute('data-k'));if(m)w.querySelector('.osim-msg').innerHTML='<b>'+b.title+':</b> '+m;tasks(el,s);draw(el,s)});
+document.addEventListener('change',function(e){if(!e.target.classList||!e.target.classList.contains('osim-probe'))return;var w=e.target.closest('.osim-wrap'),el=w.querySelector('.osim'),s=S(el);s.probeSw=e.target.checked;
+ w.querySelector('.osim-msg').innerHTML='Přepínač na sondě: <b>'+(s.probeSw?'10X':'1X')+'</b>. V menu CH1 je '+s.att[0]+'X. '+(s.probeSw===(s.att[0]===10)?'Sedí to – čísla jsou správně.':'<b>Nesedí to</b> – displej ukazuje '+(s.probeSw?'10× méně':'10× více')+'! Oprav v menu CH1/2 → F3.');tasks(el,s);draw(el,s)});
+setInterval(function(){[].forEach.call(document.querySelectorAll('.osim'),function(el){if(!el.offsetParent)return;var s=S(el);if(s.on&&s.mode==='osc'&&s.run&&!trigOk(s)&&s.trig.md==='Auto'){s.phase=Math.random()*1e-3}if(s.on||!el._d){el._d=1;draw(el,s)}})},250);
+})();
+</script>
 </body>
 </html>
