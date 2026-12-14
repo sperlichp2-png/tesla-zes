@@ -4143,5 +4143,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 })();</script>
 <style>.dpm{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;color:var(--mute)}.dpm b{font-size:17px;color:var(--ink)}</style>
 
+<script>(function(){var hd=document.querySelector('header.top'),sw=document.getElementById('deskaSw');if(!hd||!sw)return;
+var box=document.createElement('div');box.id='deskaTop';['p','.prog','.ctrl'].forEach(function(q){var e=hd.querySelector(':scope>'+q);if(e)box.appendChild(e)});sw.parentNode.insertBefore(box,sw.nextSibling)})();</script>
+<style>#deskaTop{background:var(--band);color:#fff;border-radius:14px;padding:10px 14px;margin:0 0 12px}#deskaTop>p{display:block!important;margin:0 0 6px;color:#d8eef0}#deskaTop .prog,#deskaTop .ctrl{display:flex!important}#deskaTop .ctrl{margin-top:8px}body:not(.v3-deska) #deskaTop{display:none!important}</style>
 </body>
 </html>
