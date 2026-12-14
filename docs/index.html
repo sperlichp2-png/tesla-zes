@@ -3560,7 +3560,7 @@ function ctx(){var G=window.__oscG,c=['[Simulátor osciloskopu v aplikaci AZS 22
  if(S.sc==='C')c.push('Zdroj: kondenzátor '+S.cap+', zátěž '+S.load);
  if(S.last)for(i=1;i<=2;i++)if(S.ch[i].on){var s=O.stats(S.last.tr[i]);c.push('Měření '+n[i]+': Vpp '+fv(s.pp)+', Vrms '+fv(s.rms)+', Avg '+fv(s.avg))}
  return c.join('\n')}
-var ak=document.createElement('div');ak.id='osAsk';ak.style.cssText=md.style.cssText;
+window.__oscCtx=ctx;var ak=document.createElement('div');ak.id='osAsk';ak.style.cssText=md.style.cssText;
 ak.innerHTML='<div style="background:var(--card);color:var(--ink);max-width:520px;width:100%;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px #0006;max-height:90vh;overflow:auto"><h3 style="margin-top:0">❓ Zeptej se Clauda</h3><p class="note" style="margin:0 0 6px">Napiš otázku. Aplikace k ní přidá, co právě vidíš (lekce, nastavení, naměřené hodnoty).<br><b>1.</b> Zmáčkni <b>Zkopírovat</b> a počkej na ✅.<br><b>2.</b> Zmáčkni <b>Otevřít chat</b> – otevře se náš chat. Tam dlouze podrž prst v poli zprávy → <b>Vložit</b> → odeslat.</p><textarea id="osAQ" placeholder="Např.: Proč je Vrms menší než Vpp?"></textarea><details style="margin-top:6px"><summary class="note">Co se přidá k otázce</summary><pre id="osAC" style="white-space:pre-wrap;font-size:12px;margin:4px 0"></pre></details><div class="os-row" style="justify-content:flex-end;margin-top:8px"><button class="ob" id="osAX">Zavřít</button><button class="ob on" id="osAGo">1️⃣ 📋 Zkopírovat</button><a class="ob" id="osAOpen" href="'+PURL+'" target="_blank" rel="noopener" style="display:none;align-items:center;text-decoration:none">2️⃣ Otevřít chat s Claudem ↗</a></div><div id="osAM" class="os-chk"></div><textarea id="osAAll" readonly style="display:none;min-height:140px;font-size:12px;margin-top:6px"></textarea></div>';
 box.appendChild(ak);
 function openAsk(){$('osAC').textContent=ctx();$('osAM').textContent='';$('osAOpen').style.display='none';$('osAAll').style.display='none';ak.style.display='flex';setTimeout(function(){$('osAQ').focus()},50)}
@@ -4146,5 +4146,23 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>(function(){var hd=document.querySelector('header.top'),sw=document.getElementById('deskaSw');if(!hd||!sw)return;
 var box=document.createElement('div');box.id='deskaTop';['p','.prog','.ctrl'].forEach(function(q){var e=hd.querySelector(':scope>'+q);if(e)box.appendChild(e)});sw.parentNode.insertBefore(box,sw.nextSibling)})();</script>
 <style>#deskaTop{background:var(--band);color:#fff;border-radius:14px;padding:10px 14px;margin:0 0 12px}#deskaTop>p{display:block!important;margin:0 0 6px;color:#d8eef0}#deskaTop .prog,#deskaTop .ctrl{display:flex!important}#deskaTop .ctrl{margin-top:8px}body:not(.v3-deska) #deskaTop{display:none!important}</style>
+<script>(function(){var nv=document.getElementById('navv');if(!nv)return;
+var c=document.createElement('div');c.className='oc p3card';c.id='navAsk';
+c.innerHTML='<h3>❓ Zeptej se Clauda</h3><p class="note" style="margin:0 0 6px">Napiš otázku k osciloskopu, multimetru nebo měření. Aplikace k ní přidá, ve které záložce jsi, který příklad nebo úlohu máš otevřenou a co je nastavené na simulátoru.<br><b>1.</b> Zmáčkni <b>Zkopírovat</b> a počkej na ✅. <b>2.</b> Zmáčkni <b>Otevřít chat</b> – v poli zprávy dlouze podrž prst → <b>Vložit</b> → odeslat.</p><textarea id="naQ" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line)" placeholder="Např.: Proč mi obraz na osciloskopu ujíždí?"></textarea><details style="margin:4px 0"><summary style="cursor:pointer">Co se přidá k otázce</summary><pre id="naC" style="white-space:pre-wrap;font-size:13px;margin:4px 0"></pre></details><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"><button class="mv-btn" type="button" id="naGo">1️⃣ Zkopírovat</button><a class="mv-btn" id="naOpen" href="https://claude.ai/code/session_01XiiwbTSogP5jTxLGxW7Y3W" target="_blank" rel="noopener" style="display:none;text-decoration:none">2️⃣ Otevřít chat</a></div><p id="naM" style="margin:6px 0 0;font-weight:700"></p><textarea id="naAll" style="display:none;width:100%;box-sizing:border-box;height:120px;margin-top:6px"></textarea>';
+var st=nv.querySelector(':scope>style');nv.insertBefore(c,st||null);
+function ctx(){var p=window.azsGetProf?azsGetProf():null,L=['[Aplikace Tesla – Měřicí přístroje (OWON HDS25S)'+(p?', přístroj „'+p.n+'“':'')+']'];
+ var t=document.querySelector('.mtabs [aria-pressed=true]');if(t)L.push('Záložka: '+t.textContent.trim());
+ var tab=t?t.dataset.mt3:'';
+ if(tab==='mul'){var e=document.querySelector('#dmmEx .mv-btn.on');if(e)L.push('Příklad: '+e.textContent.trim());var r=document.querySelector('#dmmExC .exr');if(r&&r.textContent.trim())L.push('Výsledek: '+r.textContent.trim());var m=document.querySelector('#dmmCard .osim-msg');if(m)L.push('Simulátor hlásí: '+m.textContent.trim().slice(0,200))}
+ if(tab==='tr'){var sel=document.getElementById('osTM');if(sel&&sel.selectedIndex>=0)L.push('Úloha tréninku: '+sel.options[sel.selectedIndex].text);if(window.__oscCtx)try{L.push(window.__oscCtx().replace(/\nÚloha: [^\n]*/,'').replace('[Simulátor osciloskopu v aplikaci AZS 223]','Nastavení simulátoru:'))}catch(x){}}
+ if(tab==='sk'){var o=document.querySelector('#oskol details.lk[open] summary');if(o)L.push('Otevřená lekce: '+o.textContent.trim())}
+ return L.join('\n')}
+c.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS')document.getElementById('naC').textContent=ctx()},true);
+c.addEventListener('click',function(e){if(e.target.id!=='naGo')return;var q=document.getElementById('naQ').value.trim(),txt=ctx()+'\n\nMoje otázka: '+(q||'(dopiš otázku)'),ta=document.getElementById('naAll'),m=document.getElementById('naM'),op=document.getElementById('naOpen');document.getElementById('naC').textContent=ctx();
+ ta.value=txt;ta.style.display='block';var ok=false;try{ta.focus();ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy')}catch(z){}
+ function done(){m.textContent='✅ Zkopírováno. Teď zmáčkni 2️⃣ Otevřít chat a vlož zprávu.';op.style.display='inline-flex';ta.style.display='none'}
+ function fail(){m.textContent='Automaticky se zkopírovat nepovedlo. Text je níže – dlouze na něj podrž prst → Vybrat vše → Kopírovat. Pak 2️⃣ Otevřít chat.';op.style.display='inline-flex'}
+ if(ok)done();else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,fail);else fail()});
+})();</script>
 </body>
 </html>
