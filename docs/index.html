@@ -1812,7 +1812,7 @@ var SKC=-1;document.getElementById('sigview').addEventListener('click',function(
 document.getElementById('sigsv2').addEventListener('click',function(e){var g=e.target.closest('g[data-k]');if(g)show(+g.dataset.k)});
 document.getElementById('sigzm').addEventListener('click',function(){var i=document.getElementById('sigin');i.style.width=i.style.width==='100%'?'260%':'100%'});
 
-function show(k){var p=ph();if(!p)return;var S=P[cur];
+function show(k){var p=ph();if(!p)return;var S=P[cur];setTimeout(function(){if(window.__banUpd)__banUpd(k)},0);
  p.querySelectorAll('.sig').forEach(function(e){e.classList.remove('sig')});
  var sv=document.getElementById('sigsvg');if(sv)sv.remove();
  bt.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.k===k))});
@@ -1827,6 +1827,10 @@ function show(k){var p=ph();if(!p)return;var S=P[cur];
  drawMini(k)}
 inf.addEventListener('click',function(e){if(!e.target.closest('.sigph'))return;var p=ph(),t=p&&p.querySelector('.sig');(t||p).scrollIntoView({block:'center',inline:'center',behavior:'smooth'})});
 bt.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)show(+b.dataset.k)});
+var ban=document.createElement('div');ban.id='sigban';ban.hidden=true;ban.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0;padding:8px 10px;border-radius:10px;background:#fff6d6;border:2px solid #e8a400;font-weight:700';(function(){var p=ph();if(p&&p.parentNode)p.parentNode.insertBefore(ban,p)})();
+window.__banUpd=banUpd;function banUpd(k){var a=bt.querySelector('[aria-pressed=true]');ban.hidden=k<0;if(k>=0)ban.innerHTML='🩺 Na fotce je zvýrazněná jen diagnostika: '+(a?a.textContent:'')+' <button type="button" class="sigoff" style="padding:6px 12px;border-radius:8px;border:1.5px solid #e8a400;background:#fff;font-weight:700;cursor:pointer">✕ Zobrazit celou desku</button>'}
+ban.addEventListener('click',function(e){if(e.target.closest('.sigoff'))show(-1)});
+document.addEventListener('click',function(e){var p=ph();if(!p||!p.classList.contains('sigmode'))return;var t=e.target;if(t.closest('#sigpath')||t.closest('#sigban')||t.closest('#deskaSw'))return;if(t.closest('.zone')||(t.closest('button')&&!t.closest('#photo')))show(-1)},true);
 tb.addEventListener('click',function(e){var b=e.target.closest('[data-ph]');if(!b)return;show(-1);cur=+b.dataset.ph;tb.querySelectorAll('[data-ph]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});draw();drawMini(-1)});
 draw();drawMini(-1);
 })();
