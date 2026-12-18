@@ -3019,11 +3019,11 @@ if(mer){
 // ---------- 3) Postup – hlavní stránka ----------
 var STEPS=[
  ['Bezpečnost a příprava','Co v zesilovači může kousnout, jak číst schéma a hodnoty součástek a jak správně pájet.',[['⚠ Bezpečnost','zak:22'],['📐 Jak číst schéma','zak:18'],['4k7 Hodnoty na součástkách','zak:19'],['🔥 Pájení','zak:21']]],
- ['Výměna kondenzátorů','Vyměň kondenzátory podle seznamu. Odškrtávej je ve schématu nebo na fotce desky, ukazatel se počítá sám.',[['🗺 Schéma','v:schema'],['📷 Fotka desky','v:fotka'],['🛒 Co dokoupit','shop'],['⚠ Na co si dát pozor','pozor']],'caps'],
+ ['Výměna kondenzátorů a tranzistorů','Vyměň kondenzátory podle seznamu. Odškrtávej je ve schématu nebo na fotce desky, ukazatel se počítá sám. Vstupní dvojice T11/T12 (KC810) se mění za spárované BC550C: T11 (levý) č. 6 + 13, T12 (pravý) č. 8 + 20.',[['🔗 Tranzistory T11/T12 (BC550C)','bc550par'],['🗺 Schéma','v:schema'],['📷 Fotka desky','v:fotka'],['🛒 Co dokoupit','shop'],['⚠ Na co si dát pozor','pozor']],'caps'],
  ['Kontrola před zapnutím','Ověř polaritu vyměněných kondenzátorů a správné pojistky.',[['Kontrola polarity','pol'],['Pojistky','poj']]],
  ['První oživení','Zapnutí přes žárovku, ofset na výstupu, klidový proud, zvlnění zdroje.',[['Průvodce prvním oživením','kpo'],['Měření ofsetu','ofset'],['Zvlnění C53/C54','zvl']]],
  ['Měření osciloskopem','Nejdřív se nauč ovládat osciloskop, pak proveď šest měření.',[['🧰 Školení osciloskopu','oskol'],['Kompenzace sondy','v:pristroje'],['📈 Šest měření','osc']]],
- ['Hledání závad','Když průběh nevypadá dobře nebo něco nehraje.',[['Atlas průběhů','atlas'],['Diagnostika L kanálu','diagL'],['Test tranzistorů','tdiag'],['Koncové tranzistory','to3']]],
+ ['Hledání závad','Když průběh nevypadá dobře nebo něco nehraje.',[['Atlas průběhů','atlas'],['Diagnostika L kanálu','diagL'],['Test tranzistorů','tdiag'],['🔗 Spárované BC550C (T11/T12)','bc550par'],['Koncové tranzistory','to3']]],
  ['Kontrola podle Tesly','Po opravě zkontroluj zesilovač podle továrního návodu: citlivost, korekce, loudness, odstup a nastavení indikátoru.',[['📏 Měření podle Tesly','tm'],['📚 Tovární návod','tovarni']]]];
 function SKEY(){var p=window.azsGetProf?azsGetProf():null;return'azs223-steps:'+(p?p.id:'main')}
 function gs(){try{return JSON.parse(localStorage.getItem(SKEY())||'{}')}catch(e){return{}}}
